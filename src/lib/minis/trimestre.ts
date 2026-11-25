@@ -15,7 +15,6 @@ export default (l: L): MiniSpec => ({
     { id: 'tipo', label: T(l, 'IVA de tus ventas', 'VAT on your sales'), def: 21, options: [{ value: '21', label: pct(21 / 100, l) }, { value: '10', label: pct(10 / 100, l) }, { value: '4', label: pct(4 / 100, l) }], avance: true },
     { id: 'ingPrev', label: T(l, 'Facturado en los trimestres anteriores del año, sin IVA', 'Invoiced in the year’s earlier quarters, excluding VAT'), def: 27000, unit: '€', max: 100000000, avance: true, showIf: (v) => v.trimestre > 1 },
     { id: 'gasPrev', label: T(l, 'Gastos de los trimestres anteriores del año', 'Expenses in the year’s earlier quarters'), def: 7500, unit: '€', max: 100000000, avance: true, showIf: (v) => v.trimestre > 1 },
-    { id: 'pagPrev', label: T(l, 'Pagado en los 130 anteriores del año', 'Paid in the year’s earlier 130s'), def: 0, unit: '€', max: 100000000, avance: true, showIf: (v) => v.trimestre > 1 },
     { id: 'comp', label: T(l, 'IVA a compensar de trimestres anteriores', 'VAT to offset from earlier quarters'), def: 0, unit: '€', max: 10000000, avance: true },
     { id: 'eds', label: T(l, 'Estimación directa simplificada', 'Simplified direct assessment'), def: 1, options: siNo(l), avance: true },
     anioFeld(l),
@@ -27,7 +26,9 @@ export default (l: L): MiniSpec => ({
     const iva = liquidar303({ ventas: { [tipo]: v.ventas }, compras: { general: conIva }, compensarAnterior: v.comp, trimestre: t, anio: a });
     const prev = t > 1;
     const ingresos = v.ventas + (prev ? v.ingPrev : 0), gastos = v.gastos + (prev ? v.gasPrev : 0);
-    const irpf = pago130({ ingresos, gastos, simplificada: v.eds === 1, pagosAnteriores: prev ? v.pagPrev : 0, retenciones: c2(ingresos * v.ret / 100), trimestre: t, anio: a });
+    // Les 130 antérieurs déjà payés = le 130 cumulé du trimestre précédent sur les mêmes chiffres (le visiteur ne les connaît pas).
+    const pagPrev = prev ? Math.max(0, pago130({ ingresos: v.ingPrev, gastos: v.gasPrev, simplificada: v.eds === 1, pagosAnteriores: 0, retenciones: c2(v.ingPrev * v.ret / 100), trimestre: t - 1, anio: a }).resultado) : 0;
+    const irpf = pago130({ ingresos, gastos, simplificada: v.eds === 1, pagosAnteriores: pagPrev, retenciones: c2(ingresos * v.ret / 100), trimestre: t, anio: a });
     const total = c2(Math.max(0, iva.resultado) + irpf.resultado);
     const p = plazo('303', t, a);
     return {
@@ -35,6 +36,7 @@ export default (l: L): MiniSpec => ({
       rows: [
         [T(l, 'Modelo 303 (IVA)', 'Modelo 303 (VAT)'), iva.resultado >= 0 ? eur(iva.resultado, l) : T(l, `${eur(-iva.resultado, l)} a tu favor`, `${eur(-iva.resultado, l)} in your favour`)],
         [T(l, 'Modelo 130 (IRPF)', 'Modelo 130 (income tax)'), eur(irpf.resultado, l)],
+        ...(prev ? [[T(l, 'Ya pagado en tus 130 anteriores del año (calculado con lo facturado antes)', 'Already paid in this year’s earlier 130s (worked out from earlier invoicing)'), eur(pagPrev, l)] as [string, string]] : []),
         [T(l, 'Retenciones que ya te hicieron tus clientes (año)', 'Withholding your clients already made (year)'), eur(irpf.c06, l)],
         [T(l, 'Plazo de los dos', 'Deadline for both'), fecha(p.fin, l)],
       ],
