@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+---
+<PageLayout title="Modelos Autónomo: who is behind these tax calculators" description="Who publishes Modelos Autónomo, where the figures for Spanish VAT and income-tax returns come from (BOE and AEAT), what we are not, and how to report an error." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Modelos Autónomo</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Modelos Autónomo is published by {AUTHOR_NAME}, an independent publisher based in France. It answers the question every autónomo (a self-employed person registered in Spain) faces each quarter: how much do I pay on the VAT return (modelo 303) and the income-tax prepayment (modelo 130), which box does each amount go in, and by what date?</p>
+    <h2>Why this site exists</h2>
+    <p>The answer is spread across the VAT Act, the Income Tax Act (IRPF), their regulations, the ministerial order behind each modelo (official tax form) and the instructions of the Spanish tax agency, the Agencia Tributaria or AEAT. Many calculators forget the flat allowance for hard-to-justify expenses, the withholding your clients already deducted, or carrying forward a negative 303. We put those pieces together and show every step.</p>
+    <h2>Where the figures come from</h2>
+    <p>Every value comes from the Spanish Official Gazette, the BOE (VAT Act 37/1992 and its Regulation, RD 1624/1992; Income Tax Act 35/2006 and its Regulation, RD 439/2007; the orders approving each modelo), or from the instructions on sede.agenciatributaria.gob.es, read on {displayDate(P.retrieved_at, 'en-GB')} and cited on every page. We apply the 2026 rules in force; for 2027 we only use what has been published. The calculation is set out in the <a href={route('method', lang)}>method</a>.</p>
+    <h2>What we are not</h2>
+    <p>{AUTHOR_NAME} is not the tax agency, nor a gestoría or asesoría fiscal (Spanish accounting and tax advice firms): it files no returns and gives no individual advice. Our results are calculations from your inputs; what counts is what you file with the AEAT. For your own case, ask the AEAT (its website, the INFORMA service or its tax information helpline) or an asesor fiscal (tax adviser); for self-employed social security contributions (RETA), ask the Seguridad Social through Import@ss.</p>
+    <h2>Funding and data</h2><p>The site is free and needs no sign-up. We take no commission, use no affiliate links and refer neither gestorías nor invoicing software. The calculation runs in your browser: nothing you type is sent. Should advertising ever appear here, it will never sit above the calculator or be presented as a recommendation.</p>
+    <h2>Why in English too</h2><p>Every page exists in English, for people who have moved to Spain, registered as autónomos and are meeting terms like modelo, IVA (VAT), IRPF (income tax) or pago fraccionado for the first time.</p>
+    <h2>Write to us</h2><p>A value has changed, a result differs from your return, a rule is summed up wrongly: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+    <p class="text-sm text-navy-700">Values read on <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'en-GB')}</time>.</p>
+  </div>
+</PageLayout>

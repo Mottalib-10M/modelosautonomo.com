@@ -1,0 +1,80 @@
+---
+/** Metodología y fuentes (page de confiance, RECETTE §8.2) : comment chaque calcul est fait, valeurs lues dans params-2026.json. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P, J } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { formatMoney, formatPercent, displayDate } from '../lib/format';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const tag = es ? 'es-ES' : 'en-GB';
+const $ = (n: number) => formatMoney(n, Number.isInteger(n) ? 0 : 2, lang);
+const pc = (x: number) => formatPercent(x, [0, 1, 2].find((k) => Math.abs(Math.round(x * 10 ** (k + 2)) - x * 10 ** (k + 2)) < 1e-6) ?? 2, lang);
+const d = (iso: string) => displayDate(iso, tag);
+const w = J(2026), w7 = J(2027);
+const mn = w.irpf130.minoracion;
+const f = (m: M.Modelo, t: M.Periodo, y: number) => d(M.plazo(m, t, y).fin);
+const title = es ? 'Modelos Autónomo: metodología, cálculos y fuentes 2026' : 'Modelos Autónomo: method, calculations and sources 2026';
+const description = es ? 'Cómo calculamos los modelos 303, 130, 131, 111, 115, 347 y 349: artículos de la LIVA y del RIRPF, plazos con traslado al día hábil y cambios del RDL 43/2026.' : 'How we work out modelos 303, 130, 131, 111, 115, 347 and 349: VAT Act and income-tax rules, deadlines moved to the next working day, and RDL 43/2026 changes.';
+const h1 = es ? 'Metodología y fuentes' : 'Method and sources';
+const path = route('method', lang);
+const sources = Object.values(P.sources);
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: es ? 'Inicio' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  {es ? (
+  <div class="prose prose-slate max-w-none">
+    <p>Cada valor que aplican las calculadoras está en un único archivo, <code>src/data/params-2026.json</code>, con su artículo o su orden ministerial, leído el {d(P.retrieved_at)} en el BOE o en la sede de la Agencia Tributaria (AEAT). Ninguna página escribe una cifra a mano: los importes de abajo se insertan desde ese archivo al construir el sitio. Calculamos 2026 (normativa vigente) y 2027 (solo lo publicado).</p>
+    <h2>1. Modelo 303: IVA trimestral</h2>
+    <p>IVA devengado = bases de tus ventas por su tipo ({pc(w.iva.general)}, {pc(w.iva.reducido)} o {pc(w.iva.superreducido)}). IVA deducible = bases de tus compras con factura por su tipo. La diferencia es el resultado del régimen general (casilla 46). En los tres primeros trimestres, las cuotas a compensar de periodos anteriores (casilla 110) solo se aplican hasta dejar el resultado a cero; un resultado negativo queda «a compensar» (casilla 72), durante cuatro años (art. 99.Cinco LIVA). En el último trimestre puedes aplicar todo el saldo y pedir la devolución (art. 115 LIVA). Redondeamos cada cuota al céntimo.</p>
+    <h2>2. Modelo 130: pago fraccionado del IRPF</h2>
+    <p>El 130 es acumulado: ingresos y gastos desde el 1 de enero. Aplicamos {pc(w.irpf130.tipo)} al rendimiento neto positivo (casilla 04), restamos lo pagado en los 130 anteriores del año (casilla 05) y las retenciones de tus facturas (casilla 06). Si tu rendimiento neto del año anterior no pasó de {$(mn[0][0])}, restamos {$(mn[0][1])} por trimestre; hasta {$(mn[1][0])}, {$(mn[1][1])}; hasta {$(mn[2][0])}, {$(mn[2][1])}; hasta {$(mn[3][0])}, {$(mn[3][1])} (art. 110.3.c RIRPF, casilla 13). Un resultado negativo no se devuelve: se resta en los trimestres siguientes del mismo año (casilla 15). En estimación directa simplificada sumamos a los gastos los de difícil justificación: {pc(w.eds.dificil_justificacion)} del rendimiento previo, con un máximo de {$(w.eds.dificil_tope)} al año; en el 4T de 2026, {pc(w.eds.dificil_t4)} con un máximo de {$(w.eds.dificil_tope_t4)}, por el Real Decreto-ley 43/2026. No modelamos la deducción por vivienda habitual (casilla 16), la sección agrícola ({pc(w.irpf130.agricola)} de los ingresos) ni las complementarias.</p>
+    <h2>3. Modelo 131: módulos</h2>
+    <p>{pc(w.irpf131.tipo_general)} del rendimiento neto anual por módulos con dos o más asalariados, {pc(w.irpf131.tipo_un_asalariado)} con uno y {pc(w.irpf131.tipo_sin_asalariado)} sin ninguno (art. 110.1.b RIRPF), menos las retenciones del trimestre y la misma minoración que el 130 (casilla 09). El rendimiento por módulos lo introduces tú: depende de los signos de tu actividad en la Orden del año.</p>
+    <h2>4. Retenciones: modelos 111, 115, 190 y 180</h2>
+    <p>Profesionales: {pc(w.retenciones.profesional)}, o {pc(w.retenciones.profesional_inicio)} el año de inicio y los dos siguientes (art. 95.1 RIRPF). Administradores: {pc(w.retenciones.administrador)}, o {pc(w.retenciones.administrador_pyme)} si la sociedad factura menos de {$(w.retenciones.administrador_pyme_cifra)}. Alquiler de locales: {pc(w.retenciones.alquiler)} de la renta sin IVA (art. 100 RIRPF), sin retención si el alquiler anual al mismo casero no pasa de {$(w.retenciones.alquiler_exento_hasta)}. Cuando el contrato fija la renta «neta», la base se obtiene dividiendo por (1 − {pc(w.retenciones.alquiler)}). Los resúmenes anuales 190 y 180 suman los cuatro trimestres.</p>
+    <h2>5. Declaraciones informativas: 347 y 349</h2>
+    <p>Modelo 347: un cliente o proveedor entra si el total del año, IVA incluido, supera {$(w.m347.umbral)} (art. 33 RGAT); cobros en efectivo por encima de {$(w.m347.efectivo)} aparte. Modelo 349: trimestral mientras las entregas y servicios a la UE no superen {$(w.m349.mensual)} en el trimestre ni en ninguno de los cuatro anteriores; si no, mensual (art. 81 RIVA).</p>
+    <h2>6. Plazos</h2>
+    <p>Trimestrales: del 1 al 20 de abril, julio y octubre; el 4T del 1 al 30 de enero para 303, 130, 131 y 349, y del 1 al 20 de enero para 111 y 115. Anuales: 390 hasta el 30 de enero, 190 y 180 hasta el 31 de enero, 347 durante febrero. Si el último día es sábado, domingo o festivo nacional, pasamos al siguiente día hábil (art. 30.5 de la Ley 39/2015). Así, el 4T de 2026 del 303 vence el {f('303', 4, 2026)}, el 390 el {f('390', 0, 2026)} y el 347 el {f('347', 0, 2026)}. La domiciliación termina el día 15 en los tres primeros trimestres; la del 4T la fija cada año el calendario de la AEAT, que para 2027 aún no está publicado.</p>
+    <h2>7. Lo que cambia en 2027</h2>
+    <p>El Real Decreto-ley 43/2026 (BOE del 25 de noviembre de 2026), que el Congreso debe convalidar en 30 días, prevé para 2027: pago fraccionado del {pc(w7.irpf130.tipo_reducido ?? 0)} si la cifra de negocios del año anterior es inferior a {$(w7.irpf130.tipo_reducido_cifra ?? 0)}; exención de pagos fraccionados por debajo de {$(w7.irpf130.exencion_cifra ?? 0)} con cuota diferencial negativa; y un régimen anual opcional de IVA hasta {$(w7.iva.regimen_anual_limite ?? 0)} de volumen de operaciones. Las calculadoras aplican el tipo de 2027 cuando eliges ese ejercicio; el régimen anual de IVA se explica, no se calcula, porque depende de la cuota del año anterior que la AEAT precalcula. Si el Congreso no lo convalida, volveremos a la regla anterior el mismo día.</p>
+    <h2>8. Lo que no somos</h2>
+    <ul>
+      <li>No somos la Agencia Tributaria ni una asesoría: los resultados son cálculos con tus datos; lo que cuenta es lo que presentas en la sede.</li>
+      <li>Sin comisiones ni enlaces de afiliación. El cálculo se hace en tu navegador; no se envía nada de lo que escribes.</li>
+    </ul>
+    <h2>Fuentes</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.es}</a></li>)}</ul>
+    <p class="text-sm text-navy-700">Valores leídos el <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+  ) : (
+  <div class="prose prose-slate max-w-none">
+    <p>Every value the calculators apply sits in one file, <code>src/data/params-2026.json</code>, with its article or ministerial order, read on {d(P.retrieved_at)} in the Spanish Official Gazette (BOE) or on the tax agency (AEAT) website. No page types a figure by hand: the amounts below are inserted from that file when the site is built. We cover 2026 (rules in force) and 2027 (published rules only).</p>
+    <h2>1. Modelo 303: quarterly VAT (IVA)</h2>
+    <p>Output VAT = the bases of your sales times their rate ({pc(w.iva.general)}, {pc(w.iva.reducido)} or {pc(w.iva.superreducido)}). Input VAT = the bases of your purchases with an invoice times their rate. The difference is the standard-scheme result (box 46). In the first three quarters, amounts carried forward from earlier periods (box 110) are applied only down to zero; a negative result is carried forward (box 72) for four years (s. 99.Cinco of the VAT Act). In the last quarter you may apply the whole balance and claim a refund (s. 115). Each amount is rounded to the cent.</p>
+    <h2>2. Modelo 130: income-tax (IRPF) prepayment</h2>
+    <p>The 130 is cumulative: income and expenses since 1 January. We apply {pc(w.irpf130.tipo)} to positive net income (box 04), then subtract this year’s earlier 130s (box 05) and the withholding on your invoices (box 06). If last year’s net income was no more than {$(mn[0][0])}, we deduct {$(mn[0][1])} per quarter; up to {$(mn[1][0])}, {$(mn[1][1])}; up to {$(mn[2][0])}, {$(mn[2][1])}; up to {$(mn[3][0])}, {$(mn[3][1])} (s. 110.3.c of the Income Tax Regulation, box 13). A negative result is not refunded: it is deducted in the same year’s later quarters (box 15). Under simplified direct assessment we add the hard-to-document allowance: {pc(w.eds.dificil_justificacion)} of the prior net income, up to {$(w.eds.dificil_tope)} a year; in Q4 2026, {pc(w.eds.dificil_t4)} up to {$(w.eds.dificil_tope_t4)}, under Royal Decree-law 43/2026. We do not model the main-home deduction (box 16), the farming section ({pc(w.irpf130.agricola)} of income) or supplementary returns.</p>
+    <h2>3. Modelo 131: módulos</h2>
+    <p>{pc(w.irpf131.tipo_general)} of yearly net income from módulos with two or more employees, {pc(w.irpf131.tipo_un_asalariado)} with one and {pc(w.irpf131.tipo_sin_asalariado)} with none (s. 110.1.b), less the quarter’s withholding and the same reduction as the 130 (box 09). You enter the módulos income yourself: it depends on your activity’s indicators in that year’s Order.</p>
+    <h2>4. Withholding: modelos 111, 115, 190 and 180</h2>
+    <p>Professionals: {pc(w.retenciones.profesional)}, or {pc(w.retenciones.profesional_inicio)} in the start year and the next two (s. 95.1). Company directors: {pc(w.retenciones.administrador)}, or {pc(w.retenciones.administrador_pyme)} if the company’s turnover is under {$(w.retenciones.administrador_pyme_cifra)}. Renting premises: {pc(w.retenciones.alquiler)} of the rent excluding VAT (s. 100), none if the year’s rent to the same landlord is no more than {$(w.retenciones.alquiler_exento_hasta)}. When the lease sets a “net” rent, the base is that rent divided by (1 − {pc(w.retenciones.alquiler)}). The annual summaries 190 and 180 add up the four quarters.</p>
+    <h2>5. Information returns: 347 and 349</h2>
+    <p>Modelo 347: a client or supplier is included if the year’s total, VAT included, exceeds {$(w.m347.umbral)} (s. 33 of the general tax management regulation); cash receipts above {$(w.m347.efectivo)} separately. Modelo 349: quarterly while EU sales and services stay at or below {$(w.m349.mensual)} in the quarter and in each of the previous four; otherwise monthly (s. 81 of the VAT Regulation).</p>
+    <h2>6. Deadlines</h2>
+    <p>Quarterly: 1 to 20 April, July and October; Q4 from 1 to 30 January for 303, 130, 131 and 349, and 1 to 20 January for 111 and 115. Annual: 390 by 30 January, 190 and 180 by 31 January, 347 during February. When the last day is a Saturday, Sunday or national holiday, we move to the next working day (s. 30.5 of Act 39/2015). So the Q4 2026 303 is due on {f('303', 4, 2026)}, the 390 on {f('390', 0, 2026)} and the 347 on {f('347', 0, 2026)}. Direct debit closes on the 15th in the first three quarters; the Q4 date is set each year by the AEAT calendar, not yet published for 2027.</p>
+    <h2>7. What changes in 2027</h2>
+    <p>Royal Decree-law 43/2026 (BOE of 25 November 2026), which Congress must validate within 30 days, provides for 2027: a {pc(w7.irpf130.tipo_reducido ?? 0)} prepayment rate if last year’s turnover was under {$(w7.irpf130.tipo_reducido_cifra ?? 0)}; no prepayments below {$(w7.irpf130.exencion_cifra ?? 0)} with a negative final tax balance; and an optional annual VAT scheme up to {$(w7.iva.regimen_anual_limite ?? 0)} of turnover. The calculators apply the 2027 rate when you pick that year; the annual VAT scheme is explained, not calculated, as it relies on last year’s figure that the AEAT pre-computes. If Congress does not validate it, we revert to the previous rule the same day.</p>
+    <h2>8. What we are not</h2>
+    <ul>
+      <li>Not the Spanish tax agency and not a tax adviser: results are calculations from your inputs; what counts is what you file on the AEAT website.</li>
+      <li>No commission and no affiliate links. The calculation runs in your browser; nothing you type is sent.</li>
+    </ul>
+    <h2>Sources</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.en}</a></li>)}</ul>
+    <p class="text-sm text-navy-700">Values read on <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+  )}
+</PageLayout>

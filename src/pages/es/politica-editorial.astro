@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'es';
+---
+<PageLayout title="Política editorial de Modelos Autónomo: fuentes y errores" description="De dónde salen las cifras de los modelos 303, 130, 111 y 115, quién responde de ellas, cada cuánto se revisan, cómo tratamos 2027 y qué hacemos ante un error." lang={lang} noindex={true} breadcrumbs={[{ label: 'Política editorial' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Política editorial y correcciones</h1>
+    <p>Un valor erróneo significa pagar de más, pagar de menos o presentar fuera de plazo. Aquí explicamos de dónde salen nuestras cifras y qué hacemos cuando una está mal.</p>
+    <h2>Responsabilidad</h2><p>{AUTHOR_NAME} responde de cada valor, cada cálculo y cada regla resumida en {SITE_NAMES[lang]}. Si una cifra no coincide con su referencia, avísanos en <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Solo fuentes oficiales</h2>
+    <ul>
+      <li><strong>Las reglas</strong> salen del BOE: Ley 37/1992 del IVA y su Reglamento (RD 1624/1992), Ley 35/2006 del IRPF y su Reglamento (RD 439/2007), Ley 58/2003 General Tributaria y las órdenes ministeriales que aprueban cada modelo.</li>
+      <li><strong>Los plazos, casillas y criterios</strong> salen de las instrucciones y del calendario del contribuyente publicados en sede.agenciatributaria.gob.es. Cada valor aparece con su enlace y la fecha de lectura.</li>
+    </ul>
+    <p>Ningún valor sale de un foro, un blog u otra calculadora. Lo que solo existe como proyecto se presenta como proyecto y no se usa en el cálculo.</p>
+    <h2>Sin recomendaciones ni comisiones</h2><p>No recomendamos gestorías, asesorías ni programas, y nadie ha pagado por aparecer aquí. No hay enlaces de afiliación.</p>
+    <h2>Pruebas antes de publicar</h2><p>Tipos de IVA, porcentajes del pago fraccionado, retenciones y plazos están cubiertos por pruebas, algunas construidas con los ejemplos de las instrucciones oficiales; una actualización que no las supera no se publica.</p>
+    <h2>Actualización</h2><p>Los valores se releen con cada cambio de año, cada modificación normativa o de un modelo, y como mínimo cada {REVIEW_CYCLE_MONTHS} meses; la fecha de lectura figura en cada página.</p>
+    <h2>Cómo corregimos</h2>
+    <ol><li>Comprobación en la fuente.</li><li>Corrección del fichero de parámetros y nueva prueba.</li><li>Nueva fecha en las páginas afectadas.</li></ol>
+    <h2>Independencia</h2><p>Ningún vínculo comercial con gestorías, asesorías fiscales, bancos ni proveedores de software. Si lo hubiera, se indicaría claramente.</p>
+    <p>Consulta también la <a href={route('method', lang)}>metodología</a>. Actualizado: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

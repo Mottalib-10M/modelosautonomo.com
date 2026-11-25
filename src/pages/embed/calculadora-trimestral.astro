@@ -1,0 +1,23 @@
+---
+/** Página insertable (iframe): la calculadora trimestral sin navegación. noindex, fuera del sitemap (astro.config). */
+import '../../styles/global.css';
+import TrimestreCalc from '../../components/calc/TrimestreCalc';
+import { SITE_URL } from '../../data/site-config';
+import { P } from '../../lib/engine/params';
+import { displayDate } from '../../lib/format';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modelos 303 y 130 del autónomo · widget</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`${SITE_URL}/es/`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  </head>
+  <body class="bg-white p-2 text-navy-900">
+    <TrimestreCalc client:load lang="es" id="embed" />
+    <p class="mt-2 text-center text-xs text-navy-700"><a href={`${SITE_URL}/es/`} target="_blank" rel="noopener" class="underline">Modelos del autónomo · cifras</a> {displayDate(P.retrieved_at, 'es-ES')}</p>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+import { plazoDesde, plazo, J } from '../engine';
+import { T, fecha, mesOpciones, isoDe, type L } from './_kit';
+import type { MiniSpec } from '../mini-types';
+/** Baja de autónomo : délais Seguridad Social (RETA), censo (036) et derniers modelos. */
+export default (l: L): MiniSpec => ({
+  title: T(l, 'Tus plazos para darte de baja', 'Your deadlines to close as autónomo'),
+  cta: T(l, 'Calcular el último trimestre (303 y 130)', 'Work out your last quarter (303 and 130)'),
+  exemple: T(l, 'Ejemplo: cese de la actividad el 31 de diciembre', 'Example: business closes on 31 December'),
+  inputs: [
+    { id: 'dia', label: T(l, 'Último día de actividad', 'Last day of activity'), def: 31, max: 31 },
+    { id: 'mes', label: T(l, 'Mes', 'Month'), def: 12, options: mesOpciones(l) },
+    { id: 'anio', label: T(l, 'Año', 'Year'), def: 2026, options: [{ value: '2026', label: '2026' }, { value: '2027', label: '2027' }] },
+  ],
+  run: (v) => {
+    const a = v.anio === 2027 ? 2027 : 2026, cese = isoDe(a, v.mes, v.dia), c = J(a).censo;
+    const t = (Math.ceil(v.mes / 3) as 1 | 2 | 3 | 4);
+    const reta = plazoDesde(cese, c.baja_reta_dias, 'dias');
+    return {
+      head: [T(l, 'Baja en la Seguridad Social, como tarde', 'Social Security closing, at the latest'), fecha(reta, l)],
+      rows: [
+        [T(l, 'Baja en Hacienda (modelo 036)', 'Tax-agency closing (modelo 036)'), fecha(plazoDesde(cese, c.baja_meses, 'meses'), l)],
+        [T(l, `Último 303 y 130 (${t}T)`, `Last 303 and 130 (Q${t})`), fecha(plazo('303', t, a).fin, l)],
+        [T(l, 'Resúmenes anuales (390, 190, 180)', 'Annual summaries (390, 190, 180)'), T(l, `enero de ${a + 1}`, `January ${a + 1}`)],
+        [T(l, 'Declaración de la renta', 'Income-tax return'), T(l, `primavera de ${a + 1}`, `spring ${a + 1}`)],
+      ],
+      note: T(l, `Pedida en ${c.baja_reta_dias} días, la baja surte efecto el día del cese (hasta tres bajas al año).`, `Requested within ${c.baja_reta_dias} days, the closing takes effect on your last day (up to three per year).`),
+    };
+  },
+});

@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'es';
+---
+<PageLayout title="Contacto de Modelos Autónomo: errores, método e inserción" description="Escribe al editor de Modelos Autónomo para avisar de un valor que ha cambiado, una regla mal resumida o una duda de método, o para insertar la calculadora." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contacto' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contacto</h1>
+    <p>Una sola dirección, leída cada semana: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. No somos la Agencia Tributaria ni una gestoría: las dudas sobre tu declaración o una notificación van a la AEAT (sede, INFORMA o su teléfono de información tributaria) o a tu asesor fiscal.</p>
+    <h2>Avisar de un error</h2>
+    <p>Indica el valor y la referencia que ha cambiado (BOE, orden del modelo, instrucciones de la sede), o envía el enlace de la calculadora, que solo contiene tus datos introducidos. No nos mandes declaraciones, NIF ni certificados: no los necesitamos. El procedimiento está en la <a href={route('editorial', lang)}>política editorial</a>.</p>
+    <h2>Lo que no podemos hacer</h2>
+    <p>No asesoramos casos individuales, no revisamos declaraciones ni requerimientos, no presentamos modelos y no recomendamos gestorías. Para tu situación personal, la AEAT o un asesor fiscal; para la cuota de autónomo y el RETA, la Seguridad Social (Import@ss).</p>
+    <h2>Insertar la calculadora</h2>
+    <p>Gestorías, coworkings, asociaciones de autónomos, grupos de expatriados y blogs: la calculadora se inserta gratis con un iframe. El código está en <a href={route('widget', lang)}>Insertar la calculadora</a>.</p>
+    <h2>Editor</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} es responsable de los contenidos de {SITE_NAMES[lang]}; los datos completos están en el <a href={route('terms', lang)}>aviso legal</a>. Actualizado: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

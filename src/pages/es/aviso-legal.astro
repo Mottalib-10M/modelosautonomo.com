@@ -1,0 +1,34 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'es';
+---
+<PageLayout title="Aviso legal de Modelos Autónomo: editor, alojamiento y uso" description="Aviso legal de Modelos Autónomo: editor, alojamiento, finalidad del sitio, datos oficiales usados (BOE y AEAT), sin asesoramiento fiscal y responsabilidad." lang={lang} noindex={true} breadcrumbs={[{ label: 'Aviso legal' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Aviso legal</h1>
+    <p>Datos del titular del sitio conforme al artículo 6 de la ley francesa n.º 2004-575 (LCEN), país de establecimiento del editor, y al artículo 10 de la Ley 34/2002 (LSSI).</p>
+    <h2>Editor</h2>
+    <LegalIdentity lang={lang} />
+    <p>Correo electrónico: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+    <p>Responsable de la publicación: {AUTHOR_NAME}, con la dirección indicada arriba, para los contenidos de {SITE_URL}.</p>
+    <h2>Alojamiento</h2>
+    <LegalIdentity mode="hosting" lang={lang} />
+    <h2>Finalidad del sitio y ausencia de asesoramiento</h2>
+    <p>El sitio calcula gratis, con los datos que introduce cada visitante, los importes de los modelos de la Agencia Tributaria que presentan los autónomos en España (IVA, pagos fraccionados del IRPF, retenciones y declaraciones informativas) y sus plazos. Los resultados son cálculos basados en la normativa publicada en el BOE y en las instrucciones de la AEAT; no constituyen asesoramiento fiscal y no sustituyen a un asesor fiscal ni a la información de la propia Agencia Tributaria. {SITE_NAMES[lang]} no es la Agencia Tributaria, no presenta declaraciones, no cobra comisiones, no contiene enlaces de afiliación y no recomienda gestorías ni programas.</p>
+    <h2>Datos utilizados</h2>
+    <p>Textos publicados en el BOE (Ley 37/1992 del IVA y RD 1624/1992, Ley 35/2006 del IRPF y RD 439/2007, órdenes ministeriales de aprobación de cada modelo) e instrucciones y calendario del contribuyente de sede.agenciatributaria.gob.es. Cada valor se cita con su enlace y la fecha de lectura.</p>
+    <h2>Responsabilidad</h2>
+    <p>Los datos se revisan con cuidado, sin garantía de ausencia de errores ni de disponibilidad permanente. El editor no responde de decisiones tomadas únicamente a partir de un importe o una fecha mostrados aquí. Los contenidos de las páginas enlazadas son responsabilidad de sus titulares. Los errores se comunican por la <a href={route('contact', lang)}>página de contacto</a>.</p>
+    <h2>Propiedad intelectual</h2>
+    <p>Textos, gráficos y código están protegidos; se permiten citas breves con enlace a la página de origen.</p>
+    <h2>Insertar la calculadora</h2><p>La calculadora puede insertarse gratis con un iframe, manteniendo el enlace visible: consulta <a href={route('widget', lang)}>Insertar la calculadora</a>.</p>
+    {/* gen-legal-pages:terms */}
+    <h2>Datos personales y cookies</h2>
+    {GA4_ID ? (<p>Lo que introduce en las calculadoras no sale de su navegador. El sitio instala cookies de medición de audiencia de Google Analytics (<code>_ga</code>, <code>_ga_{GA4_ID.replace('G-', '')}</code>, 13 meses como máximo), sin publicidad{CLARITY_ID && '; la estabilidad de las páginas se mide con Microsoft Clarity, sin cookies'}. Detalles, base jurídica y cómo oponerse: <a href={route('privacy', lang)}>política de privacidad</a> y página de <a href={route('cookies', lang)}>cookies</a>.</p>) : (<p>Lo que introduce en las calculadoras no sale de su navegador y el sitio no instala cookies{CLARITY_ID && '; la estabilidad de las páginas se mide de forma anónima con Microsoft Clarity, sin cookies'}. Véase la <a href={route('privacy', lang)}>política de privacidad</a> y la página de <a href={route('cookies', lang)}>cookies</a>.</p>)}
+    {/* /gen-legal-pages:terms */}
+    <h2>Resolución de litigios</h2><p>El editor no está obligado ni se compromete a participar en procedimientos de resolución alternativa de litigios ante una entidad de consumo.</p>
+    <p>Actualizado: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,37 @@
+import { pago130, plazo, J } from '../engine';
+import { T, eur, pct, fecha, trimestreFeld, anioFeld, anioDe, trimDe, siNo, type L } from './_kit';
+import type { MiniSpec } from '../mini-types';
+/** Modelo 130 : 20 % du rendement cumulé, moins les 130 déjà payés et les retenciones, moins la minoración. */
+export default (l: L): MiniSpec => ({
+  title: T(l, 'Calcula tu modelo 130', 'Work out your modelo 130'),
+  cta: T(l, 'Calcular el trimestre completo (303 y 130)', 'Work out the full quarter (303 and 130)'),
+  exemple: (v) => T(l, `Ejemplo: ${eur(v.ing, l)} de ingresos y ${eur(v.gas, l)} de gastos del 1 de enero al cierre del trimestre`, `Example: ${eur(v.ing, l)} income and ${eur(v.gas, l)} expenses from 1 January to the end of the quarter`),
+  inputs: [
+    { id: 'ing', label: T(l, 'Ingresos desde el 1 de enero (sin IVA)', 'Income since 1 January (excluding VAT)'), help: T(l, 'Acumulado del año: en el 3T, enero a septiembre.', 'Year to date: for Q3, January to September.'), def: 30000, unit: '€', max: 10000000 },
+    { id: 'gas', label: T(l, 'Gastos deducibles desde el 1 de enero (sin IVA)', 'Deductible expenses since 1 January (excluding VAT)'), help: T(l, 'Incluye tu cuota de autónomo y los gastos con factura de la actividad.', 'Include your autónomo social-security fee and business expenses with invoices.'), def: 9000, unit: '€', max: 10000000 },
+    trimestreFeld(l, 3),
+    { id: 'pag', label: T(l, 'Pagado en los 130 anteriores de este año', 'Already paid in this year’s earlier 130s'), def: 1200, unit: '€', max: 10000000, showIf: (v) => v.trimestre > 1 },
+    { id: 'ret', label: T(l, 'Retenciones que te han hecho en el año (facturas)', 'Withholding deducted from your invoices this year'), def: 0, unit: '€', max: 10000000, avance: true },
+    { id: 'eds', label: T(l, 'Estimación directa simplificada (la habitual)', 'Simplified direct assessment (the usual one)'), help: T(l, 'Suma un porcentaje fijo de gastos de difícil justificación.', 'Adds a fixed allowance for hard-to-document expenses.'), def: 1, options: siNo(l), avance: true },
+    { id: 'ant', label: T(l, 'Rendimiento neto del año pasado', 'Last year’s net income'), help: T(l, 'Si fue de 12 000 € o menos, restas una cantidad fija cada trimestre.', 'If it was €12,000 or less, you deduct a fixed amount each quarter.'), def: 20000, unit: '€', max: 10000000, avance: true },
+    { id: 'cifra', label: T(l, 'Facturación del año anterior (para el tipo de 2027)', 'Last year’s turnover (for the 2027 rate)'), help: T(l, `Por debajo de ${eur(J(2027).irpf130.tipo_reducido_cifra ?? 0, l)}, el pago de 2027 baja al ${pct(J(2027).irpf130.tipo_reducido ?? 0, l)}.`, `Below ${eur(J(2027).irpf130.tipo_reducido_cifra ?? 0, l)}, the 2027 rate drops to ${pct(J(2027).irpf130.tipo_reducido ?? 0, l)}.`), def: 40000, unit: '€', max: 100000000, avance: true, showIf: (v) => v.anio === 2027 },
+    anioFeld(l),
+  ],
+  run: (v) => {
+    const t = trimDe(v), a = anioDe(v);
+    const r = pago130({ ingresos: v.ing, gastos: v.gas, simplificada: v.eds === 1, pagosAnteriores: t > 1 ? v.pag : 0, retenciones: v.ret, rendAnterior: v.ant, cifraAnterior: v.cifra, trimestre: t, anio: a });
+    const p = plazo('130', t, a);
+    return {
+      head: [T(l, 'Modelo 130: a ingresar', 'Modelo 130: to pay'), eur(r.resultado, l)],
+      rows: [
+        [T(l, 'Rendimiento neto acumulado (casilla 03)', 'Year-to-date net income (box 03)'), eur(r.c03, l)],
+        [T(l, `${pct(r.tipo, l)} de ese rendimiento (casilla 04)`, `${pct(r.tipo, l)} of that income (box 04)`), eur(r.c04, l)],
+        ...(r.dificil ? [[T(l, 'Incluye gastos de difícil justificación', 'Includes the hard-to-document allowance'), eur(r.dificil, l)] as [string, string]] : []),
+        [T(l, 'Menos pagos anteriores y retenciones (05 y 06)', 'Less earlier payments and withholding (05 and 06)'), eur(-(r.c05 + r.c06), l)],
+        ...(r.c13 ? [[T(l, 'Minoración por rendimientos bajos (casilla 13)', 'Low-income reduction (box 13)'), eur(-r.c13, l)] as [string, string]] : []),
+        [T(l, `Plazo del ${t}T`, `Q${t} deadline`), fecha(p.fin, l)],
+      ],
+      alert: r.negativo ? T(l, `Sale negativo (${eur(r.negativo, l)}): presentas el 130 sin pagar y lo restas en los próximos trimestres del año.`, `Negative (${eur(r.negativo, l)}): you file the 130 with nothing to pay and deduct it in the year’s next quarters.`) : undefined,
+    };
+  },
+});

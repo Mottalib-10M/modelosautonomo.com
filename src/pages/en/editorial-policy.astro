@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title="Editorial policy of Modelos Autónomo: sources and errors" description="Where the figures for Spanish modelos 303, 130, 111 and 115 come from, who answers for them, how often they are checked and what we do after an error." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy and corrections</h1>
+    <p>A wrong value means paying too much, paying too little or filing late. Here is where our figures come from and what we do when one is wrong.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every value, every calculation and every rule summed up on {SITE_NAMES[lang]}. A figure that does not match its reference can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Official sources only</h2>
+    <ul>
+      <li><strong>The rules</strong> come from the Spanish Official Gazette (BOE): VAT Act 37/1992 and its Regulation (RD 1624/1992), Income Tax Act 35/2006 and its Regulation (RD 439/2007), General Tax Act 58/2003 and the ministerial orders approving each modelo.</li>
+      <li><strong>Deadlines, boxes and criteria</strong> come from the instructions and taxpayer calendar published on sede.agenciatributaria.gob.es. Each value is given with its link and the date it was read.</li>
+    </ul>
+    <p>No value comes from a forum, a blog or another calculator. What exists only as a draft is shown as a draft and never used in a calculation.</p>
+    <h2>No recommendation, no commission</h2><p>We recommend no gestoría, tax adviser or software, and no one has paid to be named here. There are no affiliate links.</p>
+    <h2>Checks before publication</h2><p>VAT rates, prepayment percentages, withholding rates and deadlines are covered by tests, some built on the worked examples in the official instructions; an update that fails them is not published.</p>
+    <h2>Update schedule</h2><p>Values are reread at every turn of the year, whenever the law or a modelo changes, and at least every {REVIEW_CYCLE_MONTHS} months; the date read is shown on every page.</p>
+    <h2>Handling errors</h2>
+    <ol><li>Check against the source.</li><li>Fix the parameter file, add a test.</li><li>New date on the pages concerned.</li></ol>
+    <h2>Independence</h2><p>No commercial link with any gestoría, tax adviser, bank or software vendor. Any such link would be stated plainly.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,422 @@
+{
+ "_lisezmoi": "Tous les paramètres que les calculatrices appliquent (RECETTE §4). Chaque valeur porte sa source (clé de « sources ») et a été lue le retrieved_at sur la page officielle citée. Deux années : 2026 (en vigueur) et 2027 (publiée ; sans texte nouveau, la règle de 2026 continue, ce que dit « _nota_2027 »).",
+ "year": 2026,
+ "retrieved_at": "2026-11-25",
+ "valid_from": "2026-01-01",
+ "valid_to": "2027-12-31",
+ "_nota_2027": "2027 : RDL 43/2026 du 24 novembre (BOE du 25 novembre 2026, en vigueur le 26) : taux du pago fraccionado 19 % si le chiffre d'affaires de l'année précédente est inférieur à 250 000 €, dispense de pagos fraccionados sous 85 000 € avec cuota diferencial négative, régime annuel optionnel d'IVA sous 85 000 € de volume d'opérations, limites des módulos 250 000 / 125 000 € prorogées jusqu'à 2027 ; 2026 : gastos de difícil justificación 10 % plafonnés à 3 000 € et réduction générale des módulos + 5 points, au 4T. Décret-loi à convalider par le Congrès dans les 30 jours (art. 86 de la Constitution). Orden HAC/1161/2026 (módulos 2027, réduction 5 %). Calendrier du contribuable 2027 de la AEAT non publié au 25/11/2026 : délais 2027 calculés avec la règle (art. 30.5 Ley 39/2015). Taux d'IVA 2027 : aucun changement publié.",
+ "anios": {
+  "2026": {
+   "iva": {
+    "general": 0.21,
+    "reducido": 0.1,
+    "superreducido": 0.04,
+    "recargo": {
+     "general": 0.052,
+     "reducido": 0.014,
+     "superreducido": 0.005
+    },
+    "recargo_tabaco": 0.0175,
+    "_src": "liva90, liva91, liva161",
+    "gran_empresa": 6010121.04,
+    "regimen_anual_limite": null
+   },
+   "irpf130": {
+    "tipo": 0.2,
+    "agricola": 0.02,
+    "exencion_retencion": 0.7,
+    "minoracion": [
+     [
+      9000,
+      100
+     ],
+     [
+      10000,
+      75
+     ],
+     [
+      11000,
+      50
+     ],
+     [
+      12000,
+      25
+     ]
+    ],
+    "_src": "rirpf109, rirpf110",
+    "tipo_reducido": null,
+    "tipo_reducido_cifra": null,
+    "exencion_cifra": null
+   },
+   "eds": {
+    "dificil_justificacion": 0.05,
+    "dificil_tope": 2000,
+    "limite_cifra": 600000,
+    "_src": "rirpf30, rdl43",
+    "dificil_t4": 0.1,
+    "dificil_tope_t4": 3000
+   },
+   "irpf131": {
+    "tipo_general": 0.04,
+    "tipo_un_asalariado": 0.03,
+    "tipo_sin_asalariado": 0.02,
+    "tipo_ventas": 0.02,
+    "limite_rendimientos": 250000,
+    "limite_empresarios": 125000,
+    "limite_compras": 250000,
+    "_src": "rirpf110, lirpf31",
+    "reduccion_general": 0.1,
+    "_nota": "2026 : 5 % (Orden HAC/1425/2025) + 5 points (RDL 43/2026), appliqué au pago du 4T"
+   },
+   "retenciones": {
+    "profesional": 0.15,
+    "profesional_inicio": 0.07,
+    "inicio_anios": 3,
+    "alquiler": 0.19,
+    "alquiler_exento_hasta": 900,
+    "administrador": 0.35,
+    "administrador_pyme": 0.19,
+    "administrador_pyme_cifra": 100000,
+    "cursos": 0.15,
+    "modulos": 0.01,
+    "_src": "rirpf95, rirpf100, rirpf101, rirpf75",
+    "profesional_reducido_ingresos": 15000
+   },
+   "m347": {
+    "umbral": 3005.06,
+    "efectivo": 6000,
+    "_src": "rgat33, rgat34"
+   },
+   "m349": {
+    "mensual": 50000,
+    "_src": "riva81"
+   },
+   "censo": {
+    "modificacion_meses": 1,
+    "baja_meses": 1,
+    "baja_reta_dias": 6,
+    "_src": "rgat9, rgat10, rgat11, rd84art32"
+   },
+   "societario": {
+    "base_minima_mensual": 1424.4,
+    "pct_familia": 0.5,
+    "pct_solo": 0.3333333333333333,
+    "pct_direccion": 0.25,
+    "_src": "lgss"
+   }
+  },
+  "2027": {
+   "iva": {
+    "general": 0.21,
+    "reducido": 0.1,
+    "superreducido": 0.04,
+    "recargo": {
+     "general": 0.052,
+     "reducido": 0.014,
+     "superreducido": 0.005
+    },
+    "recargo_tabaco": 0.0175,
+    "_src": "liva90, liva91, liva161",
+    "gran_empresa": 6010121.04,
+    "regimen_anual_limite": 85000
+   },
+   "irpf130": {
+    "tipo": 0.2,
+    "agricola": 0.02,
+    "exencion_retencion": 0.7,
+    "minoracion": [
+     [
+      9000,
+      100
+     ],
+     [
+      10000,
+      75
+     ],
+     [
+      11000,
+      50
+     ],
+     [
+      12000,
+      25
+     ]
+    ],
+    "_src": "rirpf109, rirpf110, rdl43",
+    "tipo_reducido": 0.19,
+    "tipo_reducido_cifra": 250000,
+    "exencion_cifra": 85000
+   },
+   "eds": {
+    "dificil_justificacion": 0.05,
+    "dificil_tope": 2000,
+    "limite_cifra": 600000,
+    "_src": "rirpf30"
+   },
+   "irpf131": {
+    "tipo_general": 0.04,
+    "tipo_un_asalariado": 0.03,
+    "tipo_sin_asalariado": 0.02,
+    "tipo_ventas": 0.02,
+    "limite_rendimientos": 250000,
+    "limite_empresarios": 125000,
+    "limite_compras": 250000,
+    "_src": "rirpf110, lirpf31",
+    "reduccion_general": 0.05
+   },
+   "retenciones": {
+    "profesional": 0.15,
+    "profesional_inicio": 0.07,
+    "inicio_anios": 3,
+    "alquiler": 0.19,
+    "alquiler_exento_hasta": 900,
+    "administrador": 0.35,
+    "administrador_pyme": 0.19,
+    "administrador_pyme_cifra": 100000,
+    "cursos": 0.15,
+    "modulos": 0.01,
+    "_src": "rirpf95, rirpf100, rirpf101, rirpf75",
+    "profesional_reducido_ingresos": 15000
+   },
+   "m347": {
+    "umbral": 3005.06,
+    "efectivo": 6000,
+    "_src": "rgat33, rgat34"
+   },
+   "m349": {
+    "mensual": 50000,
+    "_src": "riva81"
+   },
+   "censo": {
+    "modificacion_meses": 1,
+    "baja_meses": 1,
+    "baja_reta_dias": 6,
+    "_src": "rgat9, rgat10, rgat11, rd84art32"
+   },
+   "societario": {
+    "base_minima_mensual": null,
+    "pct_familia": 0.5,
+    "pct_solo": 0.3333333333333333,
+    "pct_direccion": 0.25,
+    "_src": "lgss"
+   }
+  }
+ },
+ "plazos": {
+  "303": {
+   "dia_fin": 20,
+   "dia_fin_t4": 30,
+   "dom": 15
+  },
+  "130": {
+   "dia_fin": 20,
+   "dia_fin_t4": 30,
+   "dom": 15
+  },
+  "131": {
+   "dia_fin": 20,
+   "dia_fin_t4": 30,
+   "dom": 15
+  },
+  "111": {
+   "dia_fin": 20,
+   "dom": 15
+  },
+  "115": {
+   "dia_fin": 20,
+   "dom": 15
+  },
+  "349": {
+   "dia_fin": 20,
+   "dia_fin_t4": 30
+  },
+  "390": {
+   "mes": 1,
+   "dia_fin": 30
+  },
+  "190": {
+   "mes": 1,
+   "dia_fin": 31
+  },
+  "180": {
+   "mes": 1,
+   "dia_fin": 31
+  },
+  "347": {
+   "mes": 2,
+   "dia_fin": "fin_mes"
+  }
+ },
+ "festivos_nacionales": [
+  "2026-01-01",
+  "2026-01-06",
+  "2026-04-03",
+  "2026-05-01",
+  "2026-08-15",
+  "2026-10-12",
+  "2026-11-01",
+  "2026-12-08",
+  "2026-12-25",
+  "2027-01-01",
+  "2027-01-06",
+  "2027-03-26",
+  "2027-05-01",
+  "2027-08-15",
+  "2027-10-12",
+  "2027-11-01",
+  "2027-12-06",
+  "2027-12-08",
+  "2027-12-25",
+  "2028-01-01",
+  "2028-01-06"
+ ],
+ "sources": {
+  "liva": {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740",
+   "label": {
+    "es": "Ley 37/1992, del Impuesto sobre el Valor Añadido (texto consolidado, BOE)",
+    "en": "Spanish VAT Act 37/1992 (consolidated text, BOE)"
+   },
+   "published": "1992-12-29"
+  },
+  "riva": {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28925",
+   "label": {
+    "es": "Real Decreto 1624/1992, Reglamento del IVA (texto consolidado, BOE)",
+    "en": "Royal Decree 1624/1992, VAT Regulation (consolidated text, BOE)"
+   },
+   "published": "1992-12-31"
+  },
+  "lirpf": {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+   "label": {
+    "es": "Ley 35/2006, del Impuesto sobre la Renta de las Personas Físicas (texto consolidado, BOE)",
+    "en": "Spanish Income Tax Act 35/2006 (consolidated text, BOE)"
+   },
+   "published": "2006-11-29"
+  },
+  "rirpf": {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820",
+   "label": {
+    "es": "Real Decreto 439/2007, Reglamento del IRPF (texto consolidado, BOE)",
+    "en": "Royal Decree 439/2007, Income Tax Regulation (consolidated text, BOE)"
+   },
+   "published": "2007-03-31"
+  },
+  "rgat": {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-15984",
+   "label": {
+    "es": "Real Decreto 1065/2007, Reglamento general de gestión e inspección tributaria (censo, modelo 347)",
+    "en": "Royal Decree 1065/2007, general tax management regulation (registration, modelo 347)"
+   },
+   "published": "2007-09-05"
+  },
+  "rdl43": {
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701",
+   "label": {
+    "es": "Real Decreto-ley 43/2026, de 24 de noviembre, medidas tributarias para autónomos (BOE núm. 293)",
+    "en": "Royal Decree-law 43/2026 of 24 November, tax measures for the self-employed (BOE no. 293)"
+   },
+   "published": "2026-11-25"
+  },
+  "ley39": {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565",
+   "label": {
+    "es": "Ley 39/2015, del Procedimiento Administrativo Común, art. 30 (cómputo de plazos)",
+    "en": "Act 39/2015 on administrative procedure, s. 30 (how deadlines are counted)"
+   },
+   "published": "2015-10-02"
+  },
+  "aeat303": {
+   "url": "https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/iva/modelo-303-iva-autoliquidacion_/instrucciones-2026/instrucciones-02-12-2t-4t-2026.html",
+   "label": {
+    "es": "Agencia Tributaria: instrucciones del modelo 303 (2026)",
+    "en": "Tax agency (AEAT): modelo 303 instructions (2026)"
+   }
+  },
+  "aeat130": {
+   "url": "https://sede.agenciatributaria.gob.es/Sede/impuestos-tasas/impuesto-sobre-renta-personas-fisicas/modelo-130-irpf______esionales-estimacion-directa-fraccionado_/instrucciones.html",
+   "label": {
+    "es": "Agencia Tributaria: instrucciones del modelo 130",
+    "en": "Tax agency (AEAT): modelo 130 instructions"
+   }
+  },
+  "aeat111": {
+   "url": "https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/pagos-cuenta/modelo-111-reten_____moniales-imputaciones-renta-autoliquidacion_/instrucciones.html",
+   "label": {
+    "es": "Agencia Tributaria: instrucciones del modelo 111",
+    "en": "Tax agency (AEAT): modelo 111 instructions"
+   }
+  },
+  "aeatTipos": {
+   "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/IVA/IVA_reperc/Tipos_IVA_2026_26_02_2026.pdf",
+   "label": {
+    "es": "Agencia Tributaria: tipos impositivos del IVA en 2026",
+    "en": "Tax agency (AEAT): VAT rates in 2026"
+   },
+   "published": "2026-02-26"
+  },
+  "aeatCal": {
+   "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2026/plazos-presentacion-autoliquidaciones-domiciliacion-bancaria.html",
+   "label": {
+    "es": "Agencia Tributaria: calendario del contribuyente 2026, plazos y domiciliación",
+    "en": "Tax agency (AEAT): 2026 taxpayer calendar, deadlines and direct debit"
+   }
+  },
+  "aeat390": {
+   "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-09-declaraciones-informativas-iva-379/declaracion-resumen-anual-modelo-390/obligados-presentar-declaracion.html",
+   "label": {
+    "es": "Agencia Tributaria: Manual práctico de IVA 2026, obligados a presentar el modelo 390",
+    "en": "Tax agency (AEAT): 2026 VAT manual, who files modelo 390"
+   },
+   "published": "2026-09-30"
+  },
+  "aeat347": {
+   "url": "https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-347-decla_____racion-anual-operaciones-personas_/excluidos-obligacion-presentar-modelo-347.html",
+   "label": {
+    "es": "Agencia Tributaria: modelo 347, excluidos de la obligación de presentar",
+    "en": "Tax agency (AEAT): modelo 347, who is exempt"
+   }
+  },
+  "orden037": {
+   "url": "https://www.boe.es/eli/es/o/2024/12/11/hac1526",
+   "label": {
+    "es": "Orden HAC/1526/2024, nuevo modelo 036 y supresión del modelo 037 (BOE)",
+    "en": "Order HAC/1526/2024, new modelo 036 and abolition of modelo 037 (BOE)"
+   },
+   "published": "2025-01-09"
+  },
+  "rd84": {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-4447",
+   "label": {
+    "es": "Real Decreto 84/1996, Reglamento de inscripción, altas y bajas (art. 32 y 46; baja en 6 días naturales desde el Real Decreto 643/2026)",
+    "en": "Royal Decree 84/1996, Social Security registration and de-registration (ss. 32 and 46; closing within 6 calendar days since Royal Decree 643/2026)"
+   },
+   "published": "1996-02-27"
+  },
+  "lgss": {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+   "label": {
+    "es": "Real Decreto Legislativo 8/2015, Ley General de la Seguridad Social, art. 305 (autónomo societario)",
+    "en": "Legislative Royal Decree 8/2015, General Social Security Act, s. 305 (company-director self-employed)"
+   },
+   "published": "2015-10-31"
+  },
+  "orden131": {
+   "url": "https://www.boe.es/eli/es/o/2026/11/04/hac1161",
+   "label": {
+    "es": "Orden HAC/1161/2026, de 4 de noviembre, módulos del IRPF e IVA para 2027 (BOE)",
+    "en": "Order HAC/1161/2026 of 4 November, 2027 módulos for income tax and VAT (BOE)"
+   },
+   "published": "2026-11-05"
+  },
+  "ordenCot": {
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296",
+   "label": {
+    "es": "Orden PJC/297/2026, normas de cotización a la Seguridad Social para 2026 (BOE)",
+    "en": "Order PJC/297/2026, 2026 Social Security contribution rules (BOE)"
+   }
+  }
+ },
+ "supresion_037": "2025-02-03"
+}

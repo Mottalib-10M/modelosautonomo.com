@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'es';
+---
+<PageLayout title="Modelos Autónomo: quién está detrás de las calculadoras" description="Quién edita Modelos Autónomo, de dónde salen las cifras de los modelos 303, 130, 111 y 115 (BOE y sede de la AEAT), qué no somos y cómo avisarnos de un error." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Inicio', path: route('home', lang) }, { name: 'Quiénes somos', path: route('about', lang) }])]} breadcrumbs={[{ label: 'Quiénes somos' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Sobre Modelos Autónomo</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Modelos Autónomo lo edita {AUTHOR_NAME}, un editor independiente establecido en Francia. La web responde a lo que todo autónomo se pregunta cada trimestre: cuánto me toca pagar en el 303 y en el 130, en qué casilla va cada importe y hasta qué día puedo presentarlo.</p>
+    <h2>Por qué existe esta web</h2>
+    <p>La respuesta está repartida entre la Ley del IVA, la Ley del IRPF, sus reglamentos, la orden ministerial de cada modelo y las instrucciones de la sede de la Agencia Tributaria. Muchas calculadoras olvidan los gastos de difícil justificación, las retenciones que ya te practicaron tus clientes o la compensación de cuotas negativas del 303. Juntamos esas piezas y enseñamos cada paso.</p>
+    <h2>De dónde salen las cifras</h2>
+    <p>Cada valor procede del BOE (Ley 37/1992 del IVA y su Reglamento, RD 1624/1992; Ley 35/2006 del IRPF y su Reglamento, RD 439/2007; las órdenes que aprueban cada modelo) o de las instrucciones publicadas en sede.agenciatributaria.gob.es, leído el {displayDate(P.retrieved_at, 'es-ES')} y citado con su referencia en cada página. Aplicamos las reglas vigentes en 2026; para 2027 solo usamos lo ya publicado. El cálculo se explica en la <a href={route('method', lang)}>metodología</a>.</p>
+    <h2>Qué no somos</h2>
+    <p>{AUTHOR_NAME} no es la Agencia Tributaria ni una gestoría o asesoría fiscal: no presenta declaraciones ni da asesoramiento individual. Nuestros resultados son cálculos con los datos que tú introduces; lo que vale es lo que presentes ante la AEAT y, en su caso, su liquidación. Para tu caso concreto, consulta a la AEAT (sede electrónica, el servicio INFORMA o su teléfono de información tributaria) o a un asesor fiscal; para cuotas de autónomo y RETA, a la Seguridad Social (Import@ss).</p>
+    <h2>Financiación y datos</h2><p>La web es gratuita y sin registro. No cobramos comisiones, no usamos enlaces de afiliación y no recomendamos gestorías ni programas de facturación. El cálculo se hace en tu navegador: nada de lo que escribes se envía. Si algún día hay publicidad, nunca irá encima de la calculadora ni se presentará como recomendación.</p>
+    <h2>También en inglés</h2><p>Cada página existe en inglés, para quien llega a España, se da de alta como autónomo y se encuentra por primera vez con palabras como modelo, IVA, IRPF o pago fraccionado.</p>
+    <h2>Escríbenos</h2><p>Ha cambiado un valor, un cálculo no cuadra con tu declaración, una regla está mal resumida: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Consulta también la <a href={route('editorial', lang)}>política editorial</a> y el <a href={route('terms', lang)}>aviso legal</a>.</p>
+    <p class="text-sm text-navy-700">Valores leídos el <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'es-ES')}</time>.</p>
+  </div>
+</PageLayout>
