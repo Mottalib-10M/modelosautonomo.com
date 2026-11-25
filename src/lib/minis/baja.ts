@@ -20,7 +20,7 @@ export default (l: L): MiniSpec => ({
       rows: [
         [T(l, 'Baja en Hacienda (modelo 036)', 'Tax-agency closing (modelo 036)'), fecha(plazoDesde(cese, c.baja_meses, 'meses'), l)],
         [T(l, `Último 303 y 130 (${t}T)`, `Last 303 and 130 (Q${t})`), fecha(plazo('303', t, a).fin, l)],
-        [T(l, 'Resúmenes anuales (390, 190, 180)', 'Annual summaries (390, 190, 180)'), fecha(plazo('390', 0, a).fin, l)],
+        [T(l, 'Resumen anual del IVA (390), y el 190 o el 180 solo si retuviste a alguien', 'Annual VAT summary (390), plus 190 or 180 only if you withheld'), fecha(plazo('390', 0, a).fin, l)],
         [T(l, 'Declaración de la renta', 'Income-tax return'), T(l, `primavera de ${a + 1}`, `spring ${a + 1}`)],
       ],
       note: T(l, `Tienes ${c.baja_reta_dias} días naturales desde el cese (si el último es festivo, pasa al siguiente día hábil). Si la pides a tiempo, dejas de pagar la cuota desde el día en que cierras. Si te jubilas, pide la pensión aparte en la Seguridad Social.`, `You have ${c.baja_reta_dias} calendar days from closing (moved to the next working day after a holiday). If you request it in time, you stop paying the fee from your last day. If you retire, claim the pension separately from Social Security.`),

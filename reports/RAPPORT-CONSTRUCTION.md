@@ -1,16 +1,17 @@
-# Rapport de construction — modelosautonomo.com (état au 2026-11-25)
+# Rapport de construction — modelosautonomo.com (état au 2026-11-25, en cours)
 
 ## Fait
-- Étapes 1-2 : volumes (313 065/mois, 18 requêtes) et SERP (GO) dans ~/Documents/GitHub/reports/es-autonomos-modelos-*.
-- Étape 3 : _trame/_cfg-modelosautonomo.com.json (port 6240), site généré, npm install.
-- Moteur src/lib/engine (31 tests verts), params-2026.json (2026 + 2027, RDL 43/2026), 18 minis.
-- Charte espagnole (rouge #AA151B, jaune #F1BF00), favicon/logo M.
-- Pages service es/en, MethodPage es/en.
-- KP page par page (Espagne, 2026-11-25) : reports/volumes-pages.tsv, check-volumes-pages OK (313 065).
-- Domaines : reports/DOMAINES.md (préféré modelosautonomo.com).
-
-## En cours
-- Contenu src/content/*.ts (4 agents : IVA, IRPF+censo, retenciones, accueil).
+- Volumes (313 065/mois, 18 requêtes) et SERP (GO) : ~/Documents/GitHub/reports/es-autonomos-modelos-*.
+- KP page par page (Espagne, 2026-11-25) : reports/volumes-pages.tsv, check-volumes-pages OK.
+- Site : 18 pages de contenu es/en (accueil pilier + 17), 36 pages à simulateur, moteur testé (31 tests), params 2026 + 2027 (RDL 43/2026).
+- `npm run check` : 0 défaut (dernier passage, commit 741b9e0).
+- Domaines : reports/DOMAINES.md (préféré modelosautonomo.com ; .es libre).
+- Testeurs naïfs :
+  - tour 1 (d939cef) : 6/6/7 · 6/5/8 · 4/4/6
+  - tour 2 (b681a43) : 7/6/8 · 7/6/7 · 5/5/6
+  - tour 3 (87fcc11) : 7/6/8 · 8/7/8 · 6/5/7
+  - tour 4 (741b9e0) : en cours.
 
 ## Reste
-- build + npm run check à 0, OG, commit local, testeurs naïfs (3 rounds max jusqu'à ≥ 7).
+- Tour 4 jusqu'au seuil (`check-test-naif.py --moyenne-min=7`).
+- Avant mise en ligne : SERP géolocalisée dans Chrome ; achat domaine (lot de 15) ; vérifier casillas 27/45 du 303 sur le formulaire 2026 ; RDL 43/2026 à suivre (convalidation).

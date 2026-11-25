@@ -24,9 +24,9 @@ export default (l: L): MiniSpec => ({
     return {
       head: [T(l, 'Modelo 130: a pagar a Hacienda', 'Modelo 130: to pay'), eur(r.resultado, l)],
       rows: [
+        ...(r.dificil ? [[T(l, 'Gastos de difícil justificación, ya restados abajo (un porcentaje que la ley te deja restar sin factura)', 'Hard-to-document allowance, already deducted below (a percentage the law lets you deduct without invoices)'), eur(r.dificil, l)] as [string, string]] : []),
         [T(l, 'Rendimiento neto acumulado (casilla 03)', 'Year-to-date net income (box 03)'), eur(r.c03, l)],
         [T(l, `${pct(r.tipo, l)} de ese rendimiento (casilla 04)`, `${pct(r.tipo, l)} of that income (box 04)`), eur(r.c04, l)],
-        ...(r.dificil ? [[T(l, 'Ya restado como gasto: difícil justificación (un porcentaje que la ley te deja restar sin factura)', 'Already deducted as an expense: hard-to-document allowance (a percentage the law lets you deduct without invoices)'), eur(r.dificil, l)] as [string, string]] : []),
         [T(l, 'Menos pagos anteriores y retenciones (05 y 06)', 'Less earlier payments and withholding (05 and 06)'), eur(-(r.c05 + r.c06), l)],
         ...(r.c13 ? [[T(l, 'Minoración por rendimientos bajos (casilla 13)', 'Low-income reduction (box 13)'), eur(-r.c13, l)] as [string, string]] : []),
         [T(l, `Plazo del ${t}T`, `Q${t} deadline`), fecha(p.fin, l)],
