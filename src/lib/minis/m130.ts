@@ -5,7 +5,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Calcula tu modelo 130', 'Work out your modelo 130'),
   cta: T(l, 'Calcular el trimestre completo (303 y 130)', 'Work out the full quarter (303 and 130)'),
-  exemple: (v) => T(l, `Ejemplo: ${eur(v.ing, l)} de ingresos y ${eur(v.gas, l)} de gastos del 1 de enero al cierre del trimestre`, `Example: ${eur(v.ing, l)} income and ${eur(v.gas, l)} expenses from 1 January to the end of the quarter`),
+  exemple: (v) => T(l, `Ejemplo: ${eur(v.ing, l)} de ingresos y ${eur(v.gas, l)} de gastos sumados desde el 1 de enero (aquí va lo acumulado; para poner solo el trimestre, usa la calculadora de la portada)`, `Example: ${eur(v.ing, l)} income and ${eur(v.gas, l)} expenses from 1 January to the end of the quarter`),
   inputs: [
     { id: 'ing', label: T(l, 'Ingresos desde el 1 de enero hasta el final de este trimestre (sin IVA)', 'Income from 1 January to the end of this quarter (excluding VAT)'), help: T(l, 'Acumulado del año: desde enero hasta el final del trimestre que declaras.', 'Year to date: from January to the end of the quarter you are filing.'), def: 30000, unit: '€', max: 10000000 },
     { id: 'gas', label: T(l, 'Gastos deducibles desde el 1 de enero (sin IVA)', 'Deductible expenses since 1 January (excluding VAT)'), help: T(l, 'Incluye tu cuota de autónomo y los gastos con factura de la actividad.', 'Include your autónomo social-security fee and business expenses with invoices.'), def: 9000, unit: '€', max: 10000000 },
@@ -24,7 +24,7 @@ export default (l: L): MiniSpec => ({
     return {
       head: [T(l, 'Modelo 130: a pagar a Hacienda', 'Modelo 130: to pay'), eur(r.resultado, l)],
       rows: [
-        ...(r.dificil ? [[T(l, 'Gastos de difícil justificación, ya restados abajo (un porcentaje que la ley te deja restar sin factura)', 'Hard-to-document allowance, already deducted below (a percentage the law lets you deduct without invoices)'), eur(r.dificil, l)] as [string, string]] : []),
+        ...(r.dificil ? [[T(l, 'Gastos que la ley te deja restar sin factura (difícil justificación), ya incluidos en el cálculo', 'Allowance the law lets you deduct without invoices (hard-to-document expenses), already included in the calculation'), eur(r.dificil, l)] as [string, string]] : []),
         [T(l, 'Rendimiento neto acumulado (casilla 03)', 'Year-to-date net income (box 03)'), eur(r.c03, l)],
         [T(l, `${pct(r.tipo, l)} de ese rendimiento (casilla 04)`, `${pct(r.tipo, l)} of that income (box 04)`), eur(r.c04, l)],
         [T(l, 'Menos pagos anteriores y retenciones (05 y 06)', 'Less earlier payments and withholding (05 and 06)'), eur(-(r.c05 + r.c06), l)],

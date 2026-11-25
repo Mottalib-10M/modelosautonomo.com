@@ -5,7 +5,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, '¿Hasta cuándo tienes para presentar el 036?', 'By when must you file the 036?'),
   cta: T(l, 'Ver qué modelos presentarás cada trimestre', 'See which returns you will file each quarter'),
-  exemple: T(l, 'Ejemplo: cambio de domicilio fiscal el 10 de marzo', 'Example: change of tax address on 10 March'),
+  exemple: (v) => T(l, `Ejemplo: cambio de domicilio fiscal el ${fecha(isoDe(v.anio === 2027 ? 2027 : 2026, v.mes, v.dia), l)}`, `Example: change of tax address on ${fecha(isoDe(v.anio === 2027 ? 2027 : 2026, v.mes, v.dia), l)}`),
   inputs: [
     { id: 'caso', label: T(l, '¿Qué comunicas?', 'What are you reporting?'), def: 1, options: [{ value: '0', label: T(l, 'Alta: empiezo la actividad', 'Start: I am starting the business') }, { value: '1', label: T(l, 'Modificación: domicilio, actividad, IVA, local…', 'Change: address, activity, VAT, premises…') }, { value: '2', label: T(l, 'Baja: cierro la actividad', 'Closing: I am stopping the business') }] },
     { id: 'dia', label: T(l, 'Día del hecho (inicio, cambio o cese)', 'Day of the event (start, change or closing)'), def: 10, max: 31 },

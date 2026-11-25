@@ -9,7 +9,7 @@ export default (l: L): MiniSpec => ({
   inputs: [
     { id: 'v21', label: T(l, 'Ventas del trimestre al 21 %, sin IVA (base imponible)', 'Sales this quarter at 21%, excluding VAT (tax base)'), help: T(l, 'Suma de las bases de tus facturas emitidas, sin el IVA ni la retención.', 'Total of the bases of the invoices you issued, without VAT or withholding.'), def: 9000, unit: '€', max: 10000000 },
     { id: 'c21', label: T(l, 'Gastos del trimestre con IVA al 21 %, sin IVA', 'Expenses this quarter with 21% VAT, excluding VAT'), help: T(l, 'Solo facturas a tu nombre y ligadas a la actividad (no tickets).', 'Only invoices in your name and linked to the business (not till receipts).'), def: 2500, unit: '€', max: 10000000 },
-    trimestreFeld(l),
+    trimestreFeld(l, 1),
     { id: 'v10', label: T(l, 'Ventas al 10 % (base)', 'Sales at 10% (base)'), def: 0, unit: '€', max: 10000000, avance: true },
     { id: 'v4', label: T(l, 'Ventas al 4 % (base)', 'Sales at 4% (base)'), def: 0, unit: '€', max: 10000000, avance: true },
     { id: 'c10', label: T(l, 'Gastos con IVA al 10 % (base)', 'Expenses with 10% VAT (base)'), def: 0, unit: '€', max: 10000000, avance: true },

@@ -31,6 +31,7 @@ const cats = navCategories(lang);
   <header class="mb-4">
     <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
     <p class="mt-2 text-base text-navy-700 sm:text-lg">{(typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '')}</p>
+    <p class="mt-2 text-sm text-white/90" data-chrome>{es ? 'Lo normal si eres profesional sin empleados ni local: 303 y 130 cada trimestre (el 130 no, si el 70 % de tus ingresos lleva retención), 390 en enero y la renta en primavera.' : 'Typical freelancer: 303 and 130 quarterly (no 130 if 70% of income is withheld), 390 in January.'}</p>
     <p class="mt-2 text-sm text-white/90" data-chrome>{es ? '¿Otro caso?' : 'Something else?'} {[['baja-autonomo', es ? 'Vas a cerrar o jubilarte' : 'Closing or retiring'], ['modelo-036', es ? 'Te das de alta' : 'Registering'], ['modelo-111', es ? 'Pagas a profesionales' : 'You pay freelancers'], ['modelo-115', es ? 'Alquilas un local' : 'You rent premises'], ['iva-autonomos', es ? 'Tienes una tienda' : 'You run a shop']].map(([id, t], i) => <>{i ? ' · ' : ''}<a href={route(id as any, lang)} class="font-semibold text-white underline">{t}</a></>)}</p>
   </header>
   <div id="calculadora" data-outil class="scroll-mt-24"><TrimestreCalc client:load lang={lang} id="trimestre" /></div>
