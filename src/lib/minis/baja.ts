@@ -23,7 +23,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Resúmenes anuales (390, 190, 180)', 'Annual summaries (390, 190, 180)'), fecha(plazo('390', 0, a).fin, l)],
         [T(l, 'Declaración de la renta', 'Income-tax return'), T(l, `primavera de ${a + 1}`, `spring ${a + 1}`)],
       ],
-      note: T(l, `Pedida en ${c.baja_reta_dias} días, la baja surte efecto el día del cese (hasta tres bajas al año).`, `Requested within ${c.baja_reta_dias} days, the closing takes effect on your last day (up to three per year).`),
+      note: T(l, `Si la pides en esos ${c.baja_reta_dias} días, dejas de pagar la cuota desde el día en que cierras. Si te jubilas, pide la pensión aparte en la Seguridad Social.`, `If you request it within those ${c.baja_reta_dias} days, you stop paying the fee from your last day. If you retire, claim the pension separately from Social Security.`),
     };
   },
 });
