@@ -20,7 +20,7 @@ export default (l: L): MiniSpec => ({
       rows: [
         [T(l, 'Baja en Hacienda (modelo 036)', 'Tax-agency closing (modelo 036)'), fecha(plazoDesde(cese, c.baja_meses, 'meses'), l)],
         [T(l, `Último 303 y 130 (${t}T)`, `Last 303 and 130 (Q${t})`), fecha(plazo('303', t, a).fin, l)],
-        [T(l, 'Resúmenes anuales (390, 190, 180)', 'Annual summaries (390, 190, 180)'), T(l, `enero de ${a + 1}`, `January ${a + 1}`)],
+        [T(l, 'Resúmenes anuales (390, 190, 180)', 'Annual summaries (390, 190, 180)'), fecha(plazo('390', 0, a).fin, l)],
         [T(l, 'Declaración de la renta', 'Income-tax return'), T(l, `primavera de ${a + 1}`, `spring ${a + 1}`)],
       ],
       note: T(l, `Pedida en ${c.baja_reta_dias} días, la baja surte efecto el día del cese (hasta tres bajas al año).`, `Requested within ${c.baja_reta_dias} days, the closing takes effect on your last day (up to three per year).`),

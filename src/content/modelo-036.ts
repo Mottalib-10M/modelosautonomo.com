@@ -19,7 +19,7 @@ export default defineGuide({
   sources: ['orden037', 'rgat', 'rdl43', 'rd84'],
   es: {
     slug: 'modelo-036',
-    nav: 'Modelo 036',
+    nav: 'Modelo 036 (alta y cambios en Hacienda)',
     card: 'Alta, cambios y baja en Hacienda: qué declaras en el 036 y en qué plazo.',
     title: 'Modelo 036 2026: alta, modificación, baja y plazos censales',
     description: 'Modelo 036 en 2026: alta antes de empezar, cambios y baja en un mes, epígrafe del IAE, régimen de IVA, método del IRPF, ROI y las opciones nuevas de 2027.',
@@ -83,7 +83,7 @@ ${H.table(['Bloque del 036', 'Qué decides', 'Qué obligación te crea'], [
   },
   en: {
     slug: 'modelo-036-tax-registration',
-    nav: 'Modelo 036',
+    nav: 'Modelo 036 (registration and changes)',
     card: 'Registering, updating and closing with the tax agency: what the 036 covers and when.',
     title: 'Modelo 036 2026: registering, changes, closing, deadlines',
     description: 'Modelo 036 in 2026: register before you start, report changes and closing within a month, IAE heading, VAT regime, income tax method, EU trade, 2027 options.',

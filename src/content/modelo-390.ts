@@ -24,7 +24,7 @@ export default defineGuide({
   sources: ['aeat390', 'riva', 'liva', 'ley39', 'rdl43'],
   es: {
     slug: 'modelo-390',
-    nav: 'Modelo 390',
+    nav: 'Modelo 390 (resumen anual del IVA)',
     card: 'Resumen anual del IVA: quién lo presenta y cómo cuadrarlo.',
     title: 'Modelo 390 2026: resumen anual del IVA, plazo y exentos',
     description: 'Modelo 390 del ejercicio 2026: quién está exonerado, cómo debe cuadrar con tus cuatro modelos 303, plazo hasta el 1 de febrero de 2027 y qué hacer si falla.',
@@ -80,7 +80,7 @@ ${H.table(['Trimestre', 'Base facturada', 'IVA devengado (27)', 'IVA deducible (
   },
   en: {
     slug: 'modelo-390-annual-vat-summary',
-    nav: 'Modelo 390',
+    nav: 'Modelo 390 (annual VAT summary)',
     card: 'Annual VAT summary: who files it and how to reconcile it.',
     title: 'Modelo 390 2026: annual VAT summary, deadline, exemptions',
     description: 'Modelo 390 for tax year 2026: who is exempt, how it must match your four modelo 303 returns, deadline of 1 February 2027 and what to do if it does not.',

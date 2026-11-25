@@ -35,7 +35,8 @@ const sources = page.sources.map((k) => ({ name: P.sources[k].label[lang], url: 
 const methodHref = route('method', lang);
 /** Cible du bouton des mini-simulateurs : le calculateur de l'accueil, sauf indication de la page. */
 const cible = page.miniHref ?? 'home';
-const miniHref = ROUTES.some((r) => r.id === cible) && cible !== page.id ? route(cible, lang) : undefined;
+// Le calculateur du trimestre (303 + 130) n'a de sens qu'après une page d'IVA ou d'IRPF (testeurs naïfs 2026-11-25).
+const miniHref = ROUTES.some((r) => r.id === cible) && cible !== page.id && (page.miniHref || page.group === 'iva' || page.group === 'irpf') ? route(cible, lang) : undefined;
 const miniCta = cible === 'home' ? (lang === 'es' ? 'Calcular el trimestre completo (303 y 130)' : 'Work out your full quarter (303 and 130)') : undefined;
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>

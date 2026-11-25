@@ -31,12 +31,12 @@ export default defineGuide({
   sources: ['rirpf', 'lirpf', 'liva', 'aeatCal', 'ley39'],
   es: {
     slug: 'modelo-115',
-    nav: 'Modelo 115',
+    nav: 'Modelo 115 (si alquilas un local)',
     card: 'Alquilas un local: la retención del 19 % y cuándo ingresarla.',
     title: 'Modelo 115 2026: retención del alquiler de tu local',
     description: 'Modelo 115 en 2026: retención del 19 % sobre el alquiler del local sin IVA, excepciones, renta pactada neta, factura del casero, plazos y el resumen anual 180.',
     h1: 'Modelo 115: la retención del alquiler de tu local',
-    intro: 'Si alquilas un local, una oficina o una nave urbana para tu actividad, descuentas una retención del alquiler y la ingresas cada trimestre con el modelo 115. Calcula arriba la de tu trimestre.',
+    intro: 'Si alquilas un local, una oficina o una nave urbana para tu actividad, descuentas una retención del alquiler y la ingresas cada trimestre con el modelo 115. Calcula abajo la de tu trimestre.',
     resume: (H) => {
       const { r, t, p } = ej(H);
       return `<p>El modelo 115 lo presenta el autónomo que alquila un inmueble urbano (local, oficina, despacho, nave) para su actividad. Al pagar cada mensualidad descuentas al casero una retención del ${H.pct(t.alquiler, 0)} sobre todo lo que le pagas, sin contar el IVA, el impuesto sobre el valor añadido, y la ingresas en la Agencia Tributaria (AEAT) cada trimestre. Con un alquiler de ${H.eur(RENTA)} al mes, retienes ${H.eur(r.mensual, 2)} mensuales y declaras ${H.eur(r.trimestre, 2)} por trimestre. Hay excepciones: alquileres a un mismo casero que no pasan de ${H.eur(t.alquiler_exento_hasta)} al año, caseros dados de alta en el epígrafe 861 del Impuesto sobre Actividades Económicas (IAE) que acreditan cumplir la condición del valor catastral, y viviendas que una empresa alquila para sus empleados. El plazo son los veinte primeros días del mes siguiente al trimestre: el 4T de 2026 vence el ${H.date(p[3].fin)}. Sin alquiler en el trimestre, no hay 115. En enero, el ${H.a('modelo-180', 'modelo 180')} resume el año por casero.</p>`;
@@ -89,12 +89,12 @@ ${H.table(['Trimestre', 'Plazo de 2026', 'Domiciliación hasta'], [
   },
   en: {
     slug: 'modelo-115-rent-withholding',
-    nav: 'Modelo 115',
+    nav: 'Modelo 115 (if you rent premises)',
     card: 'Renting premises: the 19% withholding and when to pay it in.',
     title: 'Modelo 115 2026: withholding on the rent of your premises',
     description: 'Modelo 115 in 2026: 19% withholding on business rent excluding VAT, exceptions, leases with a net rent, the landlord’s invoice, deadlines and the annual 180.',
     h1: 'Modelo 115: withholding on the rent of your premises',
-    intro: 'If you rent a shop, office or urban warehouse in Spain for your business, you deduct withholding from the rent and pay it in every quarter with modelo 115. Work out your quarter above.',
+    intro: 'If you rent a shop, office or urban warehouse in Spain for your business, you deduct withholding from the rent and pay it in every quarter with modelo 115. Work out your quarter below.',
     resume: (H) => {
       const { r, t, p } = ej(H);
       return `<p>Modelo 115 is filed by an autónomo (self-employed person in Spain) who rents urban property (a shop, office, consulting room, warehouse) for the business. On each monthly payment you deduct ${H.pct(t.alquiler, 0)} withholding (retención) from everything you pay the landlord, leaving out IVA, Spanish VAT, and pay it in to the tax agency, the AEAT, every quarter. With rent of ${H.eur(RENTA)} a month you withhold ${H.eur(r.mensual, 2)} monthly and report ${H.eur(r.trimestre, 2)} per quarter. There are exceptions: rents paid to one landlord that do not exceed ${H.eur(t.alquiler_exento_hasta)} a year, landlords registered under heading 861 of the IAE, the business activity tax, who prove they meet the cadastral value condition, and flats a company rents for its staff. The deadline is the first twenty days of the month after the quarter: Q4 2026 is due on ${H.date(p[3].fin)}. No rent in the quarter, no 115. In January, ${H.a('modelo-180', 'modelo 180')} summarises the year per landlord.</p>`;

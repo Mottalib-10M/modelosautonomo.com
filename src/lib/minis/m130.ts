@@ -9,7 +9,7 @@ export default (l: L): MiniSpec => ({
   inputs: [
     { id: 'ing', label: T(l, 'Ingresos desde el 1 de enero (sin IVA)', 'Income since 1 January (excluding VAT)'), help: T(l, 'Acumulado del año: en el 3T, enero a septiembre.', 'Year to date: for Q3, January to September.'), def: 30000, unit: '€', max: 10000000 },
     { id: 'gas', label: T(l, 'Gastos deducibles desde el 1 de enero (sin IVA)', 'Deductible expenses since 1 January (excluding VAT)'), help: T(l, 'Incluye tu cuota de autónomo y los gastos con factura de la actividad.', 'Include your autónomo social-security fee and business expenses with invoices.'), def: 9000, unit: '€', max: 10000000 },
-    trimestreFeld(l, 3),
+    trimestreFeld(l),
     { id: 'pag', label: T(l, 'Pagado en los 130 anteriores de este año', 'Already paid in this year’s earlier 130s'), def: 1200, unit: '€', max: 10000000, showIf: (v) => v.trimestre > 1 },
     { id: 'ret', label: T(l, 'Retenciones que te han hecho en el año (facturas)', 'Withholding deducted from your invoices this year'), def: 0, unit: '€', max: 10000000, avance: true },
     { id: 'eds', label: T(l, 'Estimación directa simplificada (la habitual)', 'Simplified direct assessment (the usual one)'), help: T(l, 'Suma un porcentaje fijo de gastos de difícil justificación.', 'Adds a fixed allowance for hard-to-document expenses.'), def: 1, options: siNo(l), avance: true },
@@ -26,7 +26,7 @@ export default (l: L): MiniSpec => ({
       rows: [
         [T(l, 'Rendimiento neto acumulado (casilla 03)', 'Year-to-date net income (box 03)'), eur(r.c03, l)],
         [T(l, `${pct(r.tipo, l)} de ese rendimiento (casilla 04)`, `${pct(r.tipo, l)} of that income (box 04)`), eur(r.c04, l)],
-        ...(r.dificil ? [[T(l, 'Incluye gastos de difícil justificación', 'Includes the hard-to-document allowance'), eur(r.dificil, l)] as [string, string]] : []),
+        ...(r.dificil ? [[T(l, 'Incluye gastos de difícil justificación (una cantidad fija que puedes restar sin factura)', 'Includes the hard-to-document allowance (a fixed amount you may deduct without invoices)'), eur(r.dificil, l)] as [string, string]] : []),
         [T(l, 'Menos pagos anteriores y retenciones (05 y 06)', 'Less earlier payments and withholding (05 and 06)'), eur(-(r.c05 + r.c06), l)],
         ...(r.c13 ? [[T(l, 'Minoración por rendimientos bajos (casilla 13)', 'Low-income reduction (box 13)'), eur(-r.c13, l)] as [string, string]] : []),
         [T(l, `Plazo del ${t}T`, `Q${t} deadline`), fecha(p.fin, l)],

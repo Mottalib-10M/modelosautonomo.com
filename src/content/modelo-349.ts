@@ -28,7 +28,7 @@ export default defineGuide({
   sources: ['riva', 'liva', 'aeat303', 'ley39', 'aeatCal'],
   es: {
     slug: 'modelo-349',
-    nav: 'Modelo 349',
+    nav: 'Modelo 349 (ventas a la UE)',
     card: 'Operaciones con empresas de la UE: claves, periodicidad y plazos.',
     title: 'Modelo 349 2026: operaciones intracomunitarias y plazos',
     description: 'Modelo 349 en 2026: qué operaciones con empresas de la UE declaras, alta en el ROI con el 036, trimestral o mensual, plazos de 2026 y 2027 y casillas del 303.',
@@ -88,7 +88,7 @@ ${H.table(['Trimestre', 'Ejercicio 2026', 'Ejercicio 2027'], [
   },
   en: {
     slug: 'modelo-349-eu-sales-return',
-    nav: 'Modelo 349',
+    nav: 'Modelo 349 (EU sales)',
     card: 'Transactions with EU businesses: codes, frequency and deadlines.',
     title: 'Modelo 349 2026: EU sales and purchases return, deadlines',
     description: 'Modelo 349 in 2026: which dealings with EU businesses you report, ROI registration on modelo 036, quarterly or monthly, 2026 and 2027 deadlines and 303 boxes.',

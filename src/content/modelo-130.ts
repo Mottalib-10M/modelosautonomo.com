@@ -31,7 +31,7 @@ export default defineGuide({
   sources: ['aeat130', 'rirpf', 'lirpf', 'rdl43', 'aeatCal'],
   es: {
     slug: 'modelo-130',
-    nav: 'Modelo 130',
+    nav: 'Modelo 130 (IRPF del trimestre)',
     card: 'El pago fraccionado del IRPF, casilla a casilla y con los cuatro trimestres.',
     title: 'Modelo 130 2026: casillas, ejemplo de 4 trimestres y plazos',
     description: 'Modelo 130 2026: cálculo acumulado casilla a casilla, minoración, gastos de difícil justificación en el 4T, resultado negativo, exención del 70 % y 2027.',
@@ -103,7 +103,7 @@ ${H.table(['Trimestre', 'Último día para presentar'], y.map(({ t, fin }) => [`
   },
   en: {
     slug: 'modelo-130-income-tax-prepayment',
-    nav: 'Modelo 130',
+    nav: 'Modelo 130 (quarterly income tax)',
     card: 'The quarterly income tax prepayment, box by box, across four quarters.',
     title: 'Modelo 130 2026: boxes, a four-quarter example, deadlines',
     description: 'Modelo 130 2026: year-to-date calculation box by box, low-income reduction, the Q4 hard-to-document allowance, negative results, the 70% exemption and 2027.',

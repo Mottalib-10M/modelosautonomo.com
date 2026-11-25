@@ -23,7 +23,7 @@ export default defineGuide({
   sources: ['orden037', 'rgat', 'rd84'],
   es: {
     slug: 'modelo-037',
-    nav: 'Modelo 037',
+    nav: 'Modelo 037 (suprimido)',
     card: 'El 037 ya no existe: qué lo sustituye y qué hacer con tus trámites antiguos.',
     title: 'Modelo 037 2026: suprimido, qué lo sustituye y qué hacer',
     description: 'Modelo 037 en 2026: suprimido desde febrero de 2025 por la Orden HAC/1526/2024. Qué presentar ahora, qué pasa con tus 037 antiguos y cómo hacer cada trámite.',
@@ -91,7 +91,7 @@ ${H.table(['Trámite', 'Antes', 'Ahora', 'Plazo'], [
   },
   en: {
     slug: 'modelo-037-abolished',
-    nav: 'Modelo 037',
+    nav: 'Modelo 037 (abolished)',
     card: 'Modelo 037 no longer exists: what replaced it and what to do about old filings.',
     title: 'Modelo 037 2026: abolished, what replaced it, what to do',
     description: 'Modelo 037 in 2026: abolished since February 2025 by Order HAC/1526/2024. What to file now, what happens to your old 037 filings and how to handle each step.',

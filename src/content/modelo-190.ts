@@ -35,12 +35,12 @@ export default defineGuide({
   sources: ['rirpf', 'lirpf', 'aeat111', 'aeatCal', 'ley39'],
   es: {
     slug: 'modelo-190',
-    nav: 'Modelo 190',
+    nav: 'Modelo 190 (resumen anual del 111)',
     card: 'El resumen anual de tus 111: perceptor por perceptor, en enero.',
     title: 'Modelo 190 2026: resumen anual de retenciones del autónomo',
     description: 'Modelo 190 de 2026: datos de cada perceptor, claves A, E y G, cómo cuadrarlo con tus cuatro 111, plazo hasta el 1 de febrero de 2027 y qué ve el perceptor.',
     h1: 'Modelo 190: el resumen anual de tus retenciones',
-    intro: 'El modelo 190 cierra el año de tus modelos 111: no se paga nada, pero le dice a Hacienda a quién pagaste, cuánto y cuánto le retuviste. Cuadra arriba tus cuatro trimestres con el total.',
+    intro: 'El modelo 190 cierra el año de tus modelos 111: no se paga nada, pero le dice a Hacienda a quién pagaste, cuánto y cuánto le retuviste. Cuadra abajo tus cuatro trimestres con el total.',
     resume: (H) => {
       const { total, p } = ej(H);
       return `<p>El modelo 190 es la declaración informativa anual de las retenciones e ingresos a cuenta del IRPF, el impuesto sobre la renta, sobre rendimientos del trabajo, actividades económicas y otras rentas. Lo presenta todo autónomo que en el año haya pagado rentas sometidas a retención, es decir, quien presentó al menos un ${H.a('modelo-111', 'modelo 111')} con perceptores. No tiene importe a ingresar: detalla cada perceptor con su NIF (número de identificación fiscal), su nombre, su provincia, la clave de la renta (A para empleados, G para profesionales, E para administradores), lo pagado y lo retenido. La suma de las retenciones del 190 debe coincidir con la suma de los cuatro 111 del año; en el ejemplo de esta página, ${H.eur(total, 2)}. El 190 de 2026 se presenta en enero de 2027 y, al caer el 31 en domingo, el plazo acaba el ${H.date(p.fin)}. La Agencia Tributaria (AEAT) usa estos datos para los datos fiscales de la renta de cada perceptor, así que un error tuyo aparece en la declaración de otro.</p>`;
@@ -91,12 +91,12 @@ ${H.table(['Perceptor', 'Clave', 'Percepción íntegra', 'Retenciones'], [
   },
   en: {
     slug: 'modelo-190-annual-withholding-summary',
-    nav: 'Modelo 190',
+    nav: 'Modelo 190 (annual 111 summary)',
     card: 'The annual summary of your 111s: payee by payee, in January.',
     title: 'Modelo 190 2026: annual withholding summary for autónomos',
     description: 'Modelo 190 for 2026: data per payee, keys A, E and G, reconciling it with your four 111s, the 1 February 2027 deadline, and what payees see in their return.',
     h1: 'Modelo 190: the annual summary of your withholding',
-    intro: 'Modelo 190 closes the year of your modelo 111 returns: nothing is paid, but it tells the Spanish tax agency whom you paid, how much and how much you withheld. Reconcile your four quarters with the total above.',
+    intro: 'Modelo 190 closes the year of your modelo 111 returns: nothing is paid, but it tells the Spanish tax agency whom you paid, how much and how much you withheld. Reconcile your four quarters with the total below.',
     resume: (H) => {
       const { total, p } = ej(H);
       return `<p>Modelo 190 is the annual information return for withholding of IRPF, Spanish personal income tax, on employment income, business and professional income and some other income. Every autónomo (self-employed person in Spain) who paid income subject to withholding during the year files it, that is, anyone who filed at least one ${H.a('modelo-111', 'modelo 111')} with payees. There is nothing to pay: it lists each payee with their NIF (Spanish tax ID), name, province, the income key (A for employees, G for professionals, E for company directors), the amount paid and the amount withheld. Total withholding on the 190 must match the sum of the year's four 111s; in this page's example, ${H.eur(total, 2)}. The 2026 return is filed in January 2027 and, since the 31st is a Sunday, the deadline ends on ${H.date(p.fin)}. The tax agency, the AEAT, uses these figures to prefill each payee's income tax data, so a mistake of yours shows up in someone else's return.</p>`;

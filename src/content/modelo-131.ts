@@ -28,7 +28,7 @@ export default defineGuide({
   sources: ['orden131', 'rirpf', 'lirpf', 'rdl43', 'aeatCal'],
   es: {
     slug: 'modelo-131',
-    nav: 'Modelo 131',
+    nav: 'Modelo 131 (IRPF en módulos)',
     card: 'El pago fraccionado de quien tributa por módulos: porcentaje, minoración y límites.',
     title: 'Modelo 131 2026: módulos, porcentajes, límites y plazos',
     description: 'Modelo 131 2026: pago fraccionado del IRPF en módulos, 4, 3 o 2 % según tus empleados, minoración, retención del 1 %, límites prorrogados y módulos de 2027.',
@@ -86,7 +86,7 @@ ${H.table(['Límite', 'Importe'], [
   },
   en: {
     slug: 'modelo-131-modulos-prepayment',
-    nav: 'Modelo 131',
+    nav: 'Modelo 131 (income tax, módulos)',
     card: 'The prepayment for flat-rate módulos: percentages, reduction and limits.',
     title: 'Modelo 131 2026: módulos rates, who qualifies, deadlines',
     description: 'Modelo 131 2026: income tax prepayment under módulos, 4, 3 or 2% depending on staff, low-income reduction, 1% withholding, extended limits and 2027 módulos.',

@@ -40,12 +40,12 @@ export default defineGuide({
   sources: ['rgat', 'aeat347', 'liva', 'aeatCal', 'ley39'],
   es: {
     slug: 'modelo-347',
-    nav: 'Modelo 347',
+    nav: 'Modelo 347 (operaciones con terceros)',
     card: 'Clientes y proveedores por encima del umbral anual: quién entra y cuándo.',
     title: 'Modelo 347 2026: operaciones con terceros, umbral y plazo',
     description: 'Modelo 347 de 2026: el umbral anual con IVA por cliente o proveedor, qué se excluye, desglose por trimestres, efectivo, quién no lo presenta y el plazo de 2027.',
     h1: 'Modelo 347: tus operaciones con terceros en el año',
-    intro: 'El modelo 347 cuenta a Hacienda con qué clientes y proveedores superaste un umbral de operaciones en el año. Comprueba arriba si un cliente o proveedor concreto entra.',
+    intro: 'El modelo 347 cuenta a Hacienda con qué clientes y proveedores superaste un umbral de operaciones en el año. Comprueba abajo si un cliente o proveedor concreto entra.',
     resume: (H) => {
       const { umbral, efectivoLimite, p } = ej(H);
       return `<p>El modelo 347 es la declaración anual de operaciones con terceras personas. La presenta el autónomo o la empresa que, en el año natural, haya hecho con un mismo cliente o proveedor operaciones por más de ${H.eur(umbral, 2)}, IVA incluido (el impuesto sobre el valor añadido). Se suma todo lo facturado a ese tercero o recibido de él, y se declara su NIF (número de identificación fiscal), su nombre, el total anual y el desglose por trimestres. No entran las operaciones que ya constan en otros modelos: facturas con retención de IRPF, el impuesto sobre la renta (van al 190 o al 180), operaciones intracomunitarias (349), importaciones y exportaciones. Los cobros en metálico de un mismo cliente por encima de ${H.eur(efectivoLimite)} se declaran aparte. No lo presentan quienes llevan los libros por el Suministro Inmediato de Información (SII), los que solo tributan en módulos (salvo por las operaciones que facturan) ni quienes no superan el umbral con nadie. El 347 de 2026 se presenta en febrero de 2027; el 28 es domingo y el plazo acaba el ${H.date(p.fin)}.</p>`;
@@ -77,7 +77,7 @@ ${H.table(['1T', '2T', '3T', '4T', 'Total'], [[...hotelT.trimestres.map((x) => H
 </ul>
 <p>La lista completa está en el art. 33.2 del Reglamento y en la página de la ${H.src('aeat347', 'Agencia Tributaria sobre excluidos del 347')}.</p>
 <h2>Cobros en efectivo</h2>
-<p>Si un mismo cliente te paga en metálico más de ${H.eur(efectivoLimite)} en el año, lo declaras aparte, con su importe, además de la operación en sí. Con ${H.eur(EFECTIVO)} cobrados en efectivo al mismo cliente, ${efectivo ? 'sí hay que declararlos aparte' : 'no hay que declararlos aparte'}. Se declaran en el año del cobro, aunque la factura sea de otro ejercicio. Recuerda que la ley limita los pagos en efectivo en las operaciones en que interviene un empresario o profesional: declararlos en el 347 no los convierte en legales.</p>
+<p>Si un mismo cliente te paga en metálico más de ${H.eur(efectivoLimite)} en el año, lo declaras aparte, con su importe, además de la operación en sí. Con ${H.eur(EFECTIVO)} cobrados en efectivo al mismo cliente, ${efectivo ? 'sí hay que declararlos aparte' : 'no hay que declararlos aparte'}. Se declaran en el año del cobro, aunque la factura sea de otro ejercicio. Ten en cuenta además que la ley pone un tope a los pagos en efectivo entre empresas y profesionales, aparte del 347.</p>
 <h2>Quién no presenta el 347</h2>
 <ul>
 <li>Quien no ha superado el umbral con ningún tercero (no hay declaración negativa).</li>
@@ -102,12 +102,12 @@ ${H.table(['1T', '2T', '3T', '4T', 'Total'], [[...hotelT.trimestres.map((x) => H
   },
   en: {
     slug: 'modelo-347-third-party-transactions',
-    nav: 'Modelo 347',
+    nav: 'Modelo 347 (third-party transactions)',
     card: 'Clients and suppliers above the yearly threshold: who goes in and when.',
     title: 'Modelo 347 2026: third-party transactions, threshold, date',
     description: 'Modelo 347 for 2026: the yearly threshold with VAT per client or supplier, what is excluded, the quarterly breakdown, cash, who is exempt and the 2027 deadline.',
     h1: 'Modelo 347: your transactions with third parties in the year',
-    intro: 'Modelo 347 tells the Spanish tax agency which clients and suppliers you dealt with above a threshold during the year. Check above whether a given client or supplier goes in.',
+    intro: 'Modelo 347 tells the Spanish tax agency which clients and suppliers you dealt with below a threshold during the year. Check below whether a given client or supplier goes in.',
     resume: (H) => {
       const { umbral, efectivoLimite, p } = ej(H);
       return `<p>Modelo 347 is Spain's annual return of transactions with third parties. An autónomo (self-employed person) or company files it if, in the calendar year, they dealt with one client or supplier for more than ${H.eur(umbral, 2)}, VAT (IVA) included. Everything invoiced to or received from that third party is added up, and you report their NIF (Spanish tax ID), name, yearly total and a quarterly breakdown. Transactions already reported on other forms stay out: invoices with income tax withholding (in the 190 or 180), intra-EU transactions (349), imports and exports. Cash received from one client above ${H.eur(efectivoLimite)} is reported separately. Not filing: businesses keeping their VAT books through the Immediate Supply of Information system (SII), those taxed only under módulos (except for transactions they invoice) and anyone who exceeds the threshold with nobody. The 2026 return is filed in February 2027; the 28th is a Sunday, so the deadline ends on ${H.date(p.fin)}.</p>`;

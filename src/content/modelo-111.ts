@@ -35,12 +35,12 @@ export default defineGuide({
   sources: ['rirpf', 'lirpf', 'aeat111', 'aeatCal', 'ley39'],
   es: {
     slug: 'modelo-111',
-    nav: 'Modelo 111',
+    nav: 'Modelo 111 (si pagas a profesionales)',
     card: 'Retenciones de profesionales y nóminas: cuánto ingresas y cuándo.',
     title: 'Modelo 111 2026: retenciones, casillas y plazos del autónomo',
     description: 'Modelo 111 en 2026: cuándo retienes como autónomo a profesionales, empleados o administradores, tipos del 15 y 7 %, casillas 01 a 09 y 28 a 30, y plazos.',
     h1: 'Modelo 111: las retenciones que practicas como autónomo',
-    intro: 'El modelo 111 es la declaración trimestral con la que ingresas en Hacienda el IRPF que has descontado al pagar a profesionales y a empleados. Calcula arriba el importe de tu trimestre y lee abajo cuándo tienes que retener.',
+    intro: 'El modelo 111 es la declaración trimestral con la que ingresas en Hacienda el IRPF que has descontado al pagar a profesionales y a empleados. Solo lo presentas si eres tú quien paga a profesionales o empleados: si son tus clientes quienes te retienen a ti, no presentas el 111. Calcula abajo el importe de tu trimestre.',
     resume: (H) => {
       const { r, p, p303 } = ej(H);
       return `<p>El modelo 111 lo presenta el autónomo que, en el ejercicio de su actividad, paga rentas sujetas a retención del IRPF, el impuesto sobre la renta: nóminas de empleados, facturas de profesionales personas físicas (abogados, asesores, arquitectos, traductores…) o retribuciones de cursos y conferencias. Al pagar, descuentas la retención y la ingresas tú en la Agencia Tributaria (AEAT). El tipo general sobre una factura profesional es el ${H.pct(r.profesional, 0)}; baja al ${H.pct(r.profesional_inicio, 0)} si el profesional está en su año de inicio o en los dos siguientes y te lo comunica por escrito. En las nóminas, el tipo sale del cálculo personal de cada empleado. Se presenta en los veinte primeros días del mes siguiente a cada trimestre; el del cuarto trimestre de 2026 vence el ${H.date(p[3].fin)}, antes que el 303 (${H.date(p303.fin)}). Si en un trimestre no pagas ninguna renta sometida a retención, no presentas el 111. Lo que ingresas a lo largo del año se resume en enero en el ${H.a('modelo-190', 'modelo 190')}.</p>`;
@@ -105,12 +105,12 @@ ${H.table(['Trimestre', 'Plazo', 'Domiciliación hasta'], [
   },
   en: {
     slug: 'modelo-111-withholding-return',
-    nav: 'Modelo 111',
+    nav: 'Modelo 111 (if you pay professionals)',
     card: 'Withholding on professionals and payslips: how much and when.',
     title: 'Modelo 111 2026: withholding return, boxes and deadlines',
     description: 'Modelo 111 in 2026: when a Spanish autónomo withholds on professionals, staff or directors, the 15% and 7% rates, boxes 01 to 09 and 28 to 30, and deadlines.',
     h1: 'Modelo 111: the withholding you deduct as an autónomo',
-    intro: 'Modelo 111 is the quarterly return through which you pay over to the Spanish tax agency the income tax you deducted when paying professionals and employees. Work out your quarter above and read below when you must withhold.',
+    intro: 'Modelo 111 is the quarterly return through which you pay over to the Spanish tax agency the income tax you deducted when paying professionals and employees. You only file it if you are the one paying professionals or employees: if your clients withhold from you, you do not file a 111. Work out your quarter below.',
     resume: (H) => {
       const { r, p, p303 } = ej(H);
       return `<p>Modelo 111 is filed by an autónomo (self-employed person in Spain) who, in the course of the business, pays income subject to withholding of IRPF, Spanish personal income tax: employees' wages, invoices from self-employed professionals (lawyers, tax advisers, architects, translators) or fees for courses and talks. When you pay, you deduct the withholding (retención) and pay it yourself to the tax agency, the AEAT (Agencia Tributaria). The standard rate on a professional's invoice is ${H.pct(r.profesional, 0)}; it falls to ${H.pct(r.profesional_inicio, 0)} if the professional is in their first year of activity or the two following and tells you so in writing. On payslips, the rate comes from each employee's own calculation. You file within the first twenty days of the month after each quarter; the 2026 Q4 return is due on ${H.date(p[3].fin)}, earlier than the VAT return (${H.date(p303.fin)}). If you paid nothing subject to withholding in a quarter, you file no 111. What you pay in during the year is summarised in January in ${H.a('modelo-190', 'modelo 190')}.</p>`;

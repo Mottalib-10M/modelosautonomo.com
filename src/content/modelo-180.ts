@@ -36,12 +36,12 @@ export default defineGuide({
   sources: ['rirpf', 'lirpf', 'aeatCal', 'ley39'],
   es: {
     slug: 'modelo-180',
-    nav: 'Modelo 180',
+    nav: 'Modelo 180 (resumen anual del 115)',
     card: 'El resumen anual de tus 115: un registro por casero y local.',
     title: 'Modelo 180 2026: resumen anual de retenciones del alquiler',
     description: 'Modelo 180 de 2026: un registro por casero, referencia catastral del local, cómo cuadrarlo con tus cuatro 115, plazo de enero de 2027 y un ejemplo de un año.',
     h1: 'Modelo 180: el resumen anual del alquiler de tus locales',
-    intro: 'El modelo 180 recoge en enero lo que retuviste durante el año a cada casero en tus modelos 115. No se paga: informa. Calcula arriba la cifra que debe salir para un local.',
+    intro: 'El modelo 180 recoge en enero lo que retuviste durante el año a cada casero en tus modelos 115. No se paga: informa. Calcula abajo la cifra que debe salir para un local.',
     resume: (H) => {
       const { tipo, total, p } = ej(H);
       return `<p>El modelo 180 es la declaración informativa anual de las retenciones sobre alquileres de inmuebles urbanos. Lo presenta el autónomo que durante el año presentó algún ${H.a('modelo-115', 'modelo 115')}, es decir, que retuvo el ${H.pct(tipo, 0)} del alquiler de un local, una oficina o un almacén. No tiene importe a ingresar: identifica a cada casero (NIF, el número de identificación fiscal, y nombre), lo pagado sin IVA (impuesto sobre el valor añadido), la retención practicada y el inmueble, con su dirección y su referencia catastral. La suma de las retenciones del 180 tiene que coincidir con la suma de los cuatro 115 del año: en el ejemplo de esta página, un taller y un almacén con dos caseros distintos, son ${H.eur(total, 2)}. El 180 del ejercicio 2026 se presenta en enero de 2027; como el 31 es domingo, el plazo termina el ${H.date(p.fin)}. Si todos tus alquileres estaban exentos de retención, no presentaste ningún 115 y tampoco presentas el 180. La Agencia Tributaria (AEAT) usa sus datos para la renta de tus caseros.</p>`;
@@ -86,12 +86,12 @@ ${H.table(['Casero', 'Inmueble', 'Base del año', 'Retenciones'], [
   },
   en: {
     slug: 'modelo-180-annual-rent-summary',
-    nav: 'Modelo 180',
+    nav: 'Modelo 180 (annual 115 summary)',
     card: 'The annual summary of your 115s: one record per landlord and property.',
     title: 'Modelo 180 2026: annual summary of withholding on rent',
     description: 'Modelo 180 for 2026: one record per landlord, the cadastral reference, reconciling it with your four 115s, the January 2027 deadline and a full-year example.',
     h1: 'Modelo 180: the annual summary of rent on your premises',
-    intro: 'Modelo 180 sets out in January what you withheld from each landlord over the year in your modelo 115 returns. Nothing is paid: it informs. Work out above the figure it should show for one property.',
+    intro: 'Modelo 180 sets out in January what you withheld from each landlord over the year in your modelo 115 returns. Nothing is paid: it informs. Work out below the figure it should show for one property.',
     resume: (H) => {
       const { tipo, total, p } = ej(H);
       return `<p>Modelo 180 is the annual information return for withholding on rent of urban property in Spain. It is filed by an autónomo (self-employed person) who filed any ${H.a('modelo-115', 'modelo 115')} during the year, that is, who withheld ${H.pct(tipo, 0)} from the rent of a shop, office or storeroom. There is nothing to pay: it identifies each landlord (NIF, the Spanish tax ID, and name), the rent paid excluding VAT, the withholding and the property, with its address and cadastral reference (referencia catastral). Total withholding on the 180 must equal the sum of the year's four 115s: in this page's example, a workshop and a storeroom with two different landlords, that is ${H.eur(total, 2)}. The 2026 return is filed in January 2027; since the 31st is a Sunday, the deadline ends on ${H.date(p.fin)}. If all your rents were exempt from withholding, you filed no 115 and you file no 180 either. The tax agency, the AEAT, uses its data for your landlords' returns.</p>`;

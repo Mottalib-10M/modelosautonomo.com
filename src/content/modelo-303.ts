@@ -25,7 +25,7 @@ export default defineGuide({
   sources: ['liva', 'riva', 'aeat303', 'aeatCal', 'rdl43', 'ley39'],
   es: {
     slug: 'modelo-303',
-    nav: 'Modelo 303',
+    nav: 'Modelo 303 (IVA del trimestre)',
     card: 'IVA del trimestre: devengado menos deducible, casillas y plazos.',
     title: 'Modelo 303 2026: cálculo, casillas, plazos y devolución',
     description: 'Modelo 303 en 2026: cómo sale el resultado, casillas 27, 45, 71 y 110, a compensar o a devolver, plazos de 2026 y 2027, domiciliación y el nuevo régimen anual.',
@@ -90,7 +90,7 @@ ${H.table(['Trimestre', 'Ejercicio 2026', 'Ejercicio 2027', 'Domiciliación 2026
   },
   en: {
     slug: 'modelo-303-vat-return',
-    nav: 'Modelo 303',
+    nav: 'Modelo 303 (Quarterly VAT)',
     card: 'Quarterly VAT: output minus input VAT, boxes and deadlines.',
     title: 'Modelo 303 2026: VAT return boxes, deadlines and refunds',
     description: 'Modelo 303 in 2026: how the result is worked out, boxes 27, 45, 71 and 110, carry forward or refund, 2026 and 2027 deadlines, direct debit, new annual option.',
