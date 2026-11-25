@@ -63,6 +63,8 @@ export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix 
       <p className="text-base font-semibold text-navy-900">{title ?? spec.title}</p>
       {/* Testeurs naïfs 2026-11-25 : les chiffres d'exemple étaient lus comme une dette avant d'atteindre la mention, sous le formulaire. */}
       {!Object.keys(touched).length && visibles.length > 0 && <p data-ex-haut className="mt-1 text-sm text-navy-700">{lang === 'es' ? 'Rellenado con un ejemplo: cambia las cifras por las tuyas.' : 'Filled in with an example: replace the figures with yours.'}</p>}
+      {/* Testeurs naïfs 2026-11-25 : sur téléphone le résultat arrivait 2 à 3 écrans plus bas. */}
+      <p data-resume-haut className="mt-1 text-sm font-semibold text-navy-900 sm:hidden">{out.head[0]}{lang === 'fr' ? ' : ' : ': '}<span className="tabular-nums">{out.head[1]}</span> <span aria-hidden="true">↓</span> <span className="font-normal text-navy-700">{lang === 'es' ? '(se calcula solo, sin botón)' : '(updates as you type)'}</span></p>
       <div className="mt-3 grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
         <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
           {visibles.filter((i) => !i.avance).map(champ)}

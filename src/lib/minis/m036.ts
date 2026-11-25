@@ -9,7 +9,7 @@ export default (l: L): MiniSpec => ({
   inputs: [
     { id: 'caso', label: T(l, '¿Qué comunicas?', 'What are you reporting?'), def: 1, options: [{ value: '0', label: T(l, 'Alta: empiezo la actividad', 'Start: I am starting the business') }, { value: '1', label: T(l, 'Modificación: domicilio, actividad, IVA, local…', 'Change: address, activity, VAT, premises…') }, { value: '2', label: T(l, 'Baja: cierro la actividad', 'Closing: I am stopping the business') }] },
     { id: 'dia', label: T(l, 'Día del hecho (inicio, cambio o cese)', 'Day of the event (start, change or closing)'), def: 10, max: 31 },
-    { id: 'mes', label: T(l, 'Mes', 'Month'), def: 3, options: mesOpciones(l) },
+    { id: 'mes', label: T(l, 'Mes', 'Month'), def: 12, options: mesOpciones(l) },
     { id: 'anio', label: T(l, 'Año', 'Year'), def: 2026, options: [{ value: '2026', label: '2026' }, { value: '2027', label: '2027' }] },
   ],
   run: (v) => {

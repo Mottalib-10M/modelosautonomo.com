@@ -24,7 +24,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Retenciones de nóminas (casillas 01 a 03)', 'Withholding on payslips (boxes 01 to 03)'), eur(r.trabajo, l)],
         [T(l, `Plazo del ${t}T`, `Q${t} deadline`), fecha(p.fin, l)],
       ],
-      note: T(l, 'Ese dinero no es un gasto tuyo: lo descontaste al pagar y ahora lo ingresas a Hacienda.', 'This money is not your cost: you deducted it when paying and now pass it to the tax agency.'),
+      note: T(l, `Ese dinero no es un gasto tuyo: lo descontaste al pagar y ahora lo ingresas a Hacienda. ¿Dudas con tu gestoría? Mira su factura: si resta un ${pct(15 / 100, l)} de IRPF, ese importe lo ingresas tú con el 111. Ojo: el 111 del 4T vence el ${fecha(plazo('111', 4, anioDe(v)).fin, l)}, antes que el 303.`, 'This money is not your cost: you deducted it when paying and now pass it to the tax agency.'),
       alert: r.total === 0 ? T(l, 'Sin retenciones en el trimestre: no presentas el 111 (no hay declaración negativa obligatoria).', 'No withholding this quarter: no 111 to file.') : undefined,
     };
   },
