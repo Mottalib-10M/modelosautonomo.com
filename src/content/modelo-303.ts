@@ -40,7 +40,7 @@ export default defineGuide({
       return `<h2>De dónde sale el resultado del 303</h2>
 <p>El cálculo tiene tres pasos. Primero sumas el IVA de todas las facturas que has emitido en el trimestre, por tipo: ${e.gen} general, ${e.red} reducido y ${e.sup} superreducido. Es el IVA devengado, y su total va a la casilla 27. Después sumas el IVA de las facturas recibidas que puedes deducir, que va a la casilla 45. La resta da la casilla 46, el resultado del régimen general. Por último restas lo que tengas pendiente de trimestres anteriores y obtienes la casilla 71, el resultado de la liquidación.</p>
 <p>Cuenta la fecha de la factura, no la del cobro. Si emites una factura el 28 de marzo y te la pagan en mayo, su IVA va al primer trimestre. La excepción es el régimen especial del criterio de caja, que se pide con el modelo 036 y retrasa el devengo hasta el cobro.</p>
-${H.table(['Casilla', 'Qué contiene', '1T del ejemplo'], [
+${H.table(['Casilla', 'Qué contiene', 'Ejemplo del texto (1T)'], [
   ['27', 'Total de cuotas de IVA devengado', H.eur(e.t1.devengado, 2)],
   ['45', 'Total de cuotas de IVA a deducir', H.eur(e.t1.deducible, 2)],
   ['46', 'Resultado del régimen general (27 − 45)', H.eur(e.t1.regimenGeneral, 2)],

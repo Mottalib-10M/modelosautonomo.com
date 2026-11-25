@@ -18,7 +18,7 @@ export default (l: L): MiniSpec => ({
     const t = trimDe(v), a = anioDe(v);
     const r = pago131({ rendModulos: v.rend, asalariados: v.asal, retenciones: v.ret, rendAnterior: v.ant, anio: a });
     return {
-      head: [T(l, `Modelo 131 del ${t}T: a ingresar`, `Modelo 131 for Q${t}: to pay`), eur(r.resultado, l)],
+      head: [T(l, `Modelo 131 del ${t}T: a pagar a Hacienda`, `Modelo 131 for Q${t}: to pay`), eur(r.resultado, l)],
       rows: [
         [T(l, `${pct(r.tipo, l)} del rendimiento anual`, `${pct(r.tipo, l)} of yearly income`), eur(r.cuota, l)],
         ...(r.retenciones ? [[T(l, 'Menos retenciones', 'Less withholding'), eur(-r.retenciones, l)] as [string, string]] : []),

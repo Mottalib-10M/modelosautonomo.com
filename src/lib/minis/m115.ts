@@ -17,7 +17,7 @@ export default (l: L): MiniSpec => ({
     const r = modelo115({ renta: v.renta, neto: v.neto === 1, anio: a });
     const exento = alquilerSinRetencion(r.base * 12, a);
     return {
-      head: [T(l, `Modelo 115 del ${t}T: a ingresar`, `Modelo 115 for Q${t}: to pay`), eur(exento ? 0 : r.trimestre, l)],
+      head: [T(l, `Modelo 115 del ${t}T: a pagar a Hacienda`, `Modelo 115 for Q${t}: to pay`), eur(exento ? 0 : r.trimestre, l)],
       rows: [
         [T(l, `Retención de cada mes (${pct(r.tipo, l)})`, `Withholding each month (${pct(r.tipo, l)})`), eur(r.mensual, l)],
         [T(l, 'Lo que transfieres al casero cada mes (más IVA)', 'What you transfer to the landlord each month (plus VAT)'), eur(r.alArrendador, l)],

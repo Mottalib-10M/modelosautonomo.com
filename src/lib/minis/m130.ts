@@ -13,7 +13,7 @@ export default (l: L): MiniSpec => ({
     { id: 'pag', label: T(l, 'Pagado en los 130 anteriores de este año', 'Already paid in this year’s earlier 130s'), def: 1200, unit: '€', max: 10000000, showIf: (v) => v.trimestre > 1 },
     { id: 'ret', label: T(l, 'Retenciones que te han hecho tus clientes en el año', 'Withholding your clients deducted this year'), help: T(l, 'Si facturas a empresas como profesional, suma la retención de tus facturas; pon 0 si facturas a particulares.', 'If you invoice businesses as a professional, add up the withholding on your invoices; 0 if you sell to individuals.'), def: 0, unit: '€', max: 10000000 },
     { id: 'eds', label: T(l, 'Estimación directa simplificada (la habitual)', 'Simplified direct assessment (the usual one)'), help: T(l, 'Suma un porcentaje fijo de gastos de difícil justificación.', 'Adds a fixed allowance for hard-to-document expenses.'), def: 1, options: siNo(l), avance: true },
-    { id: 'ant', label: T(l, 'Rendimiento neto del año pasado', 'Last year’s net income'), help: T(l, 'Si fue de 12 000 € o menos, restas una cantidad fija cada trimestre.', 'If it was €12,000 or less, you deduct a fixed amount each quarter.'), def: 20000, unit: '€', max: 10000000, avance: true },
+    { id: 'ant', label: T(l, 'Lo que ganaste el año pasado como autónomo (rendimiento neto)', 'What you earned last year as an autónomo (net income)'), help: T(l, 'Si fue de 12 000 € o menos, restas una cantidad fija cada trimestre.', 'If it was €12,000 or less, you deduct a fixed amount each quarter.'), def: 20000, unit: '€', max: 10000000, avance: true },
     { id: 'cifra', label: T(l, 'Facturación del año anterior (para el tipo de 2027)', 'Last year’s turnover (for the 2027 rate)'), help: T(l, `Por debajo de ${eur(J(2027).irpf130.tipo_reducido_cifra ?? 0, l)}, el pago de 2027 baja al ${pct(J(2027).irpf130.tipo_reducido ?? 0, l)}.`, `Below ${eur(J(2027).irpf130.tipo_reducido_cifra ?? 0, l)}, the 2027 rate drops to ${pct(J(2027).irpf130.tipo_reducido ?? 0, l)}.`), def: 40000, unit: '€', max: 100000000, avance: true, showIf: (v) => v.anio === 2027 },
     anioFeld(l),
   ],
@@ -22,11 +22,11 @@ export default (l: L): MiniSpec => ({
     const r = pago130({ ingresos: v.ing, gastos: v.gas, simplificada: v.eds === 1, pagosAnteriores: t > 1 ? v.pag : 0, retenciones: v.ret, rendAnterior: v.ant, cifraAnterior: v.cifra, trimestre: t, anio: a });
     const p = plazo('130', t, a);
     return {
-      head: [T(l, 'Modelo 130: a ingresar', 'Modelo 130: to pay'), eur(r.resultado, l)],
+      head: [T(l, 'Modelo 130: a pagar a Hacienda', 'Modelo 130: to pay'), eur(r.resultado, l)],
       rows: [
         [T(l, 'Rendimiento neto acumulado (casilla 03)', 'Year-to-date net income (box 03)'), eur(r.c03, l)],
         [T(l, `${pct(r.tipo, l)} de ese rendimiento (casilla 04)`, `${pct(r.tipo, l)} of that income (box 04)`), eur(r.c04, l)],
-        ...(r.dificil ? [[T(l, 'Incluye gastos de difícil justificación (una cantidad fija que puedes restar sin factura)', 'Includes the hard-to-document allowance (a fixed amount you may deduct without invoices)'), eur(r.dificil, l)] as [string, string]] : []),
+        ...(r.dificil ? [[T(l, 'Ya restado como gasto: difícil justificación (un porcentaje que la ley te deja restar sin factura)', 'Already deducted as an expense: hard-to-document allowance (a percentage the law lets you deduct without invoices)'), eur(r.dificil, l)] as [string, string]] : []),
         [T(l, 'Menos pagos anteriores y retenciones (05 y 06)', 'Less earlier payments and withholding (05 and 06)'), eur(-(r.c05 + r.c06), l)],
         ...(r.c13 ? [[T(l, 'Minoración por rendimientos bajos (casilla 13)', 'Low-income reduction (box 13)'), eur(-r.c13, l)] as [string, string]] : []),
         [T(l, `Plazo del ${t}T`, `Q${t} deadline`), fecha(p.fin, l)],

@@ -18,7 +18,7 @@ export default (l: L): MiniSpec => ({
     const r = modelo111({ nominasRetenido: v.nom, profesionalesBase: v.prof, profesionalesTipo: v.tipo / 100 });
     const p = plazo('111', t, a);
     return {
-      head: [T(l, 'Modelo 111: a ingresar', 'Modelo 111: to pay'), eur(r.total, l)],
+      head: [T(l, 'Modelo 111: a pagar a Hacienda', 'Modelo 111: to pay'), eur(r.total, l)],
       rows: [
         [T(l, 'Retenciones de profesionales (casillas 07 a 09)', 'Withholding on professionals (boxes 07 to 09)'), eur(r.actividades, l)],
         [T(l, 'Retenciones de nóminas (casillas 01 a 03)', 'Withholding on payslips (boxes 01 to 03)'), eur(r.trabajo, l)],

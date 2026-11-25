@@ -20,7 +20,7 @@ export default (l: L): MiniSpec => ({
     const t = trimDe(v), a = anioDe(v);
     const r = liquidar303({ ventas: { general: v.v21, reducido: v.v10, superreducido: v.v4 }, compras: { general: v.c21, reducido: v.c10 }, compensarAnterior: v.comp, trimestre: t, anio: a });
     const p = plazo('303', t, a);
-    const head: [string, string] = r.tipo === 'ingresar' ? [T(l, 'Resultado: a ingresar', 'Result: to pay'), eur(r.resultado, l)]
+    const head: [string, string] = r.tipo === 'ingresar' ? [T(l, 'Resultado: a pagar a Hacienda', 'Result: to pay'), eur(r.resultado, l)]
       : r.tipo === 'devolver' ? [T(l, 'Resultado: a devolver (o a compensar)', 'Result: refund (or carry forward)'), eur(-r.resultado, l)]
       : r.tipo === 'compensar' ? [T(l, 'Resultado: a compensar', 'Result: to carry forward'), eur(-r.resultado, l)]
       : [T(l, 'Resultado', 'Result'), eur(0, l)];
