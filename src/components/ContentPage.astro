@@ -11,7 +11,8 @@ import Clamp from './Clamp.astro';
 import { route, ROUTES, type Locale } from '../i18n/routes';
 import { label } from '../i18n/nav';
 import { t } from '../i18n/ui';
-import { pageById } from '../lib/guides';
+import { pageById, PAGES } from '../lib/guides';
+import { getSpec } from '../lib/mini-specs';
 import { helpers } from '../lib/helpers';
 import { P } from '../lib/engine/params';
 import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
@@ -38,6 +39,8 @@ const cible = page.miniHref ?? 'home';
 // Le calculateur du trimestre (303 + 130) n'a de sens qu'après une page d'IVA ou d'IRPF (testeurs naïfs 2026-11-25).
 const miniHref = ROUTES.some((r) => r.id === cible) && cible !== page.id && (page.miniHref || page.group === 'iva' || page.group === 'irpf') ? route(cible, lang) : undefined;
 const miniCta = cible === 'home' ? (lang === 'es' ? 'Calcular el trimestre completo (303 y 130)' : 'Work out your full quarter (303 and 130)') : undefined;
+// Trame 2026-11-26 (§9.3, check-simulateurs) : un outil déjà posé ailleurs devient, dans le texte, un lien vers sa page.
+const pageOutil = (kind: string) => (kind === 'trimestre' ? 'home' : PAGES.find((p) => p.tool && p.mini === kind)?.id ?? 'home');
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
   <article>
@@ -61,8 +64,9 @@ const miniCta = cible === 'home' ? (lang === 'es' ? 'Calcular el trimestre compl
         <p class="mb-8 text-sm text-navy-700">{lang === 'es' ? 'Sitio publicado por' : 'Site published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{lang === 'es' ? ', independiente: no somos asesoría ni la Agencia Tributaria, sin comisiones.' : ', independent: not a tax adviser, not the tax agency, no commission.'} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
       </>
     )}
-    <div class="prose prose-slate max-w-none">
-      {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc"><MiniSim client:load kind={p} lang={lang} href={miniHref} cta={miniCta} idPrefix={`b${i}`} /></div>)}
-    </div>
   </article>
+  {/* Trame 2026-11-26 (§5) : à l'écran le titre, la réponse et l'outil ; l'explication et les tableaux, repliés. */}
+  <Fragment slot="fond">
+    {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <p class="mini-bloc"><a href={route(pageOutil(p), lang)} class="font-semibold text-accent-700 underline">{getSpec(p, lang).title} →</a></p>)}
+  </Fragment>
 </PageLayout>

@@ -1,7 +1,9 @@
 /** Petits outils communs aux mini-simulateurs (fichier ignoré par le registre : préfixe « _ »). */
 import { formatMoney, formatPercent, formatNumber, displayDate } from '../format';
 import type { MiniInput } from '../mini-types';
-import type { Anio } from '../engine/params';
+import { P, type Anio } from '../engine/params';
+/** Le personnage d'exemple unique du site (params-2026.json, trame 2026-11-26). */
+export const EX = P.exemple.valeurs;
 export type L = 'es' | 'en';
 export const T = <A>(l: L, es: A, en: A) => (l === 'en' ? en : es);
 export const eur = (x: number, l: L, d = 2) => formatMoney(x, Number.isInteger(x) && d === 2 ? 0 : d, l);

@@ -15,6 +15,7 @@ export default (l: L): MiniSpec => ({
   run: (v) => {
     const t = trimDe(v), a = anioDe(v), per = periodicidad349(v.tri, v.max, a);
     return {
+      verdict: true,
       head: [T(l, 'Presentas el 349', 'You file the 349'), per === 'mensual' ? T(l, 'Cada mes', 'Every month') : T(l, 'Cada trimestre', 'Every quarter')],
       rows: [
         [T(l, 'Límite para seguir trimestral', 'Limit to stay quarterly'), eur(J(a).m349.mensual, l)],

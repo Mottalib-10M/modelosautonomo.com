@@ -52,3 +52,9 @@ describe('Pages', () => {
     for (const p of PAGES) for (const r of p.related) expect(ids.has(r), `${p.id} → ${r}`).toBe(true);
   });
 });
+
+describe('menu par situation', () => {
+  it('chaque page du contenu est dans une rubrique du menu', async () => {
+    expect((await import('../i18n/nav')).pagesHorsMenu()).toEqual([]);
+  });
+});

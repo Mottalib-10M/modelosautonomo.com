@@ -41,10 +41,11 @@ const cats = navCategories(lang);
   <section class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label={es ? 'Temas' : 'Topics'} data-chrome>
     {cats.map((c) => (
       <div class="rounded-lg border-t-4 border-[#F1BF00] bg-navy-50 p-4">
-        <p class="font-semibold text-navy-900">{c.label}</p>
+        <p class="font-semibold text-navy-900">{c.label}</p><p class="text-sm text-navy-700">{c.sub}</p>
         <ul class="mt-2 space-y-1 text-sm">{c.links.map((k) => <li><a href={k.href} class="text-accent-700 underline">{k.label}</a></li>)}</ul>
       </div>
     ))}
   </section>
-  <div class="prose prose-slate mt-8 max-w-none"><Fragment set:html={body} /></div>
+  {/* Trame 2026-11-26 (§5) : le texte de la page pilier, replié sous l'outil et les rubriques. */}
+  <Fragment slot="fond"><Fragment set:html={body} /></Fragment>
 </PageLayout>

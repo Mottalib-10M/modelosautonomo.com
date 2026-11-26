@@ -1,5 +1,5 @@
 import { liquidar303, plazo } from '../engine';
-import { T, eur, fecha, trimestreFeld, anioFeld, anioDe, trimDe, type L } from './_kit';
+import { T, eur, fecha, trimestreFeld, anioFeld, anioDe, trimDe, EX, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Modelo 303 : IVA devengado − IVA deducible − cuotas a compensar, avec le délai du trimestre. */
 export default (l: L): MiniSpec => ({
@@ -7,8 +7,8 @@ export default (l: L): MiniSpec => ({
   cta: T(l, 'Calcular también el modelo 130', 'Also work out modelo 130'),
   exemple: (v) => T(l, `Ejemplo: ${eur(v.v21, l)} facturados al 21 % y ${eur(v.c21, l)} de gastos con IVA en el trimestre`, `Example: ${eur(v.v21, l)} invoiced at 21% and ${eur(v.c21, l)} of expenses with VAT in the quarter`),
   inputs: [
-    { id: 'v21', label: T(l, 'Ventas del trimestre al 21 %, sin IVA (base imponible)', 'Sales this quarter at 21%, excluding VAT (tax base)'), help: T(l, 'Suma de las bases de tus facturas emitidas, sin el IVA ni la retención.', 'Total of the bases of the invoices you issued, without VAT or withholding.'), def: 9000, unit: '€', max: 10000000 },
-    { id: 'c21', label: T(l, 'Gastos del trimestre con IVA al 21 %, sin IVA', 'Expenses this quarter with 21% VAT, excluding VAT'), help: T(l, 'Solo facturas a tu nombre y ligadas a la actividad (no tickets).', 'Only invoices in your name and linked to the business (not till receipts).'), def: 2500, unit: '€', max: 10000000 },
+    { id: 'v21', label: T(l, 'Ventas del trimestre al 21 %, sin IVA (base imponible)', 'Sales this quarter at 21%, excluding VAT (tax base)'), help: T(l, 'Suma de las bases de tus facturas emitidas, sin el IVA ni la retención.', 'Total of the bases of the invoices you issued, without VAT or withholding.'), def: EX.ventas, unit: '€', max: 10000000 },
+    { id: 'c21', label: T(l, 'Gastos del trimestre con IVA al 21 %, sin IVA', 'Expenses this quarter with 21% VAT, excluding VAT'), help: T(l, 'Solo facturas a tu nombre y ligadas a la actividad (no tickets).', 'Only invoices in your name and linked to the business (not till receipts).'), def: EX.gastos, unit: '€', max: 10000000 },
     trimestreFeld(l, 1),
     { id: 'v10', label: T(l, 'Ventas al 10 % (base)', 'Sales at 10% (base)'), def: 0, unit: '€', max: 10000000, avance: true },
     { id: 'v4', label: T(l, 'Ventas al 4 % (base)', 'Sales at 4% (base)'), def: 0, unit: '€', max: 10000000, avance: true },

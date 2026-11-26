@@ -45,11 +45,11 @@ const { default: SelectField } = await import('../src/components/ui/SelectField'
 
 describe('1. résultat pré-rempli lu comme un verdict', () => {
   it('mention localisée, repli anglais', () => {
-    expect(libellesTrame('fr').exemple).toBe('Exemple avec des chiffres courants');
-    expect(libellesTrame('fr-BE').exemple).toBe('Exemple avec des chiffres courants');
-    expect(libellesTrame('en').exemple).toBe('Example with typical figures');
+    expect(libellesTrame('fr').exemple).toBe('Exemple chiffré');
+    expect(libellesTrame('fr-BE').exemple).toBe('Exemple chiffré');
+    expect(libellesTrame('en').exemple).toBe('Example figures');
     for (const l of ['es', 'de', 'it', 'pt', 'nl', 'pl', 'no', 'zh', 'ja', 'ar']) expect(libellesTrame(l).exemple).not.toBe(libellesTrame('en').exemple);
-    expect(libellesTrame('xx').exemple).toBe('Example with typical figures');
+    expect(libellesTrame('xx').exemple).toBe('Example figures');
   });
   it('exemple tant qu’aucun champ n’est modifié', () => {
     expect(resultatExemple(undefined)).toBe(true);
@@ -60,10 +60,12 @@ describe('1. résultat pré-rempli lu comme un verdict', () => {
   it('MiniSim et MiniSimAutonome posent la mention au premier rendu et passent touched à run', () => {
     appels.length = 0;
     const fr = renderToStaticMarkup(createElement(MiniSim, { kind: 'k', lang: 'fr' }));
-    expect(fr).toContain('Exemple avec des chiffres courants</strong> — modifiez un chiffre pour voir votre résultat');
+    // Liste et chiffre mêlés (2026-11-25) : « Modifiez les réponses… », ni « un chiffre » ni encadré jaune.
+    expect(fr).toContain('Exemple chiffré</strong>. Modifiez les réponses pour voir votre propre résultat.');
+    expect(fr).not.toContain('amber');
     expect(fr).toContain('data-exemple');
     expect(appels[0]).toEqual({});
-    expect(renderToStaticMarkup(createElement(MiniSimAutonome, { kind: 'k', lang: 'de' }))).toContain('Beispiel mit üblichen Zahlen');
+    expect(renderToStaticMarkup(createElement(MiniSimAutonome, { kind: 'k', lang: 'de' }))).toContain('Beispielzahlen</strong>. Ändern Sie die Angaben');
   });
   it('pas de mention quand les valeurs viennent du lecteur (lien partagé)', () => {
     appels.length = 0;
@@ -278,9 +280,9 @@ describe('5. résumé replié', () => {
     expect(replier('Une phrase. Une autre phrase.').suite).toBe('');
   });
   it('le lien est explicite et localisé', () => {
-    expect(libellesTrame('fr').lireTout).toBe('Lire tout le paragraphe');
-    expect(libellesTrame('en').lireTout).toBe('Show the whole paragraph');
-    expect(libellesTrame('xx').lireTout).toBe('Show the whole paragraph');
+    expect(libellesTrame('fr').lireTout).toBe('Lire la suite de cette réponse');
+    expect(libellesTrame('en').lireTout).toBe('Read the rest of this answer');
+    expect(libellesTrame('xx').lireTout).toBe('Read the rest of this answer');
     for (const l of ['es', 'de', 'it', 'pt', 'nl', 'pl']) expect(libellesTrame(l).lireTout).not.toMatch(/more|plus$/i);
     const src = readFileSync(new URL('../src/components/Clamp.astro', import.meta.url), 'utf8');
     expect(src).toContain('libellesTrame(lang).lireTout');
@@ -351,9 +353,10 @@ describe('10. mention d’exemple : ce que l’exemple suppose (2026-11-09)', ()
   it('la spec dit ce que l’exemple suppose (texte ou fonction des valeurs de la page)', () => {
     autre.spec = { ...base, exemple: (v: Record<string, number>) => `Example for a ${v.age}-year-old with a £${v.pret.toLocaleString('en-GB')} mortgage` };
     const h = renderToStaticMarkup(createElement(MiniSim, { kind: 'k', lang: 'en', defaults: { age: 52 } }));
-    expect(h).toContain('<strong class="font-semibold">Example for a 52-year-old with a £180,000 mortgage</strong> — change any figure to see your own result');
+    expect(h).toContain('<strong class="font-semibold">Example for a 52-year-old with a £180,000 mortgage</strong>. Change the figures to see your own result.');
+    expect(h).not.toMatch(/change any figure/i);
     const a = renderToStaticMarkup(createElement(MiniSimAutonome, { kind: 'k', lang: 'en' }));
-    expect(a).toContain('Example for a 40-year-old with a £180,000 mortgage</strong> — change any figure');
+    expect(a).toContain('Example for a 40-year-old with a £180,000 mortgage</strong>. Change the figures');
     autre.spec = { ...base, exemple: 'Example for a single person' };
     expect(renderToStaticMarkup(createElement(MiniSim, { kind: 'k', lang: 'en', exemple: 'Example for a couple in Texas' }))).toContain('Example for a couple in Texas</strong>');
     autre.spec = null;
@@ -361,8 +364,11 @@ describe('10. mention d’exemple : ce que l’exemple suppose (2026-11-09)', ()
   it('sans phrase de la spec : libellé par défaut clair dans chaque langue de la trame', () => {
     for (const [code, l] of Object.entries(LIBELLES_TRAME)) {
       expect(l.exemple, code).not.toMatch(/not your result|pas encore votre|todavía no/i);
-      for (const k of ['exemple', 'exempleAide', 'actuellement', 'fixeParLaPage', 'piedDePage'] as const) expect(l[k], `${code}.${k}`).toBeTruthy();
-      if (code !== 'en') for (const k of ['exemple', 'actuellement', 'fixeParLaPage', 'piedDePage'] as const) expect(l[k], `${code}.${k}`).not.toBe(LIBELLES_TRAME.en[k]);
+      const cles = ['exemple', 'exempleAide', 'exempleListes', 'exempleListesAide', 'exempleMixteAide', 'invite', 'surCettePage', 'changer', 'retourA', 'memoire', 'oublier', 'details', 'sources', 'actuellement', 'piedDePage'] as const;
+      for (const k of cles) expect(l[k], `${code}.${k}`).toBeTruthy();
+      if (code !== 'en') for (const k of cles) if (!['details', 'sources'].includes(k)) expect(l[k], `${code}.${k}`).not.toBe(LIBELLES_TRAME.en[k]);
+      for (const k of ['surCettePage', 'retourA'] as const) expect(l[k], `${code}.${k}`).toContain('{x}');
+      expect(Object.values(l).join(' '), code).not.toMatch(/change any figure|set by this page/i);
     }
     expect(exempleSuppose(undefined, {})).toBeUndefined();
     expect(exempleSuppose('  ', {})).toBeUndefined();
@@ -437,7 +443,9 @@ describe('13. MiniSim : alerte, lien selon la réponse, champ fixé par la page,
     for (const C of [MiniSim, MiniSimAutonome]) {
       const h = renderToStaticMarkup(createElement(C, { kind: 'k', lang: 'en', locked: ['etat'], defaults: { etat: 2, heures: 160 } }));
       expect(h).not.toContain('id="m-k-etat"');
-      expect(h).toMatch(/data-fixe[^>]*>Set by this page: <span>State: <span[^>]*>Ohio<\/span>/);
+      // 2026-11-25 : « Showing Ohio on this page. » + « Change », plus de « Set by this page ».
+      expect(h).toMatch(/data-fixe[^>]*><span>Showing Ohio on this page\.<\/span><button type="button" data-changer[^>]*>Change<\/button>/);
+      expect(h).not.toMatch(/Set by this page/i);
       expect(h).toContain('id="m-k-cas"'); // 160 h : le champ conditionnel paraît
       expect(h).toContain('data-exemple'); // il reste des champs à changer
     }

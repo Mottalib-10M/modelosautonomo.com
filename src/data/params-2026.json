@@ -397,7 +397,7 @@
   "lgss": {
    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
    "label": {
-    "es": "Real Decreto Legislativo 8/2015, Ley General de la Seguridad Social, art. 305 (autónomo societario)",
+    "es": "Ley General de la Seguridad Social (texto refundido aprobado por el Real Decreto Legislativo 8/2015), artículo 305: quién es autónomo societario",
     "en": "Legislative Royal Decree 8/2015, General Social Security Act, s. 305 (company-director self-employed)"
    },
    "published": "2015-10-31"
@@ -418,5 +418,13 @@
    }
   }
  },
- "supresion_037": "2025-02-03"
+ "supresion_037": "2025-02-03",
+  "exemple": {
+    "_regle": "Un seul personnage d'exemple pour tout le site (trame 2026-11-26, MASTERFACTORY §9.3) : les outils partent de ces valeurs (P.exemple.valeurs.<champ>). Hypothèse d'exemple, pas une valeur légale.",
+    "description": {
+      "es": "Ejemplo: una diseñadora autónoma que vende a particulares (sin retención) y factura 9.000 € al trimestre sin IVA, con 2.500 € de gastos con IVA y 900 € de cuotas de autónomo",
+      "en": "Example: a self-employed designer selling to individuals (no withholding) and invoicing €9,000 a quarter before VAT, with €2,500 of expenses carrying VAT and €900 of autónomo fees"
+    },
+    "valeurs": { "ventas": 9000, "gastos": 2500, "cuota": 900 }
+  }
 }

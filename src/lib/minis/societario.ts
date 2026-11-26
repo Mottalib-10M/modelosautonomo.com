@@ -24,6 +24,7 @@ export default (l: L): MiniSpec => ({
       : v.pct >= 25 && v.dir === 1 ? T(l, 'Tienes al menos el 25 % y diriges la sociedad', 'You hold at least 25% and run the company') : '';
     const t = tipoAdministrador(v.cifra, a);
     return {
+      verdict: true,
       head: [T(l, 'Control efectivo presumido', 'Presumed effective control'), motivo ? T(l, 'Sí: autónomo societario', 'Yes: company-director autónomo') : T(l, 'No, en principio', 'Not on these figures')],
       rows: [
         ...(motivo ? [[T(l, 'Motivo', 'Reason'), motivo] as [string, string]] : []),
