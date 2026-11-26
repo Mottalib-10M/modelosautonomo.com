@@ -1,0 +1,131 @@
+
+> modelosautonomo.com@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> modelosautonomo.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+18:29:40 [types] Generated 17ms
+18:29:40 [build] output: "static"
+18:29:40 [build] mode: "static"
+18:29:40 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/modelosautonomo.com/dist/
+18:29:40 [build] Collecting build info...
+18:29:40 [build] ✓ Completed in 32ms.
+18:29:40 [build] Building static entrypoints...
+18:29:41 [vite] ✓ built in 1.38s
+18:29:42 [vite] ✓ built in 605ms
+18:29:42 [build] Rearranging server assets...
+
+ generating static routes 
+18:29:42   ├─ /404.html (+10ms) 
+18:29:42   ├─ /embed/calculadora-trimestral/index.html (+18ms) 
+18:29:42   ├─ /embed/quarterly-tax-calculator/index.html (+7ms) 
+18:29:42   ├─ /en/about/index.html (+7ms) 
+18:29:42   ├─ /en/contact/index.html (+6ms) 
+18:29:42   ├─ /en/cookies/index.html (+5ms) 
+18:29:42   ├─ /en/editorial-policy/index.html (+4ms) 
+18:29:42   ├─ /en/legal-notice/index.html (+4ms) 
+18:29:42   ├─ /en/method/index.html (+7ms) 
+18:29:42   ├─ /en/privacy/index.html (+4ms) 
+18:29:42   ├─ /en/widget/index.html (+3ms) 
+18:29:42   ├─ /en/modelo-036-tax-registration/index.html (+12ms) 
+18:29:42   ├─ /en/modelo-111-withholding-return/index.html (+8ms) 
+18:29:42   ├─ /en/modelo-130-income-tax-prepayment/index.html (+11ms) 
+18:29:42   ├─ /en/modelo-303-vat-return/index.html (+8ms) 
+18:29:42   ├─ /en/quarterly-vat-return-spain/index.html (+10ms) 
+18:29:42   ├─ /en/modelo-037-abolished/index.html (+5ms) 
+18:29:42   ├─ /en/modelo-115-rent-withholding/index.html (+7ms) 
+18:29:42   ├─ /en/modelo-131-modulos-prepayment/index.html (+5ms) 
+18:29:42   ├─ /en/company-director-autonomo/index.html (+5ms) 
+18:29:42   ├─ /en/income-tax-self-employed-spain/index.html (+5ms) 
+18:29:42   ├─ /en/vat-for-self-employed-spain/index.html (+5ms) 
+18:29:42   ├─ /en/modelo-190-annual-withholding-summary/index.html (+5ms) 
+18:29:42   ├─ /en/closing-as-autonomo-spain/index.html (+5ms) 
+18:29:42   ├─ /en/modelo-180-annual-rent-summary/index.html (+4ms) 
+18:29:42   ├─ /en/modelo-390-annual-vat-summary/index.html (+8ms) 
+18:29:42   ├─ /en/modelo-347-third-party-transactions/index.html (+6ms) 
+18:29:42   ├─ /en/modelo-349-eu-sales-return/index.html (+5ms) 
+18:29:42   ├─ /en/index.html (+12ms) 
+18:29:42   ├─ /es/aviso-legal/index.html (+3ms) 
+18:29:42   ├─ /es/contacto/index.html (+3ms) 
+18:29:42   ├─ /es/cookies/index.html (+2ms) 
+18:29:42   ├─ /es/metodologia/index.html (+3ms) 
+18:29:42   ├─ /es/politica-editorial/index.html (+2ms) 
+18:29:42   ├─ /es/privacidad/index.html (+3ms) 
+18:29:42   ├─ /es/sobre-nosotros/index.html (+3ms) 
+18:29:42   ├─ /es/widget/index.html (+3ms) 
+18:29:42   ├─ /es/modelo-036/index.html (+6ms) 
+18:29:42   ├─ /es/modelo-111/index.html (+6ms) 
+18:29:42   ├─ /es/modelo-130/index.html (+6ms) 
+18:29:42   ├─ /es/modelo-303/index.html (+7ms) 
+18:29:42   ├─ /es/declaracion-trimestral-iva/index.html (+8ms) 
+18:29:42   ├─ /es/modelo-037/index.html (+4ms) 
+18:29:42   ├─ /es/modelo-115/index.html (+5ms) 
+18:29:42   ├─ /es/modelo-131/index.html (+4ms) 
+18:29:42   ├─ /es/autonomo-societario/index.html (+4ms) 
+18:29:42   ├─ /es/irpf-autonomos/index.html (+3ms) 
+18:29:42   ├─ /es/iva-autonomos/index.html (+4ms) 
+18:29:42   ├─ /es/modelo-190/index.html (+4ms) 
+18:29:42   ├─ /es/baja-autonomo/index.html (+5ms) 
+18:29:42   ├─ /es/modelo-180/index.html (+4ms) 
+18:29:42   ├─ /es/modelo-390/index.html (+4ms) 
+18:29:42   ├─ /es/modelo-347/index.html (+4ms) 
+18:29:42   ├─ /es/modelo-349/index.html (+4ms) 
+18:29:42   ├─ /es/index.html (+10ms) 
+18:29:42   ├─ /index.html (+5ms) 
+18:29:42 ✓ Completed in 361ms.
+
+18:29:42 [build] ✓ Completed in 2.39s.
+18:29:42 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+18:29:42 [build] 56 page(s) built in 2.46s
+18:29:42 [build] Complete!
+typo-nbsp: 44 espace(s) rendue(s) insécable(s) dans 12 page(s)
+check-snippets : 40 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/modelosautonomo.com
+
+
+ Test Files  7 passed (7)
+      Tests  157 passed (157)
+   Start at  18:29:43
+   Duration  850ms (transform 1.86s, setup 0ms, import 2.44s, tests 557ms, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 40 pages indexables, 0 à corriger
+
+. : 40 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 55 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 59 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 21 source(s), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+   (avertissement) /en/ : liste courte réglée d'avance (trimestre-trimestre-anio) dans « trimestre » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/ : liste courte réglée d'avance (trimestre-trimestre-tipo) dans « trimestre » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/ : liste courte réglée d'avance (trimestre-trimestre-trimestre) dans « trimestre » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/closing-as-autonomo-spain/ : liste courte réglée d'avance (m-baja-anio) dans « baja » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/company-director-autonomo/ : liste courte réglée d'avance (m-societario-anio) dans « societario » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/income-tax-self-employed-spain/ : liste courte réglée d'avance (m-retencion-anio) dans « retencion » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/modelo-036-tax-registration/ : liste courte réglée d'avance (m-m036-anio) dans « m036 » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/modelo-037-abolished/ : liste courte réglée d'avance (m-m037-anio) dans « m037 » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/modelo-111-withholding-return/ : liste courte réglée d'avance (outil-m111-anio) dans « m111 » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/modelo-111-withholding-return/ : liste courte réglée d'avance (outil-m111-tipo) dans « m111 » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/modelo-111-withholding-return/ : liste courte réglée d'avance (outil-m111-trimestre) dans « m111 » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/modelo-115-rent-withholding/ : liste courte réglée d'avance (outil-m115-anio) dans « m115 » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/modelo-115-rent-withholding/ : liste courte réglée d'avance (outil-m115-trimestre) dans « m115 » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/modelo-130-income-tax-prepayment/ : liste courte réglée d'avance (outil-m130-anio) dans « m130 » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/modelo-130-income-tax-prepayment/ : liste courte réglée d'avance (outil-m130-trimestre) dans « m130 » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/modelo-131-modulos-prepayment/ : liste courte réglée d'avance (outil-m131-anio) dans « m131 » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/modelo-131-modulos-prepayment/ : liste courte réglée d'avance (outil-m131-trimestre) dans « m131 » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/modelo-180-annual-rent-summary/ : liste courte réglée d'avance (outil-m180-anio) dans « m180 » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/modelo-190-annual-withholding-summary/ : liste courte réglée d'avance (outil-m190-anio) dans « m190 » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/modelo-303-vat-return/ : liste courte réglée d'avance (outil-m303-anio) dans « m303 » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+. : 36 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 40 pages, 40 avec hreflang, 0 à corriger
+. : 20 page(s) en langue locale, 0 sans version anglaise
+COPIE  es/autonomo-societario/index.html — 62 % déjà sur elsueldoneto.es : Real Decreto Legislativo 8/2015, Ley General de la Seguridad Social, art. 305 (autónomo societario)
+check-portefeuille : 1 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.

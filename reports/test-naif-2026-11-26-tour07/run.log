@@ -1,0 +1,8 @@
+1/3 check:statique → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/modelosautonomo.com/reports/logs/modelosautonomo.com-statique-2026-11-26T18-31-41.log
+2/3 check:navigateur (sous verrou) → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/modelosautonomo.com/reports/logs/modelosautonomo.com-navigateur-2026-11-26T19-11-14.log
+3/3 captures → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/modelosautonomo.com/reports/logs/modelosautonomo.com-captures-2026-11-26T19-11-14.log
+captures : /es/ → /es/, déjà capturée : ignorée
+découpe : pages coupées au plafond : 01-accueil-replis, 03-es-modelo-130-replis, 04-es-declaracion-trimestral-iva-replis, 05-es-modelo-036-replis, 06-es-data-boutons-button-nth-child-2-6500-, 06-es-data-boutons-button-nth-child-2-6500--replis, 07-es-modelo-303-3200-450-replis, 08-es-modelo-347-data-boutons-button-nth-ch-replis
+découpe : 76 image(s), 0 vide(s) retirée(s)
+captures : 18 écran(s) de départ dans /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/modelosautonomo.com/reports/test-naif-2026-11-26-tour07/captures · es-ES Europe/Madrid · erreurs JS : 0
+rc=0

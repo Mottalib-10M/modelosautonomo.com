@@ -1,4 +1,4 @@
-# Rapport de construction — modelosautonomo.com (état au 2026-11-25, en pause)
+# Rapport de construction — modelosautonomo.com (2026-11-26) : VALIDÉ au tour 07 (factory corrigée portée)
 
 Pause demandée par le coordinateur (refonte de trame à porter) : pas de nouveau tour de testeurs.
 
@@ -39,3 +39,36 @@ La refonte de trame annoncée (menu court, texte de fond et sources repliés sou
 - new-site.py écrit icones-drapeau.txt quand « flag » est défini.
 - Pas d'échafaudage contenu/tests pour le framework guides dans le template.
 - File d'attente du verrou Playwright : attentes longues (lockf -t 600 insuffisant).
+
+## 2026-11-26 : factory du 25/11 et du 26/11 portée (BRIEF-PORTAGE-26), tour 07
+- Le site n'avait pas la trame du 25/11 (pas de mini-etat.ts) : fusion trois voies (`git merge-file`), base = `_trame/_template`
+  au commit c30e997 (gabarit d'origine), autre = trame actuelle d706803. Copiés (site = base) : scripts check-*, Clamp,
+  LegalIdentity, MentionExemple, MiniSimAutonome, mini-types ; nouveaux : Fond.astro, mini-etat.ts, tests 11-25/11-26.
+  Conflits réglés : MiniSim (trame + `cta` du site + ligne résumé téléphone hors exemple, gris navy-700), kit (garde
+  `rappel` et la carte vide sans résultat, prend `lang`/`exemple`), NumberField (`placeholder`, aide ReactNode),
+  Toggle (style du site), format (trame), libelles-trame (trame, espagnol au tutoiement), PageLayout (sources repliées,
+  gris navy-700), BaseLayout (`navChoix`, `data-nav-liens text-white`, rubriques `name="menu"` + `sub`).
+- Menu par situation (i18n/nav.ts) : « Cada trimestre » · « Cada año » · « Pago a otros » · « Empiezo o cierro », chacun
+  avec `sub` ; test : toutes les pages du contenu sont dans une rubrique. Tuiles de l'accueil avec la même ligne `sub`.
+- Texte de fond replié (`<Fond>`) : corps des 36 pages et de l'accueil. Les minis du corps (tous en double de l'outil
+  d'une autre page : trimestre, m303, m180) remplacés par un lien vers la page de l'outil (check-simulateurs 0).
+- Personnage d'exemple unique : params-2026.json `exemple` (diseñadora, vend à des particuliers, 9 000 €/trimestre,
+  2 500 € de gastos con IVA, 900 € de cuotas) ; trimestre, m303 et m130 (4T cumulé, 130 déjà payés calculés par le
+  moteur) en partent ; m390 et retencion l'étaient déjà.
+- Accueil : question de retenue en boutons (`choisir`, aucune réponse d'avance) ; 347 : retenue en boutons, verdict tu
+  pendant l'exemple ; verdicts aussi sur societario et 349.
+- check-portefeuille : libellé de source « art. 305 LGSS » trop proche d'elsueldoneto.es, reformulé (mêmes faits).
+- package.json : `check:statique` / `check:navigateur` (sous verrou), `preview --host 127.0.0.1`.
+- `check-puis-captures.sh` (port 6247) : rc 0 au 1er passage (statique 0, check-layout 0 sur 40 pages × 4 largeurs,
+  url-propre 0, premier écran 0, nombres 0, contraste 0, saisie 0 ; captures es-ES, 0 erreur JS). Commit testé 7c5c611.
+- **Tour 07** (`reports/test-naif-2026-11-26-tour07`) : un cas `--neuf` par persona (06 Silvia, accueil, 15 %, 6 500 / 800 ;
+  07 Álvaro, page 303, 3 200 / 450 ; 08 Rosa, page 347, sans retenue, 4 800). Notes 8/7/8 · 8/7/8 · 7/7/8 →
+  **7,7 / 7,0 / 8,0** (tour 6 : 6,3 / 5,7 / 7,7). `check-test-naif.py` : 0 défaut → **VALIDÉ**. Pas de tour 08.
+- Reste (pistes de la synthèse, non faites pour garder la version testée) : page 303 au 4T par défaut (1T aujourd'hui,
+  délais passés, 3/3) ; encadré 130 « a cero / no lo presentas » à réécrire (dispense = ingresos de l'année
+  précédente, art. 109.1 RIRPF) ; étape suivante sous le 347 ; « -0 € » ; libellé 347 dans le menu ; jargon des casillas.
+  Avant mise en ligne : inchangé (SERP géolocalisée, domaine en lot, casillas 27/45 du 303 2026, convalidation RDL 43/2026).
+- Défauts de factory vus : `test-naif/captures.mjs` — après les gestes (`taper` quitte le champ), l'écran « -1 » est
+  pris à la position du défilement et non en haut : sur l'accueil (outil long), il montre les rubriques sous le
+  résultat, relevé par les 3 testeurs ; contourné en le disant dans la consigne. Deux replis à la suite (Clamp / Fond)
+  toujours relevés. `check-puis-captures.sh` relance check:statique même si on vient de le passer.

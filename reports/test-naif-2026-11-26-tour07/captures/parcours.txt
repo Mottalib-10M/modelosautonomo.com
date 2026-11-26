@@ -1,0 +1,18 @@
+01 / → /es/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /es/modelo-130/
+03 même page, replis ouverts (« 03-es-modelo-130-replis-… »)
+04 /es/declaracion-trimestral-iva/
+04 même page, replis ouverts (« 04-es-declaracion-trimestral-iva-replis-… »)
+05 /es/modelo-036/
+05 même page, replis ouverts (« 05-es-modelo-036-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+06 /es/ (gestes : cliquer=[data-boutons] button:nth-child(2) · taper=#trimestre-trimestre-ventas=6500 · taper=#trimestre-trimestre-gastos=800)
+06 même page, replis ouverts (« 06-es-data-boutons-button-nth-child-2-6500--replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+07 /es/modelo-303/ (gestes : taper=#outil-m303-v21=3200 · taper=#outil-m303-c21=450)
+07 même page, replis ouverts (« 07-es-modelo-303-3200-450-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+08 /es/modelo-347/ (gestes : cliquer=[data-boutons] button:nth-child(1) · taper=#outil-m347-total=4800)
+08 même page, replis ouverts (« 08-es-modelo-347-data-boutons-button-nth-ch-replis-… »)
