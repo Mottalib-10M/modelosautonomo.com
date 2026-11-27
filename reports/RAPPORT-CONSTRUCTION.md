@@ -1,4 +1,4 @@
-# Rapport de construction — modelosautonomo.com (2026-11-26) : VALIDÉ au tour 07 (factory corrigée portée)
+# Rapport de construction — modelosautonomo.com (2026-11-27) : VALIDÉ au tour 08 (factory du 27/11 portée)
 
 Pause demandée par le coordinateur (refonte de trame à porter) : pas de nouveau tour de testeurs.
 
@@ -72,3 +72,36 @@ La refonte de trame annoncée (menu court, texte de fond et sources repliés sou
   pris à la position du défilement et non en haut : sur l'accueil (outil long), il montre les rubriques sous le
   résultat, relevé par les 3 testeurs ; contourné en le disant dans la consigne. Deux replis à la suite (Clamp / Fond)
   toujours relevés. `check-puis-captures.sh` relance check:statique même si on vient de le passer.
+
+## 2026-11-27 : factory du 27/11 portée (C, D, D3, D4, D5, D6), tour 08
+- Fusion trois voies de tout `_trame/_template` changé depuis d706803 (version déjà portée) jusqu'à eb57ea2 (D6) :
+  `git merge-file <site> <_trame@d706803> <_trame@HEAD>` (base d176c91 pour D6). Conflits réglés : MiniSim (trame +
+  `cta` du site, gris navy-700 du site, ligne résumé téléphone avec `libelleDp`), kit (`rappel` du site + `montrerRappel`),
+  NumberField (`placeholder` du site + `margeUnite`), PageLayout (hero de la trame, gris du site), libelles-trame (trame,
+  espagnol au tutoiement), mini-specs (registre `import.meta.glob` du site + `KINDS` + cache `DEJA`).
+- package.json : `typescript` + `tsc --noEmit`, check-charte, check-reste-autre-site, relever-statique (check:statique de
+  new-site.py). tsc a trouvé 3 fautes de type (lastmod ISO, m190, trimestre) : corrigées.
+- tests/trame-2026-11-27.test.ts l. 84 : assouplissement repris de schuldnerrechner.de (étape donnée par la réponse).
+- Specs : `ensuite` sur les 18 outils (sede AEAT + date du moteur + lien calendrier officiel, ou texte propre à l'issue) ;
+  `reponse` sur 347, societario, 349 ; D5 : casillas et taux en `details` (trimestre, 303, 130, retencion, 190,
+  societario) ; `decisif` (societario.fam, m390.solo) ; `dateExemple` (m036). `<Exemple enLigne>` via marqueurs
+  `<!--ex-->` dans les résumés de 130, 303, 390 (`exempleEnLigne` dans ContentPage).
+- Reproches du tour 07 : 303 au trimestre en cours (`trimestreEnCurso`, même règle que le calendrier) ; encadré 130
+  réécrit d'après l'art. 109.2 (dernier §) et 109.5 RIRPF lus sur boe.es le 27/11 (année naturelle précédente ;
+  début d'activité = le trimestre) ; idem note de l'outil retencion ; 347 : verdict en gros, étape suivante
+  (qui, où, avec quoi, avant quand), menu « Modelo 347: clientes o proveedores de más de 3005 € » (seuil lu dans
+  params), exceptions SII (art. 62.6 RIVA lu sur boe.es) et módulos en clair ; casillas sorties des résultats ;
+  « -0 € » supprimé à la racine (`eur`) et ligne masquée à 0 ; chapeau de l'accueil sans « Autónomo: » (check-motcle).
+- Contrôles : build, tsc 0, vitest 223/223, check:statique 0. Commit f42a63b.
+- Navigateur + captures (`check-puis-captures.sh`, port auto, 3 cas `--neuf`, gestes `[data-choix=…]`) : rc 0
+  (check-layout, url-propre, premier écran, nombres, contraste, saisie : 0 défaut ; 78 images, 3 lots, erreurs JS 0).
+  Vu à l'écran : 303 au 4T, réponse en haut, « Afinar el cálculo: N datos más » (D6), « Siguiente paso » sous chaque
+  résultat, « Sí, va al 347 » en gros, casillas dans Detalles, écran « -1 » de l'accueil en haut, pas de « -0 € ».
+  D6 porté ; la consigne du coordinateur sur les étapes courtes (arrivée pendant la file du verrou) : non appliquée,
+  captures déjà en file.
+- **Tour 08** (`reports/test-naif-2026-11-27-tour08`, commit f42a63b) : 7/7/7 · 8/8/8 · 7/7/8 → **7,3 / 7,3 / 7,7**
+  (tour 07 : 7,7 / 7,0 / 8,0). `check-test-naif.py` : 0 défaut → **VALIDÉ**. Aucune correction après le tour.
+- Reste (synthèse) : encadré 130 et « Supuesto » pour une débutante (question « ¿Empezaste este año? ») ; libellé des
+  gastos du 303 (« pon la base ») ; 347 : « no pagas nada », résumé SII/módulos, cta propre ; jargon (Ejercicio).
+- Défauts de factory : `decoupe.py` met l'accueil en tête du lot au lieu du cas du testeur (ETAT-D4 point 8 annonçait
+  le cas d'abord) ; `trame-2026-11-27.test.ts` l. 84 (étape par réponse) contourné comme schuldnerrechner.de.
