@@ -1,5 +1,5 @@
 import { pago130, plazo, J } from '../engine';
-import { T, eur, pct, fecha, trimestreFeld, anioFeld, anioDe, trimDe, siNo, EX, type L } from './_kit';
+import { T, eur, pct, fecha, trimestreFeld, anioFeld, anioDe, trimDe, siNo, EX, enSede, type L } from './_kit';
 // Personnage d'exemple au 4T : quatre trimestres comme celui de l'accueil ; pagado = le 130 cumulé du 3T sur les mêmes chiffres.
 const ING4 = EX.ventas * 4, GAS4 = (EX.gastos + EX.cuota) * 4;
 const PAG3 = Math.max(0, pago130({ ingresos: EX.ventas * 3, gastos: (EX.gastos + EX.cuota) * 3, simplificada: true, pagosAnteriores: 0, retenciones: 0, trimestre: 3, anio: 2026 }).resultado);
@@ -27,13 +27,19 @@ export default (l: L): MiniSpec => ({
     return {
       head: [T(l, 'Modelo 130: a pagar a Hacienda', 'Modelo 130: to pay'), eur(r.resultado, l)],
       rows: [
-        ...(r.dificil ? [[T(l, 'Gastos que la ley te deja restar sin factura (difícil justificación), ya incluidos en el cálculo', 'Allowance the law lets you deduct without invoices (hard-to-document expenses), already included in the calculation'), eur(r.dificil, l)] as [string, string]] : []),
-        [T(l, 'Rendimiento neto acumulado (casilla 03)', 'Year-to-date net income (box 03)'), eur(r.c03, l)],
-        [T(l, `${pct(r.tipo, l)} de ese rendimiento (casilla 04)`, `${pct(r.tipo, l)} of that income (box 04)`), eur(r.c04, l)],
-        [T(l, 'Menos pagos anteriores y retenciones (05 y 06)', 'Less earlier payments and withholding (05 and 06)'), eur(-(r.c05 + r.c06), l)],
-        ...(r.c13 ? [[T(l, 'Minoración por rendimientos bajos (casilla 13)', 'Low-income reduction (box 13)'), eur(-r.c13, l)] as [string, string]] : []),
+        [T(l, 'IRPF de lo ganado desde el 1 de enero', 'Income tax on what you earned since 1 January'), eur(r.c04, l)],
+        [T(l, `Menos lo ya pagado en el año, tus retenciones${r.c13 ? ' y la rebaja por rendimientos bajos' : ''}`, `Less what you already paid this year, your withholding${r.c13 ? ' and the low-income reduction' : ''}`), eur(-(r.c05 + r.c06 + r.c13), l)],
         [T(l, `Plazo del ${t}T`, `Q${t} deadline`), fecha(p.fin, l)],
       ],
+      // Casillas en « Detalles » (jargon relevé au tour 07).
+      details: [
+        ...(r.dificil ? [[T(l, 'Gastos que la ley te deja restar sin factura (difícil justificación), ya incluidos', 'Allowance the law lets you deduct without invoices (hard-to-document expenses), already included'), eur(r.dificil, l)] as [string, string]] : []),
+        [T(l, 'Rendimiento neto acumulado (casilla 03)', 'Year-to-date net income (box 03)'), eur(r.c03, l)],
+        [T(l, `${pct(r.tipo, l)} de ese rendimiento (casilla 04)`, `${pct(r.tipo, l)} of that income (box 04)`), eur(r.c04, l)],
+        [T(l, 'Pagos anteriores y retenciones (casillas 05 y 06)', 'Earlier payments and withholding (boxes 05 and 06)'), eur(-(r.c05 + r.c06), l)],
+        ...(r.c13 ? [[T(l, 'Minoración por rendimientos bajos (casilla 13)', 'Low-income reduction (box 13)'), eur(-r.c13, l)] as [string, string]] : []),
+      ],
+      ensuite: enSede(l, ['el 130', 'the 130'], p.fin),
       alert: r.negativo ? T(l, `Sale negativo (${eur(r.negativo, l)}): presentas el 130 sin pagar y lo restas en los próximos trimestres del año.`, `Negative (${eur(r.negativo, l)}): you file the 130 with nothing to pay and deduct it in the year’s next quarters.`) : undefined,
     };
   },

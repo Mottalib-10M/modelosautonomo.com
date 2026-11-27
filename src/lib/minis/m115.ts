@@ -1,5 +1,5 @@
 import { modelo115, alquilerSinRetencion, plazo } from '../engine';
-import { T, eur, pct, fecha, trimestreFeld, anioFeld, anioDe, trimDe, siNo, type L } from './_kit';
+import { T, eur, pct, fecha, trimestreFeld, anioFeld, anioDe, trimDe, siNo, enSede, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Modelo 115 : retención sur le loyer d'un local. */
 export default (l: L): MiniSpec => ({
@@ -25,6 +25,7 @@ export default (l: L): MiniSpec => ({
         [T(l, `Plazo del ${t}T`, `Q${t} deadline`), fecha(plazo('115', t, a).fin, l)],
       ],
       alert: exento ? T(l, 'Alquiler anual muy bajo: no hay retención con este casero.', 'Very low yearly rent: no withholding with this landlord.') : undefined,
+      ensuite: exento ? { texte: T(l, 'Con este casero no hay retención ni modelo 115: le pagas el alquiler completo.', 'With this landlord there is no withholding and no modelo 115: you pay the full rent.') } : enSede(l, ['el 115', 'the 115'], plazo('115', t, a).fin),
     };
   },
 });

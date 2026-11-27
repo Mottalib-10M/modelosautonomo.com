@@ -1,5 +1,5 @@
 import { liquidar303, pago130, plazo, c2, J } from '../engine';
-import { T, eur, pct, fecha, trimestreFeld, anioFeld, anioDe, trimDe, siNo, EX, type L } from './_kit';
+import { T, eur, pct, fecha, trimestreFeld, anioFeld, anioDe, trimDe, siNo, EX, enSede, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Calculatrice de l'accueil : le trimestre complet d'un autónomo en estimación directa (303 + 130) et son délai. */
 export default (l: L): MiniSpec => ({
@@ -31,23 +31,30 @@ export default (l: L): MiniSpec => ({
     const ingPrev = v.antes === 0 ? 0 : v.antes === 2 ? v.ingPrev : v.ventas * (t - 1), gasPrev = v.antes === 0 ? 0 : v.antes === 2 ? v.gasPrev : (v.gastos + v.cuota) * (t - 1);
     const ingresos = v.ventas + (prev ? ingPrev : 0), gastos = v.gastos + v.cuota + (prev ? gasPrev : 0);
     // Les 130 antérieurs déjà payés = le 130 cumulé du trimestre précédent sur les mêmes chiffres (le visiteur ne les connaît pas).
-    const pagPrev = prev ? Math.max(0, pago130({ ingresos: ingPrev, gastos: gasPrev, simplificada: v.eds === 1, pagosAnteriores: 0, retenciones: c2(ingPrev * ret / 100), trimestre: t - 1, anio: a }).resultado) : 0;
+    const pagPrev = prev ? Math.max(0, pago130({ ingresos: ingPrev, gastos: gasPrev, simplificada: v.eds === 1, pagosAnteriores: 0, retenciones: c2(ingPrev * ret / 100), trimestre: (t - 1) as 1 | 2 | 3 | 4, anio: a }).resultado) : 0;
     const irpf = pago130({ ingresos, gastos, simplificada: v.eds === 1, pagosAnteriores: pagPrev, retenciones: c2(ingresos * ret / 100), trimestre: t, anio: a });
     const total = c2(Math.max(0, iva.resultado) + irpf.resultado);
     const p = plazo('303', t, a);
+    const supuesto = prev && v.antes === 1 ? T(l, `Supuesto: lo mismo en los ${t - 1} trimestres anteriores (${eur(ingPrev, l)} facturados); cámbialo arriba. `, `Assumed: the same in the ${t - 1} earlier quarters (${eur(ingPrev, l)} invoiced); change it above. `) : '';
+    const exento = pct(J(a).irpf130.exencion_retencion, l);
     return {
       head: [T(l, `A pagar en el ${t}T (303 + 130)`, `To pay for Q${t} (303 + 130)`), eur(total, l)],
       rows: [
-        [T(l, 'Modelo 303 (IVA, casilla 71)', 'Modelo 303 (VAT, box 71)'), iva.resultado >= 0 ? eur(iva.resultado, l) : T(l, `${eur(-iva.resultado, l)} a tu favor`, `${eur(-iva.resultado, l)} in your favour`)],
-        ...(prev && v.antes === 1 ? [[T(l, `Supuesto: lo mismo en los ${t - 1} trimestres anteriores (${eur(ingPrev, l)} facturados); cámbialo arriba`, `Assumed: the same in the ${t - 1} earlier quarters (${eur(ingPrev, l)} invoiced); change it above`), ''] as [string, string]] : []),
-        [T(l, `IRPF del año: ${pct(J(a).irpf130.tipo, l)} de ${eur(irpf.c03, l)} (ingresos menos gastos desde enero${irpf.dificil ? `, y menos ${eur(irpf.dificil, l)} de gastos de difícil justificación que la ley te deja restar sin factura` : ''})`, `Income tax for the year: ${pct(J(a).irpf130.tipo, l)} of ${eur(irpf.c03, l)} (income less expenses since January${irpf.dificil ? `, less ${eur(irpf.dificil, l)} of hard-to-document expenses the law lets you deduct without invoices` : ''})`), eur(irpf.c04, l)],
-        ...(prev ? [[T(l, 'Menos lo ya pagado en los 130 anteriores de este año (calculado con lo facturado antes)', 'Less the 130s due earlier this year (from your earlier invoicing)'), eur(-pagPrev, l)] as [string, string]] : []),
-        [T(l, 'Modelo 130 (IRPF, casilla 19)', 'Modelo 130 (income tax, box 19)'), eur(irpf.resultado, l)],
-        [T(l, 'Retenciones que ya te hicieron tus clientes (año)', 'Withholding your clients already made (year)'), eur(irpf.c06, l)],
+        [T(l, 'IVA (modelo 303)', 'VAT (modelo 303)'), iva.resultado >= 0 ? eur(iva.resultado, l) : T(l, `${eur(-iva.resultado, l)} a tu favor`, `${eur(-iva.resultado, l)} in your favour`)],
+        [T(l, 'IRPF (modelo 130)', 'Income tax (modelo 130)'), eur(irpf.resultado, l)],
         [T(l, 'Plazo de los dos', 'Deadline for both'), fecha(p.fin, l)],
       ],
-      alert: ret > 0 && irpf.resultado === 0 ? T(l, 'Tus retenciones ya cubren el 130: lo presentas a cero. Si el 70 % de tus ingresos lleva retención, no lo presentas.', 'Your withholding already covers the 130: you file it at zero. If 70% of your income is withheld, you do not file it.') : undefined,
-      note: T(l, `El IVA no es un gasto: es el de tus clientes menos el de tus compras.${prev ? ' El 130 es acumulado: ya descuenta los 130 anteriores de este año, calculados con lo que facturaste antes.' : ''} Para revisar lo que te prepara tu gestoría, compara con esas casillas. Si un mismo cliente te paga más de ${eur(J(a).m347.umbral, l)} al año, IVA incluido, y sus facturas no llevan retención de IRPF, presentas además el modelo 347. Los dos se presentan en la sede electrónica de la Agencia Tributaria. Todo se calcula en tu teléfono: no guardamos ni enviamos nada.`, `VAT is not a cost: it is your clients’ VAT minus the VAT on your purchases.${prev ? ' The 130 is cumulative: it already deducts this year’s earlier 130s, worked out from your earlier invoicing.' : ''} To check what your accountant prepares, compare those boxes. If one client pays you more than ${eur(J(a).m347.umbral, l)} a year, VAT included, and its invoices carry no withholding, you also file modelo 347. Both are filed on the tax agency (AEAT) website. Everything is worked out on your phone: nothing is stored or sent.`),
+      // Barème et casillas (jargon relevé par les 3 testeurs du tour 07) : dans « Detalles ».
+      details: [
+        [T(l, `IRPF del año: ${pct(J(a).irpf130.tipo, l)} de ${eur(irpf.c03, l)} (ingresos menos gastos desde enero${irpf.dificil ? `, y menos ${eur(irpf.dificil, l)} de gastos de difícil justificación que la ley te deja restar sin factura` : ''})`, `Income tax for the year: ${pct(J(a).irpf130.tipo, l)} of ${eur(irpf.c03, l)} (income less expenses since January${irpf.dificil ? `, less ${eur(irpf.dificil, l)} of hard-to-document expenses the law lets you deduct without invoices` : ''})`), eur(irpf.c04, l)],
+        ...(prev && pagPrev > 0 ? [[T(l, 'Menos lo ya pagado en los 130 anteriores de este año (calculado con lo facturado antes)', 'Less the 130s due earlier this year (from your earlier invoicing)'), eur(-pagPrev, l)] as [string, string]] : []),
+        ...(irpf.c06 > 0 ? [[T(l, 'Menos las retenciones que ya te hicieron tus clientes (año)', 'Less the withholding your clients already made (year)'), eur(-irpf.c06, l)] as [string, string]] : []),
+        [T(l, 'Para comparar con tu gestoría: casilla 71 del 303 y casilla 19 del 130', 'To check your accountant’s figures: box 71 of the 303 and box 19 of the 130'), T(l, `${eur(iva.resultado, l)} y ${eur(irpf.resultado, l)}`, `${eur(iva.resultado, l)} and ${eur(irpf.resultado, l)}`)],
+      ],
+      // Art. 109.2 y 109.5 RIRPF (boe.es, leído el 27/11/2026) : la dispensa de los profesionales mira el año natural anterior ; al empezar, el propio trimestre.
+      alert: ret > 0 && irpf.resultado === 0 ? T(l, `Tus retenciones ya cubren el 130: este trimestre sale a 0 € y lo presentas sin pagar. Solo dejas de presentarlo si el año pasado al menos el ${exento} de tus ingresos de la actividad llevó retención (si empezaste este año, cuenta el propio trimestre).`, `Your withholding already covers the 130: this quarter comes to €0 and you file it without paying. You only stop filing it if last year at least ${exento} of your business income was withheld (if you started this year, the quarter itself counts).`) : undefined,
+      note: T(l, `${supuesto}El IVA no es un gasto: es el de tus clientes menos el de tus compras. Si un mismo cliente te paga más de ${eur(J(a).m347.umbral, l)} al año, IVA incluido, y sus facturas no llevan retención de IRPF, presentas además el modelo 347. Todo se calcula en tu teléfono: no guardamos ni enviamos nada.`, `${supuesto}VAT is not a cost: it is your clients’ VAT minus the VAT on your purchases. If one client pays you more than ${eur(J(a).m347.umbral, l)} a year, VAT included, and its invoices carry no withholding, you also file modelo 347. Everything is worked out on your phone: nothing is stored or sent.`),
+      ensuite: enSede(l, ['el 303 y el 130', 'the 303 and the 130'], p.fin),
     };
   },
 });

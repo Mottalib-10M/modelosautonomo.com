@@ -1,5 +1,6 @@
 import { en347, efectivo347, plazo } from '../engine';
 import { T, eur, fecha, anioFeld, anioDe, type L } from './_kit';
+import { P } from '../engine/params';
 import type { MiniSpec } from '../mini-types';
 /** Modelo 347 : un client ou fournisseur dépasse-t-il le seuil annuel (IVA compris) ? */
 export default (l: L): MiniSpec => ({
@@ -14,20 +15,27 @@ export default (l: L): MiniSpec => ({
   ],
   run: (v) => {
     const a = anioDe(v), r = en347(v.total, a), p = plazo('347', 0, a);
+    const umbral: [string, string] = [T(l, 'Umbral por cliente o proveedor y año, IVA incluido', 'Threshold per client or supplier and year, VAT included'), eur(r.umbral, l)];
+    const cal = [T(l, 'Calendario oficial de la AEAT', 'Official AEAT calendar'), P.sources.aeatCal.url] as [string, string];
     if (v.ret === 2) return {
       verdict: true,
-      head: [T(l, '¿Lo declaras en el 347?', 'Do you report it in the 347?'), T(l, 'No', 'No')],
-      rows: [[T(l, 'Motivo', 'Reason'), T(l, 'Facturas con retención: ya figuran en el modelo 190 de tu cliente', 'Invoices with withholding: already in your client’s modelo 190')]],
+      reponse: T(l, 'No: ya va en el 190 de tu cliente', 'No: it is already in your client’s 190'),
+      head: umbral,
+      rows: [[T(l, 'Motivo', 'Reason'), T(l, 'Facturas con retención: tu cliente ya las declara en su modelo 190', 'Invoices with withholding: your client already reports them in its modelo 190')]],
+      ensuite: { texte: T(l, 'Nada que hacer por este cliente. Repite la cuenta con tus otros clientes y con tus proveedores: basta uno por encima del umbral para presentar el 347.', 'Nothing to do for this client. Run the check for your other clients and your suppliers: one above the threshold is enough to file the 347.') },
     };
     return {
       verdict: true,
-      head: [T(l, '¿Lo declaras en el 347?', 'Do you report it in the 347?'), r.declara ? T(l, 'Sí', 'Yes') : T(l, 'No', 'No')],
+      reponse: r.declara ? T(l, 'Sí, va al 347', 'Yes, it goes in the 347') : T(l, 'No: no llega al umbral', 'No: it is below the threshold'),
+      head: umbral,
       rows: [
-        [T(l, 'Umbral por cliente o proveedor y año', 'Threshold per client or supplier and year'), eur(r.umbral, l)],
         [r.declara ? T(l, 'Por encima del umbral en', 'Above the threshold by') : T(l, 'Te faltan para llegar', 'Room below the threshold'), eur(Math.abs(r.margen), l)],
         [T(l, `Plazo del 347 del ${a}`, `${a} modelo 347 deadline`), fecha(p.fin, l)],
       ],
       alert: efectivo347(v.efe, a) ? T(l, 'Cobros en efectivo por encima del límite: se declaran aparte en el 347.', 'Cash receipts above the limit: reported separately in the 347.') : undefined,
+      ensuite: r.declara
+        ? { texte: T(l, `Tú o tu gestoría presentáis el 347 en la sede electrónica de la Agencia Tributaria antes del ${fecha(p.fin, l)}, con el NIF y el nombre de este cliente o proveedor, el total del año y lo de cada trimestre.`, `You or your accountant file the 347 on the tax agency (AEAT) website by ${fecha(p.fin, l)}, with this client’s or supplier’s tax ID (NIF) and name, the year total and each quarter’s amount.`), lien: cal }
+        : { texte: T(l, 'Por este cliente no presentas nada. Si nadie supera el umbral, no hay 347: no existe declaración negativa.', 'Nothing to file for this client. If nobody is above the threshold, there is no 347: there is no nil return.') },
     };
   },
 });

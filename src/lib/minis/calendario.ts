@@ -1,6 +1,6 @@
 import { calendarioTrimestre, trimestreEnCurso, type Modelo } from '../engine';
 import { BUILD_TODAY } from '../today';
-import { T, fecha, siNo, type L } from './_kit';
+import { T, fecha, siNo, enSede, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Déclaration trimestrielle : quels modelos ce trimestre selon ton profil, et jusqu'à quand. */
 const enCurso = trimestreEnCurso(BUILD_TODAY);
@@ -29,6 +29,7 @@ export default (l: L): MiniSpec => ({
     return {
       head: lista.length ? [T(l, 'Primer plazo', 'First deadline'), fecha(lista[0].fin, l)] : [T(l, 'Este trimestre', 'This quarter'), T(l, 'Nada que presentar', 'Nothing to file')],
       rows: lista.map((p) => [T(l, `Modelo ${p.modelo}${p.periodo === 0 ? ' (anual)' : ''}`, `Modelo ${p.modelo}${p.periodo === 0 ? ' (annual)' : ''}`), fecha(p.fin, l)] as [string, string]),
+      ensuite: lista.length ? enSede(l, [`primero el ${lista[0].modelo}`, `the ${lista[0].modelo} first`], lista[0].fin) : { texte: T(l, 'Con este perfil no presentas nada este trimestre. Si cambia tu régimen o empiezas a pagar nóminas o un alquiler, vuelve a hacer la cuenta.', 'With this profile you file nothing this quarter. If your scheme changes or you start paying staff or rent, run the check again.') },
       note: m.includes('347') ? T(l, 'El 347 solo si superas el umbral con algún cliente o proveedor.', 'The 347 only if you exceed the threshold with a client or supplier.') : undefined,
     };
   },

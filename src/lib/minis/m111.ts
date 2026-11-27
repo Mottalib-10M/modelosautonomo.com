@@ -1,5 +1,5 @@
 import { modelo111, plazo } from '../engine';
-import { T, eur, pct, fecha, trimestreFeld, anioFeld, anioDe, trimDe, type L } from './_kit';
+import { T, eur, pct, fecha, trimestreFeld, anioFeld, anioDe, trimDe, enSede, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Modelo 111 : retenciones des salariés et des profesionales payés dans le trimestre. */
 export default (l: L): MiniSpec => ({
@@ -26,6 +26,7 @@ export default (l: L): MiniSpec => ({
       ],
       note: T(l, `Ese dinero no es un gasto tuyo: lo descontaste al pagar y ahora lo ingresas a Hacienda. ¿Dudas con tu gestoría? Mira su factura: si resta un ${pct(15 / 100, l)} de IRPF, ese importe lo ingresas tú con el 111. Ojo: el 111 del 4T vence el ${fecha(plazo('111', 4, anioDe(v)).fin, l)}, antes que el 303.`, 'This money is not your cost: you deducted it when paying and now pass it to the tax agency.'),
       alert: r.total === 0 ? T(l, 'Sin retenciones en el trimestre: no presentas el 111 (no hay declaración negativa obligatoria).', 'No withholding this quarter: no 111 to file.') : undefined,
+      ensuite: r.total === 0 ? { texte: T(l, 'Este trimestre no presentas el 111. Vuelve a hacer la cuenta el trimestre en que pagues una nómina o una factura con retención.', 'No 111 to file this quarter. Run the check again in a quarter when you pay a payslip or an invoice with withholding.') } : enSede(l, ['el 111', 'the 111'], p.fin),
     };
   },
 });

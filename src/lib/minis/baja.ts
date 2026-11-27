@@ -23,6 +23,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Resumen anual del IVA (390), y el 190 o el 180 solo si retuviste a alguien', 'Annual VAT summary (390), plus 190 or 180 only if you withheld'), fecha(plazo('390', 0, a).fin, l)],
         [T(l, 'Declaración de la renta', 'Income-tax return'), T(l, `primavera de ${a + 1}`, `spring ${a + 1}`)],
       ],
+      ensuite: { texte: T(l, 'Pide la baja en la Seguridad Social por Import@ss y presenta el 036 de baja en la sede electrónica de la Agencia Tributaria, cada una antes de su fecha.', 'Close with Social Security via Import@ss and file the closing 036 on the tax agency (AEAT) website, each by its date.') },
       note: T(l, `Tienes ${c.baja_reta_dias} días naturales desde el cese (si el último es festivo, pasa al siguiente día hábil). Si la pides a tiempo, dejas de pagar la cuota desde el día en que cierras. Si te jubilas, pide la pensión aparte en la Seguridad Social.`, `You have ${c.baja_reta_dias} calendar days from closing (moved to the next working day after a holiday). If you request it in time, you stop paying the fee from your last day. If you retire, claim the pension separately from Social Security.`),
     };
   },

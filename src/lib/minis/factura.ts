@@ -26,6 +26,7 @@ export default (l: L): MiniSpec => ({
         ...(f.retencion ? [[T(l, `Retención IRPF (−${v.ret} %)`, `Income-tax withholding (−${v.ret}%)`), eur(-f.retencion, l)] as [string, string]] : []),
       ],
       note: f.iva ? T(l, `El IVA (${eur(f.iva + f.recargo, l)}) no es tuyo: lo ingresas en el modelo 303.`, `The VAT (${eur(f.iva + f.recargo, l)}) is not yours: you pay it over in modelo 303.`) : undefined,
+      ensuite: { texte: f.retencion ? T(l, 'Emite la factura con estas cifras. El IVA lo declaras en el 303 del trimestre y la retención la restas en tu 130 y en la renta.', 'Issue the invoice with these figures. You report the VAT in that quarter’s 303 and deduct the withholding in your 130 and annual return.') : T(l, 'Emite la factura con estas cifras. El IVA lo declaras en el 303 del trimestre.', 'Issue the invoice with these figures. You report the VAT in that quarter’s 303.') },
     };
   },
 });

@@ -1,5 +1,5 @@
 import { pago131, plazo, J } from '../engine';
-import { T, eur, pct, fecha, trimestreFeld, anioFeld, anioDe, trimDe, type L } from './_kit';
+import { T, eur, pct, fecha, trimestreFeld, anioFeld, anioDe, trimDe, enSede, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Modelo 131 : pourcentage du rendement annuel des módulos selon les salariés, moins retenciones et minoración. */
 export default (l: L): MiniSpec => ({
@@ -27,6 +27,7 @@ export default (l: L): MiniSpec => ({
         [T(l, `Plazo del ${t}T`, `Q${t} deadline`), fecha(plazo('131', t, a).fin, l)],
       ],
       note: T(l, `Módulos solo hasta ${eur(J(a).irpf131.limite_rendimientos, l)} de rendimientos íntegros al año.`, `Módulos only up to ${eur(J(a).irpf131.limite_rendimientos, l)} of gross yearly income.`),
+      ensuite: enSede(l, ['el 131', 'the 131'], plazo('131', t, a).fin),
     };
   },
 });

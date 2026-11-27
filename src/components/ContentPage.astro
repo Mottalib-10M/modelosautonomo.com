@@ -14,6 +14,7 @@ import { t } from '../i18n/ui';
 import { pageById, PAGES } from '../lib/guides';
 import { getSpec } from '../lib/mini-specs';
 import { helpers } from '../lib/helpers';
+import { exempleEnLigne } from '../lib/exemple-page';
 import { P } from '../lib/engine/params';
 import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
 import { AUTHOR_NAME } from '../data/site-config';
@@ -25,7 +26,9 @@ const ui = t(lang);
 const path = route(page.id, lang);
 const H = helpers(lang);
 // Ordre d'affichage : outil ou résumé, corps, FAQ.
-const resume = x.resume(H).replace(/<[^>]+>/g, ''); // Clamp rend du texte brut
+// Trame 2026-11-27 (D4) : l'exemple chiffré marqué <!--ex-->…<!--/ex--> reste dans le bloc citable, étiqueté et caché à la 1re saisie.
+const resumeHtml = x.resume(H);
+const resume = page.mini && resumeHtml.includes('<!--ex-->') ? exempleEnLigne(resumeHtml, page.mini, lang) : resumeHtml.replace(/<[^>]+>/g, ''); // Clamp rend du texte brut
 const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_]+)-->/);
 const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') })); // FAQ rendue en texte brut
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }])];

@@ -1,4 +1,4 @@
-import { tipoProfesional, exento130, c2 } from '../engine';
+import { tipoProfesional, exento130, c2, J } from '../engine';
 import { T, eur, pct, anioFeld, anioDe, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** IRPF del autónomo profesional : retención de l'année et dispense du 130 (70 %). */
@@ -15,14 +15,24 @@ export default (l: L): MiniSpec => ({
   run: (v) => {
     const a = anioDe(v), t = tipoProfesional(v.anios, a), ret = c2(v.emp * t), total = v.emp + v.par;
     const cuota = total > 0 ? v.emp / total : 0, ex = exento130(cuota, a);
+    const umbral = pct(J(a).irpf130.exencion_retencion, l);
+    // Art. 109.2 (último párrafo) y 109.5 RIRPF, leídos en boe.es el 27/11/2026 : año natural anterior ; al empezar, el propio trimestre.
+    const r130 = v.anios === 0
+      ? T(l, `Como empiezas este año, el 130 se mira trimestre a trimestre: no lo presentas en un trimestre en el que al menos el ${umbral} de tus ingresos lleve retención.`, `As you start this year, the 130 is tested quarter by quarter: you skip it in any quarter where at least ${umbral} of your income is withheld.`)
+      : ex ? T(l, `Si estas cifras son las del año pasado, este año no presentas el 130: al menos el ${umbral} de tus ingresos llevó retención.`, `If these are last year’s figures, you do not file the 130 this year: at least ${umbral} of your income was withheld.`)
+      : T(l, `Si estas cifras son las del año pasado, este año presentas el 130 cada trimestre: menos del ${umbral} de tus ingresos llevó retención.`, `If these are last year’s figures, you file the 130 every quarter this year: less than ${umbral} of your income was withheld.`);
     return {
       head: [T(l, 'Retenido por tus clientes en el año', 'Withheld by your clients in the year'), eur(ret, l)],
       rows: [
+        [T(l, 'Cobras de tus clientes empresa, ya restada la retención (sin IVA)', 'You receive from business clients after withholding (excluding VAT)'), eur(v.emp - ret, l)],
+        [T(l, 'Facturación total del año (sin IVA)', 'Total invoicing for the year (excluding VAT)'), eur(total, l)],
+      ],
+      details: [
         [T(l, 'Tipo de retención', 'Withholding rate'), pct(t, l)],
         [T(l, 'Parte de tu facturación con retención', 'Share of your invoicing with withholding'), pct(cuota, l)],
-        [T(l, '¿Presentas el modelo 130?', 'Do you file modelo 130?'), ex ? T(l, 'No, estás exento (70 % o más)', 'No, exempt (70% or more)') : T(l, 'Sí, cada trimestre', 'Yes, every quarter')],
       ],
-      note: T(l, 'La exención del 130 se mide con los ingresos del año anterior.', 'The 130 exemption is measured on the previous year’s income.'),
+      note: r130,
+      ensuite: { texte: T(l, 'Lo retenido no se pierde: lo restas en tu 130 (si lo presentas) y en tu declaración de la renta.', 'Withholding is not lost: you deduct it in your 130 (if you file one) and in your annual income-tax return.') },
     };
   },
 });

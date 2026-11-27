@@ -1,5 +1,8 @@
 import { defineGuide } from '../lib/guide-types';
 import type { Helpers } from '../lib/guide-types';
+import { P } from '../lib/engine/params';
+// Seuil du menu, sans les centimes (testeurs du tour 07 : le 347 introuvable sans son numéro).
+const UMBRAL = Math.floor(P.anios['2026'].m347.umbral);
 
 // Año de ejemplo de una pequeña agencia de eventos en estimación directa (hipótesis, bases sin IVA).
 const CLIENTE_HOTEL = [1_300, 1_300, 0, 2_600]; // bases facturadas a un hotel por trimestre
@@ -40,7 +43,7 @@ export default defineGuide({
   sources: ['rgat', 'aeat347', 'liva', 'aeatCal', 'ley39'],
   es: {
     slug: 'modelo-347',
-    nav: 'Modelo 347 (operaciones con terceros)',
+    nav: `Modelo 347: clientes o proveedores de más de ${UMBRAL} €`,
     card: 'Clientes y proveedores por encima del umbral anual: quién entra y cuándo.',
     title: 'Modelo 347 2026: operaciones con terceros, umbral y plazo',
     description: 'Modelo 347 de 2026: el umbral anual con IVA por cliente o proveedor, qué se excluye, desglose por trimestres, efectivo, quién no lo presenta y el plazo de 2027.',
@@ -81,8 +84,8 @@ ${H.table(['1T', '2T', '3T', '4T', 'Total'], [[...hotelT.trimestres.map((x) => H
 <h2>Quién no presenta el 347</h2>
 <ul>
 <li>Quien no ha superado el umbral con ningún tercero (no hay declaración negativa).</li>
-<li>Quien lleva los libros registro de IVA a través del SII.</li>
-<li>Quien tributa en el IRPF por módulos y en el IVA por el régimen simplificado, el de la agricultura o el recargo de equivalencia, salvo por las operaciones por las que emite factura.</li>
+<li>Quien lleva los libros registro de IVA a través del SII (Suministro Inmediato de Información). Es obligatorio si liquidas el IVA cada mes y voluntario en los demás casos (art. 62.6 del Reglamento del IVA): si presentas el 303 cada trimestre y no lo has pedido, esta excepción no va contigo.</li>
+<li>Quien tributa en el IRPF por módulos y en el IVA por el régimen simplificado, el de la agricultura o el recargo de equivalencia, salvo por las operaciones por las que emite factura. Si presentas el modelo 130 (estimación directa), no estás en módulos y esta excepción tampoco va contigo.</li>
 <li>Quien no está establecido en España.</li>
 </ul>
 <h2>Plazo y cruces de la AEAT</h2>
@@ -102,7 +105,7 @@ ${H.table(['1T', '2T', '3T', '4T', 'Total'], [[...hotelT.trimestres.map((x) => H
   },
   en: {
     slug: 'modelo-347-third-party-transactions',
-    nav: 'Modelo 347 (third-party transactions)',
+    nav: `Modelo 347: clients or suppliers over €${UMBRAL.toLocaleString('en-GB')}`,
     card: 'Clients and suppliers above the yearly threshold: who goes in and when.',
     title: 'Modelo 347 2026: third-party transactions, threshold, date',
     description: 'Modelo 347 for 2026: the yearly threshold with VAT per client or supplier, what is excluded, the quarterly breakdown, cash, who is exempt and the 2027 deadline.',
@@ -143,8 +146,8 @@ ${H.table(['Q1', 'Q2', 'Q3', 'Q4', 'Total'], [[...hotelT.trimestres.map((x) => H
 <h2>Who does not file the 347</h2>
 <ul>
 <li>Anyone who exceeded the threshold with no third party (there is no nil return).</li>
-<li>Businesses keeping their VAT books through the SII.</li>
-<li>Those taxed under módulos for income tax and under the simplified, farming or equivalence-surcharge VAT schemes, except for transactions they invoice.</li>
+<li>Businesses keeping their VAT books through the SII (immediate supply of information). It is compulsory if you settle VAT monthly and optional otherwise (art. 62.6 of the VAT Regulation): if you file the 303 quarterly and never opted in, this exception does not apply.</li>
+<li>Those taxed under módulos for income tax and under the simplified, farming or equivalence-surcharge VAT schemes, except for transactions they invoice. If you file modelo 130 (direct assessment), you are not on módulos and this exception does not apply either.</li>
 <li>Anyone not established in Spain.</li>
 </ul>
 <h2>Deadline and AEAT cross-checks</h2>

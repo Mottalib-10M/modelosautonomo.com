@@ -1,5 +1,5 @@
 import { plazoDesde, J, P } from '../engine';
-import { T, fecha, mesOpciones, isoDe, type L } from './_kit';
+import { T, fecha, mesOpciones, isoDe, enSede, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Modelo 037 : supprimé ; quel formulaire selon la date du changement, et jusqu'à quand. */
 export default (l: L): MiniSpec => {
@@ -23,6 +23,7 @@ export default (l: L): MiniSpec => {
           [T(l, 'Plazo para comunicar el cambio', 'Deadline to report the change'), fecha(fin, l)],
         ],
         alert: antes ? undefined : T(l, 'Si buscas un “037” en la sede, ya no aparece: es el 036.', 'If you look for a “037” on the tax-agency site, it is gone: use the 036.'),
+        ensuite: antes ? { texte: T(l, `Comunica el cambio con el 036 en la sede electrónica de la Agencia Tributaria: el plazo era hasta el ${fecha(fin, l)}.`, `Report the change with the 036 on the tax agency (AEAT) website: the deadline was ${fecha(fin, l)}.`) } : enSede(l, ['el 036', 'the 036'], fin),
       };
     },
   };

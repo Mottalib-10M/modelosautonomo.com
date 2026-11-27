@@ -1,5 +1,5 @@
 import { modelo115, plazo } from '../engine';
-import { T, eur, fecha, anioFeld, anioDe, type L } from './_kit';
+import { T, eur, fecha, anioFeld, anioDe, enSede, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** Modelo 180 : résumé annuel des retenciones sur loyers (somme des 115), par bailleur. */
 export default (l: L): MiniSpec => ({
@@ -23,6 +23,7 @@ export default (l: L): MiniSpec => ({
         [T(l, `Plazo del 180 del ${a}`, `${a} modelo 180 deadline`), fecha(p.fin, l)],
       ],
       note: T(l, 'El 180 no se paga: informa de lo ya ingresado y de quién es el casero.', 'The 180 involves no payment: it reports what you paid in and who the landlord is.'),
+      ensuite: enSede(l, ['el 180', 'the 180'], p.fin),
     };
   },
 });
