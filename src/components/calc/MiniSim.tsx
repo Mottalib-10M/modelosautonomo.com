@@ -101,7 +101,7 @@ export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix 
       {/* Site (testeurs naïfs 2026-11-25) : sur téléphone le résultat arrivait 2 à 3 écrans plus bas ; pas pendant l'exemple. */}
       {out && !attente && !out.vide && !enExemple && <p data-resume-haut className="mt-1 text-sm font-semibold text-navy-900 sm:hidden">{libelleDp(out.head[0], lang)} <span className="tabular-nums">{out.head[1]}</span> <span aria-hidden="true">↓</span></p>}
       <div className="mt-3 grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
-        <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
+        <form onSubmit={(e) => e.preventDefault()}><div data-colle className="space-y-3">
           {fixes.map((i) => (
             <p key={i.id} data-fixe className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg bg-accent-50 px-3 py-2 text-sm text-navy-700">
               <span>{avecValeur(lib.surCettePage, valeurAffichee(i, v[i.id], lang))}</span>
@@ -121,8 +121,8 @@ export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix 
               <div className="mt-3 space-y-3">{avances.map(champ)}</div>
             </details>
           )}
-        </form>
-        <div aria-live="polite" className="rounded-lg bg-navy-50 p-4">
+        </div></form>
+        <div aria-live="polite" className="rounded-lg bg-navy-50 p-4"><div data-colle>
           {attente || !out ? (
             <div data-attente className="rounded-lg border border-dashed border-navy-300 bg-white px-4 py-5 text-center text-sm text-navy-700">
               <p className="font-semibold text-navy-900">{attente?.choisir}</p>
@@ -166,7 +166,7 @@ export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix 
             {/* Mémoire posée avec le résultat qu'elle produit (défauts du 2026-11-26, point 11). */}
             {memoire && <p data-memoire className="mt-3 text-xs text-navy-700">{lib.memoire} <button type="button" className={bouton} onClick={oublier}>{lib.oublier}</button></p>}
           </>)}
-        </div>
+        </div></div>
       </div>
       {lien && <a data-lien-reponse={out?.go ? '' : undefined} href={lien[1]} className="mt-4 inline-block text-sm font-medium text-accent-700 hover:underline">{lien[0]}</a>}
     </div>

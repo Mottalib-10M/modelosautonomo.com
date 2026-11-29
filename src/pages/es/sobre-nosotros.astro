@@ -8,7 +8,7 @@ import { P } from '../../lib/engine/params';
 const lang = 'es';
 ---
 <PageLayout title="Modelos Autónomo: quién está detrás de las calculadoras" description="Quién edita Modelos Autónomo, de dónde salen las cifras de los modelos 303, 130, 111 y 115 (BOE y sede de la AEAT), qué no somos y cómo avisarnos de un error." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Inicio', path: route('home', lang) }, { name: 'Quiénes somos', path: route('about', lang) }])]} breadcrumbs={[{ label: 'Quiénes somos' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Sobre Modelos Autónomo</h1></header>
+  <div class="hero mb-6"><header class="mb-4"><h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">Sobre Modelos Autónomo</h1></header></div>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
     <p>Modelos Autónomo lo edita {AUTHOR_NAME}, un editor independiente establecido en Francia. La web responde a lo que todo autónomo se pregunta cada trimestre: cuánto me toca pagar en el 303 y en el 130, en qué casilla va cada importe y hasta qué día puedo presentarlo.</p>

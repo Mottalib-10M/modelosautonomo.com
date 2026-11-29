@@ -23,7 +23,7 @@ const path = route('method', lang);
 const sources = Object.values(P.sources);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: es ? 'Inicio' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <div class="hero mb-6"><header class="mb-4"><h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{h1}</h1></header></div>
   {es ? (
   <div class="prose prose-slate max-w-none">
     <p>Cada valor que aplican las calculadoras está en un único archivo, <code>src/data/params-2026.json</code>, con su artículo o su orden ministerial, leído el {d(P.retrieved_at)} en el BOE o en la sede de la Agencia Tributaria (AEAT). Ninguna página escribe una cifra a mano: los importes de abajo se insertan desde ese archivo al construir el sitio. Calculamos 2026 (normativa vigente) y 2027 (solo lo publicado).</p>

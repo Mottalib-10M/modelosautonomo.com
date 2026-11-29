@@ -6,8 +6,8 @@ import { route } from '../../i18n/routes';
 const lang = 'es';
 ---
 <PageLayout title="Contacto de Modelos Autónomo: errores, método e inserción" description="Escribe al editor de Modelos Autónomo para avisar de un valor que ha cambiado, una regla mal resumida o una duda de método, o para insertar la calculadora." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contacto' }]} showAuthor={false}>
+  <div class="hero mb-6"><header class="mb-4"><h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">Contacto</h1></header></div>
   <div class="prose prose-slate max-w-none">
-    <h1>Contacto</h1>
     <p>Una sola dirección, leída cada semana: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. No somos la Agencia Tributaria ni una gestoría: las dudas sobre tu declaración o una notificación van a la AEAT (sede, INFORMA o su teléfono de información tributaria) o a tu asesor fiscal.</p>
     <h2>Avisar de un error</h2>
     <p>Indica el valor y la referencia que ha cambiado (BOE, orden del modelo, instrucciones de la sede), o envía el enlace de la calculadora, que solo contiene tus datos introducidos. No nos mandes declaraciones, NIF ni certificados: no los necesitamos. El procedimiento está en la <a href={route('editorial', lang)}>política editorial</a>.</p>
