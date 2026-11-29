@@ -157,3 +157,8 @@ footer.pied .border-navy-200 { border-color: #6b2a2e; }
 footer.pied .text-green-700 { color: #15803d; }
 .hero details, .hero details > div { background: #fff; }
 .hero .rechner-mini { margin-top: .75rem; margin-bottom: 1rem; }
+/* 2026-11-29 (check-rendu 12, MASTERFACTORY §10.3) : fil d'Ariane dans le bandeau du titre, aucune bande blanche sous l'en-tête. */
+main:has(:is(.hero, .hero-band, .bandeau, [data-hero])) > [data-fil] { background: #AA151B; box-shadow: 0 2px 0 100vmax #AA151B; clip-path: inset(0 -100vmax -2px); position: relative; z-index: 1; padding-bottom: .25rem; }
+main:has(:is(.hero, .hero-band, .bandeau, [data-hero])) > [data-fil] :is(nav, ol, li, a, span, p, time) { color: #fff !important; }
+main:has(:is(.hero, .hero-band, .bandeau, [data-hero])) > [data-fil] + div, main:not(:has(> [data-fil])) > div:first-child:has(:is(.hero, .hero-band, .bandeau, [data-hero])) { padding-top: 0 !important; }
+main > [data-hero] { margin-top: 0 !important; }
