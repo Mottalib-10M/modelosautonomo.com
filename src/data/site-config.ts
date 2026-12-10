@@ -10,7 +10,8 @@ export const CURRENCY = 'EUR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026-11-25';
-export const LAST_UPDATED = '2026-11-25';
+/** Date du dernier vrai changement du contenu, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"es": "Editor de calculadoras independientes de los modelos de la AEAT para autónomos: IVA (303, 390, 349), IRPF (130, 131), retenciones (111, 115, 190, 180), censo (036) y declaraciones informativas (347)", "en": "Publisher of independent calculators for the Spanish tax-agency (AEAT) returns of the self-employed: VAT (303, 390, 349), income-tax prepayments (130, 131), withholdings (111, 115, 190, 180), registration (036) and information returns (347)"};
 export const AUTHOR_DESC: Record<string, string> = {"es": "Radif Partners es un editor independiente. Para Modelos Autónomo lee en el BOE la Ley 37/1992 del IVA y su Reglamento, la Ley 35/2006 y el Reglamento del IRPF (RD 439/2007), las órdenes ministeriales que aprueban cada modelo y las instrucciones de la sede de la Agencia Tributaria; con ello construye calculadoras que funcionan solo en tu navegador. No es la Agencia Tributaria, no presenta declaraciones y no presta asesoramiento fiscal.", "en": "Radif Partners is an independent publisher. For Modelos Autónomo it reads, in the Spanish Official Gazette (BOE), the VAT Act 37/1992 and its Regulation, the Income Tax Act 35/2006 and its Regulation (RD 439/2007), the ministerial orders approving each return, and the instructions on the tax agency's website, and turns them into calculators that run only in your browser. It is not the tax agency, files no returns and gives no tax advice."};
