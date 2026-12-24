@@ -4,7 +4,7 @@
  "retrieved_at": "2026-11-25",
  "valid_from": "2026-01-01",
  "valid_to": "2027-12-31",
- "_nota_2027": "2027 : RDL 43/2026 du 24 novembre (BOE du 25 novembre 2026, en vigueur le 26) : taux du pago fraccionado 19 % si le chiffre d'affaires de la dernière déclaration IRPF dont le délai a expiré avant le 1er pago (2025 pour 2027) est inférieur à 250 000 €, dispense de pagos fraccionados sous 85 000 € avec cuota diferencial négative, régime annuel optionnel d'IVA sous 85 000 € de volume d'opérations, limites des módulos 250 000 / 125 000 € prorogées jusqu'à 2027 ; 2026 : gastos de difícil justificación 10 % plafonnés à 3 000 € et réduction générale des módulos + 5 points, au 4T. Décret-loi à convalider par le Congrès dans les 30 jours (art. 86 de la Constitution). Orden HAC/1161/2026 (módulos 2027, réduction 5 %). Calendrier du contribuable 2027 de la AEAT non publié au 25/11/2026 : délais 2027 calculés avec la règle (art. 30.5 Ley 39/2015). Taux d'IVA 2027 : aucun changement publié.",
+ "_nota_2027": "2027 : RDL 43/2026 du 24 novembre (BOE du 25 novembre 2026, en vigueur le 26) : taux du pago fraccionado 19 % si le chiffre d'affaires de la dernière déclaration IRPF dont le délai a expiré avant le 1er pago (2025 pour 2027) est inférieur à 250 000 €, dispense de pagos fraccionados sous 85 000 € avec cuota diferencial négative, régime annuel optionnel d'IVA sous 85 000 € de volume d'opérations, limites des módulos 250 000 / 125 000 € prorogées jusqu'à 2027 ; 2026 : gastos de difícil justificación 10 % plafonnés à 3 000 € et réduction générale des módulos + 5 points, au 4T. Décret-loi convalidé par la Diputación Permanente du Congrès le 22 décembre 2026 (BOE-A-2026-27040, lu le 24/12/2026). Orden HAC/1161/2026 (módulos 2027, réduction 5 %). Calendrier du contribuable 2027 de la AEAT lu le 24/12/2026 : mêmes délais que la règle (art. 30.5 Ley 39/2015) ; domiciliation du 4T 2026 jusqu'au 27 janvier 2027 (130, 131, 303) ou au 15 janvier (111, 115). Taux d'IVA 2027 : aucun changement publié.",
  "anios": {
   "2026": {
    "iva": {
@@ -206,25 +206,40 @@
   "303": {
    "dia_fin": 20,
    "dia_fin_t4": 30,
-   "dom": 15
+   "dom": 15,
+   "dom_t4": {
+    "2026": 27
+   }
   },
   "130": {
    "dia_fin": 20,
    "dia_fin_t4": 30,
-   "dom": 15
+   "dom": 15,
+   "dom_t4": {
+    "2026": 27
+   }
   },
   "131": {
    "dia_fin": 20,
    "dia_fin_t4": 30,
-   "dom": 15
+   "dom": 15,
+   "dom_t4": {
+    "2026": 27
+   }
   },
   "111": {
    "dia_fin": 20,
-   "dom": 15
+   "dom": 15,
+   "dom_t4": {
+    "2026": 15
+   }
   },
   "115": {
    "dia_fin": 20,
-   "dom": 15
+   "dom": 15,
+   "dom_t4": {
+    "2026": 15
+   }
   },
   "349": {
    "dia_fin": 20,
@@ -319,6 +334,15 @@
    },
    "published": "2026-11-25"
   },
+  "convalida43": {
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-27040",
+   "label": {
+    "es": "Congreso de los Diputados: acuerdo de convalidación del Real Decreto-ley 43/2026 (BOE del 24 de diciembre de 2026)",
+    "en": "Congress of Deputies: ratification of Royal Decree-law 43/2026 (BOE of 24 December 2026)"
+   },
+   "published": "2026-12-24",
+   "retrieved": "2026-12-24"
+  },
   "ley39": {
    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565",
    "label": {
@@ -357,11 +381,12 @@
    "published": "2026-02-26"
   },
   "aeatCal": {
-   "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2026/plazos-presentacion-autoliquidaciones-domiciliacion-bancaria.html",
+   "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2027/plazos-presentacion-autoliquidaciones-domiciliacion-bancaria.html",
    "label": {
-    "es": "Agencia Tributaria: calendario del contribuyente 2026, plazos y domiciliación",
-    "en": "Tax agency (AEAT): 2026 taxpayer calendar, deadlines and direct debit"
-   }
+    "es": "Agencia Tributaria: calendario del contribuyente 2027, plazos y domiciliación",
+    "en": "Tax agency (AEAT): 2027 taxpayer calendar, deadlines and direct debit"
+   },
+   "retrieved": "2026-12-24"
   },
   "aeat390": {
    "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-09-declaraciones-informativas-iva-379/declaracion-resumen-anual-modelo-390/obligados-presentar-declaracion.html",

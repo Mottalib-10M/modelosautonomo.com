@@ -1,98 +1,14 @@
 [
  {
-  "page": "/es/modelo-130/",
-  "chiffre": "Convalidación del Real Decreto-ley 43/2026 (19 %, dispensa 85.000 €, 10 % difícil justificación 4T 2026)",
-  "source": "Congreso de los Diputados, resolución de convalidación publicada en el BOE (https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701, « Referencias posteriores »)",
-  "relireLe": "2026-12-31"
- },
- {
-  "page": "/es/",
-  "chiffre": "Convalidación del Real Decreto-ley 43/2026 (19 %, dispensa 85.000 €, 10 % difícil justificación 4T 2026)",
-  "source": "Congreso de los Diputados, resolución de convalidación publicada en el BOE (https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701, « Referencias posteriores »)",
-  "relireLe": "2026-12-31"
- },
- {
-  "page": "/en/",
-  "chiffre": "Convalidación del Real Decreto-ley 43/2026 (19 %, dispensa 85.000 €, 10 % difícil justificación 4T 2026)",
-  "source": "Congreso de los Diputados, resolución de convalidación publicada en el BOE (https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701, « Referencias posteriores »)",
-  "relireLe": "2026-12-31"
- },
- {
-  "page": "/en/modelo-130-income-tax-prepayment/",
-  "chiffre": "Convalidación del Real Decreto-ley 43/2026 (19 %, dispensa 85.000 €, 10 % difícil justificación 4T 2026)",
-  "source": "Congreso de los Diputados, resolución de convalidación publicada en el BOE (https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701, « Referencias posteriores »)",
-  "relireLe": "2026-12-31"
- },
- {
   "page": "/es/modelo-303/",
-  "chiffre": "Convalidación del Real Decreto-ley 43/2026 (19 %, dispensa 85.000 €, 10 % difícil justificación 4T 2026)",
-  "source": "Congreso de los Diputados, resolución de convalidación publicada en el BOE (https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701, « Referencias posteriores »)",
-  "relireLe": "2026-12-31"
+  "chiffre": "Domiciliación du 4T 2027 et délais de janvier-février 2028 (dom_t4 « 2027 » dans params-2026.json, absent)",
+  "source": "AEAT, Calendario del contribuyente 2028 (https://sede.agenciatributaria.gob.es/Sede/calendario-contribuyente.html)",
+  "relireLe": "2027-12-20"
  },
  {
-  "page": "/en/modelo-303-vat-return/",
-  "chiffre": "Convalidación del Real Decreto-ley 43/2026 (19 %, dispensa 85.000 €, 10 % difícil justificación 4T 2026)",
-  "source": "Congreso de los Diputados, resolución de convalidación publicada en el BOE (https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701, « Referencias posteriores »)",
-  "relireLe": "2026-12-31"
- },
- {
-  "page": "/es/metodologia/",
-  "chiffre": "Convalidación del Real Decreto-ley 43/2026 (19 %, dispensa 85.000 €, 10 % difícil justificación 4T 2026)",
-  "source": "Congreso de los Diputados, resolución de convalidación publicada en el BOE (https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701, « Referencias posteriores »)",
-  "relireLe": "2026-12-31"
- },
- {
-  "page": "/en/method/",
-  "chiffre": "Convalidación del Real Decreto-ley 43/2026 (19 %, dispensa 85.000 €, 10 % difícil justificación 4T 2026)",
-  "source": "Congreso de los Diputados, resolución de convalidación publicada en el BOE (https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701, « Referencias posteriores »)",
-  "relireLe": "2026-12-31"
- },
- {
-  "page": "/es/modelo-130/",
-  "chiffre": "Calendario del contribuyente 2027 (plazos 4T 2026, domiciliación de enero 2027)",
-  "source": "AEAT, https://sede.agenciatributaria.gob.es/Sede/calendario-contribuyente.html",
-  "relireLe": "2026-12-31"
- },
- {
-  "page": "/es/declaracion-trimestral-iva/",
-  "chiffre": "Calendario del contribuyente 2027 (plazos 4T 2026, domiciliación de enero 2027)",
-  "source": "AEAT, https://sede.agenciatributaria.gob.es/Sede/calendario-contribuyente.html",
-  "relireLe": "2026-12-31"
- },
- {
-  "page": "/en/quarterly-vat-return-spain/",
-  "chiffre": "Calendario del contribuyente 2027 (plazos 4T 2026, domiciliación de enero 2027)",
-  "source": "AEAT, https://sede.agenciatributaria.gob.es/Sede/calendario-contribuyente.html",
-  "relireLe": "2026-12-31"
- },
- {
-  "page": "/en/modelo-131-modulos-prepayment/",
-  "chiffre": "Calendario del contribuyente 2027 (plazos 4T 2026, domiciliación de enero 2027)",
-  "source": "AEAT, https://sede.agenciatributaria.gob.es/Sede/calendario-contribuyente.html",
-  "relireLe": "2026-12-31"
- },
- {
-  "page": "/en/modelo-180-annual-rent-summary/",
-  "chiffre": "Calendario del contribuyente 2027 (plazos 4T 2026, domiciliación de enero 2027)",
-  "source": "AEAT, https://sede.agenciatributaria.gob.es/Sede/calendario-contribuyente.html",
-  "relireLe": "2026-12-31"
- },
- {
-  "page": "/en/modelo-190-annual-withholding-summary/",
-  "chiffre": "Calendario del contribuyente 2027 (plazos 4T 2026, domiciliación de enero 2027)",
-  "source": "AEAT, https://sede.agenciatributaria.gob.es/Sede/calendario-contribuyente.html",
-  "relireLe": "2026-12-31"
- },
- {
-  "page": "/en/modelo-347-third-party-transactions/",
-  "chiffre": "Calendario del contribuyente 2027 (plazos 4T 2026, domiciliación de enero 2027)",
-  "source": "AEAT, https://sede.agenciatributaria.gob.es/Sede/calendario-contribuyente.html",
-  "relireLe": "2026-12-31"
- },
- {
-  "page": "/en/modelo-131-modulos-prepayment/",
-  "chiffre": "Convalidación del Real Decreto-ley 43/2026 (19 %, dispensa 85.000 €, 10 % difícil justificación 4T 2026)",
-  "source": "Congreso de los Diputados, resolución de convalidación publicada en el BOE (https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701, « Referencias posteriores »)",
-  "relireLe": "2026-12-31"
+  "page": "/es/autonomo-societario/",
+  "chiffre": "Base mínima 2027 du groupe 7 (« la orden de cotización de 2027 aún no se ha publicado »)",
+  "source": "BOE, Orden de cotización 2027, après la fixation du SMI 2027 (RDL 46/2026, art. 3)",
+  "relireLe": "2027-01-31"
  }
 ]

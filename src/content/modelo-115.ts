@@ -72,9 +72,9 @@ ${H.table(['Trimestre', 'Plazo de 2026', 'Domiciliación hasta'], [
   ['1T', H.date(p[0].fin), p[0].domiciliacion ? H.date(p[0].domiciliacion) : '-'],
   ['2T', H.date(p[1].fin), p[1].domiciliacion ? H.date(p[1].domiciliacion) : '-'],
   ['3T', H.date(p[2].fin), p[2].domiciliacion ? H.date(p[2].domiciliacion) : '-'],
-  ['4T', H.date(p[3].fin), 'Según calendario AEAT'],
+  ['4T', H.date(p[3].fin), H.date(p[3].domiciliacion!)],
 ], 'Plazos del modelo 115 (art. 108 del Reglamento del IRPF)', ['l', 'r', 'r'])}
-<p>Un último día en sábado, domingo o festivo nacional pasa al siguiente día hábil (${H.src('ley39', 'art. 30.5 de la Ley 39/2015')}); la fecha de domiciliación del 4T la fija el ${H.src('aeatCal', 'calendario del contribuyente')}. En el formulario, la casilla 01 es el número de caseros, la 02 la base, la 03 las retenciones, la 04 lo ingresado en una declaración anterior si presentas una complementaria y la 05 el resultado. Si en un trimestre no pagas alquileres sujetos, no presentas declaración negativa. La obligación de retener nace cuando pagas la renta (art. 78.1 del Reglamento): si pagas tarde, la retención va al 115 del trimestre en que pagas. Las retenciones de nóminas y de profesionales van aparte, en el ${H.a('modelo-111', 'modelo 111')}.</p>`;
+<p>Un último día en sábado, domingo o festivo nacional pasa al siguiente día hábil (${H.src('ley39', 'art. 30.5 de la Ley 39/2015')}); la fecha de domiciliación del 4T es la del ${H.src('aeatCal', 'calendario del contribuyente de 2027')}. En el formulario, la casilla 01 es el número de caseros, la 02 la base, la 03 las retenciones, la 04 lo ingresado en una declaración anterior si presentas una complementaria y la 05 el resultado. Si en un trimestre no pagas alquileres sujetos, no presentas declaración negativa. La obligación de retener nace cuando pagas la renta (art. 78.1 del Reglamento): si pagas tarde, la retención va al 115 del trimestre en que pagas. Las retenciones de nóminas y de profesionales van aparte, en el ${H.a('modelo-111', 'modelo 111')}.</p>`;
     },
     faqs: (H) => {
       const { t } = ej(H);
@@ -130,9 +130,9 @@ ${H.table(['Quarter', '2026 deadline', 'Direct debit until'], [
   ['Q1', H.date(p[0].fin), p[0].domiciliacion ? H.date(p[0].domiciliacion) : '-'],
   ['Q2', H.date(p[1].fin), p[1].domiciliacion ? H.date(p[1].domiciliacion) : '-'],
   ['Q3', H.date(p[2].fin), p[2].domiciliacion ? H.date(p[2].domiciliacion) : '-'],
-  ['Q4', H.date(p[3].fin), 'Per AEAT calendar'],
+  ['Q4', H.date(p[3].fin), H.date(p[3].domiciliacion!)],
 ], 'Modelo 115 deadlines (article 108 of the Income Tax Regulation)', ['l', 'r', 'r'])}
-<p>A last day on a Saturday, Sunday or national holiday moves to the next working day (${H.src('ley39', 'article 30.5 of Act 39/2015')}); the Q4 direct debit date is set by the ${H.src('aeatCal', 'taxpayer calendar')}. On the form, box (casilla) 01 is the number of landlords, 02 the base, 03 the withholding, 04 what an earlier return already paid if you file a supplementary one, and 05 the result. If you pay no rent subject to withholding in a quarter, you file no nil return. The duty to withhold arises when you pay the rent (article 78.1 of the Regulation): if you pay late, the withholding goes on the 115 for the quarter in which you pay. Withholding on wages and professionals goes separately, on ${H.a('modelo-111', 'modelo 111')}.</p>`;
+<p>A last day on a Saturday, Sunday or national holiday moves to the next working day (${H.src('ley39', 'article 30.5 of Act 39/2015')}); the Q4 direct debit date is the one in the ${H.src('aeatCal', '2027 taxpayer calendar')}. On the form, box (casilla) 01 is the number of landlords, 02 the base, 03 the withholding, 04 what an earlier return already paid if you file a supplementary one, and 05 the result. If you pay no rent subject to withholding in a quarter, you file no nil return. The duty to withhold arises when you pay the rent (article 78.1 of the Regulation): if you pay late, the withholding goes on the 115 for the quarter in which you pay. Withholding on wages and professionals goes separately, on ${H.a('modelo-111', 'modelo 111')}.</p>`;
     },
     faqs: (H) => {
       const { t } = ej(H);

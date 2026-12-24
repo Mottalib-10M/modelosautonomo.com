@@ -27,13 +27,13 @@ export function siguienteHabil(s: string): string { let d = s; while (inhabil(d)
  * payer par prélèvement (jour fixe de l'Orden, non reporté).
  */
 export function plazo(modelo: Modelo, periodo: Periodo, ejercicio: number) {
-  const regla = (P.plazos as Record<string, { mes_offset?: number; dia_fin: number | 'fin_mes'; dia_fin_t4?: number; dom?: number; dom_t4?: number; mes?: number }>)[modelo];
+  const regla = (P.plazos as Record<string, { mes_offset?: number; dia_fin: number | 'fin_mes'; dia_fin_t4?: number; dom?: number; dom_t4?: Record<string, number>; mes?: number }>)[modelo];
   let y = ejercicio, m: number, diaFin: number, dom: number | undefined;
   if (periodo === 0) {
     y = ejercicio + 1; m = regla.mes!;
     diaFin = regla.dia_fin === 'fin_mes' ? finDeMes(y, m) : regla.dia_fin; dom = regla.dom;
   } else if (periodo === 4) {
-    y = ejercicio + 1; m = 1; diaFin = regla.dia_fin_t4 ?? (regla.dia_fin as number); dom = regla.dom_t4; // 4T : jour de domiciliación variable selon le calendrier AEAT de l’année, non calculé
+    y = ejercicio + 1; m = 1; diaFin = regla.dia_fin_t4 ?? (regla.dia_fin as number); dom = regla.dom_t4?.[ejercicio]; // 4T : jour fixé chaque année par le calendrier AEAT ; absent tant qu'il n'est pas lu
   } else {
     m = periodo * 3 + 1; diaFin = regla.dia_fin as number; dom = regla.dom;
   }

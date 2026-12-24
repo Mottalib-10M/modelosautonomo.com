@@ -52,7 +52,7 @@ ${H.table(['Paso', 'Trámite', 'Fecha límite'], [
   ['6', 'Modelo 347, si hay operaciones que declarar', H.date(f.m347)],
   ['7', 'Declaración de la renta', 'Campaña de primavera del año siguiente'],
 ], 'Cierre el ' + H.date(CESE) + ' (plazos con la regla del art. 30.5 de la Ley 39/2015)', ['l', 'l', 'r'])}
-<p>Las fechas de 2027 se calculan con la regla vigente porque el calendario oficial de 2027 todavía no está publicado. La calculadora de arriba hace lo mismo con tu fecha de cese.</p>
+<p>Las fechas de presentación de 2027 siguen esa misma regla y coinciden con el ${H.src('aeatCal', 'calendario del contribuyente de 2027')}. La calculadora de arriba hace lo mismo con tu fecha de cese.</p>
 <h2>Paso 1: la baja en la Seguridad Social, en ${H.num(f.c.baja_reta_dias)} días naturales</h2>
 <p>La baja en el RETA se pide en el portal Import@ss de la Tesorería General de la Seguridad Social, o con el formulario TA.0521 presentado por registro. El Real Decreto 643/2026 amplió el plazo a ${H.num(f.c.baja_reta_dias)} días naturales desde el cese, con efectos desde el 1 de agosto de 2026 (art. 32.3 del ${H.src('rd84', 'Real Decreto 84/1996')}).</p>
 <p>Si la pides en plazo, la baja produce efectos el mismo día del cese, y pagas la cuota solo por los días trabajados de ese mes. Esta regla vale para hasta tres bajas al año; a partir de la cuarta, los efectos se rigen por las reglas generales. Si la pides tarde, la obligación de cotizar puede seguir hasta el día en que la comunicas, salvo que demuestres que cesaste antes. Por eso este es el primer paso, aunque el de Hacienda tenga más margen.</p>
@@ -115,7 +115,7 @@ ${H.table(['Step', 'What', 'Deadline'], [
   ['6', 'Modelo 347, if there is anything to report', H.date(f.m347)],
   ['7', 'Income tax return', 'Spring campaign of the following year'],
 ], 'Closing on ' + H.date(CESE) + ' (deadlines under art. 30.5 of Act 39/2015)', ['l', 'l', 'r'])}
-<p>2027 dates follow the current rule because the official 2027 calendar has not been published yet. The calculator above does the same with your own closing date.</p>
+<p>Filing dates in 2027 follow the same rule and match the ${H.src('aeatCal', '2027 taxpayer calendar')}. The calculator above does the same with your own closing date.</p>
 <h2>Step 1: leaving social security within ${H.num(f.c.baja_reta_dias)} calendar days</h2>
 <p>You request the RETA closing on the Import@ss portal of the social security treasury (TGSS), or with form TA.0521 filed at a registry. Royal Decree 643/2026 extended the period to ${H.num(f.c.baja_reta_dias)} calendar days from stopping, with effect from 1 August 2026 (art. 32.3 of ${H.src('rd84', 'Royal Decree 84/1996')}).</p>
 <p>Requested on time, the closing takes effect on your last day, and you pay the fee only for the days worked that month. This applies to up to three closings a year; from the fourth, the general rules decide the effective date. If you request it late, the duty to contribute can run until the day you report it, unless you prove you stopped earlier. That is why this comes first, even though the tax step allows more time.</p>

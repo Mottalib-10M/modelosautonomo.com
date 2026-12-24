@@ -69,7 +69,7 @@ ${H.table(['Trimestre', 'Ejercicio 2026', 'Ejercicio 2027'], [
   ['2T', d(H, 2, 2026), d(H, 2, 2027)],
   ['3T', d(H, 3, 2026), d(H, 3, 2027)],
   ['4T', d(H, 4, 2026), d(H, 4, 2027)],
-], 'Último día para el 349 trimestral; 2027 aplica la regla, sin calendario oficial aún', ['l', 'r', 'r'])}
+], 'Último día para el 349 trimestral; el 4T de 2027, en enero de 2028, aplica la regla', ['l', 'r', 'r'])}
 <p>Si en un periodo no tienes ninguna operación intracomunitaria, no presentas nada: no existe un 349 «a cero». El ${H.src('aeatCal', 'calendario del contribuyente')} recoge también los plazos mensuales.</p>
 <h2>Cómo cuadra el 349 con tu modelo 303</h2>
 <p>La AEAT compara ambos modelos cada periodo. Las operaciones con clave E y S aparecen en el ${H.a('modelo-303', 'modelo 303')} en la casilla 59, la de entregas intracomunitarias de bienes y servicios. Las de clave A e I se autorrepercuten en las casillas 10 y 11 y, si son deducibles, se deducen en las casillas 36 y 37.</p>
@@ -129,7 +129,7 @@ ${H.table(['Quarter', 'Tax year 2026', 'Tax year 2027'], [
   ['Q2', d(H, 2, 2026), d(H, 2, 2027)],
   ['Q3', d(H, 3, 2026), d(H, 3, 2027)],
   ['Q4', d(H, 4, 2026), d(H, 4, 2027)],
-], 'Last day for the quarterly 349; 2027 applies the rule, with no official calendar yet', ['l', 'r', 'r'])}
+], 'Last day for the quarterly 349; Q4 2027, in January 2028, applies the rule', ['l', 'r', 'r'])}
 <p>If you had no intra-community transaction in a period, you file nothing: there is no nil 349. The ${H.src('aeatCal', 'taxpayer calendar')} also lists the monthly deadlines.</p>
 <h2>How the 349 ties in with your modelo 303</h2>
 <p>The AEAT compares both forms every period. Transactions with codes E and S appear on ${H.a('modelo-303', 'modelo 303')} in box 59, intra-community supplies of goods and services. Those with codes A and I are self-assessed in boxes 10 and 11 and, if deductible, deducted in boxes 36 and 37.</p>

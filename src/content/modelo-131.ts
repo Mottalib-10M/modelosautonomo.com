@@ -25,7 +25,7 @@ export default defineGuide({
   mini: 'm131',
   tool: 'mini',
   related: ['modelo-130', 'irpf-autonomos', 'modelo-036', 'home'],
-  sources: ['orden131', 'rirpf', 'lirpf', 'rdl43', 'aeatCal'],
+  sources: ['orden131', 'rirpf', 'lirpf', 'rdl43', 'convalida43', 'aeatCal'],
   es: {
     slug: 'modelo-131',
     nav: 'Modelo 131 (IRPF en módulos)',
@@ -67,11 +67,11 @@ ${H.table(['Límite', 'Importe'], [
 <p>Para salir de módulos voluntariamente, renuncias en diciembre con el ${H.a('modelo-036', 'modelo 036')} o, de forma tácita, presentando en plazo el modelo 130 del primer trimestre. La renuncia te obliga durante tres años.</p>
 <h2>La reducción general de 2026 y el cuarto trimestre</h2>
 <p>Cada orden de módulos aplica una reducción general sobre el rendimiento neto. Para 2026 era del ${H.pct(rd.ordinaria, 0)} y el RDL 43/2026 la sube al ${H.pct(rd.reforzada, 0)}. Con un rendimiento previo de ${H.eur(REND_PREVIO)}, pasar de una a otra deja el rendimiento anual en ${H.eur(rd.conRef)} en lugar de ${H.eur(rd.conOrd)}. El decreto-ley prevé que la mejora se tenga en cuenta en el pago del cuarto trimestre de 2026; la forma de llevarla a las casillas la concretan las instrucciones de la AEAT. En cualquier caso, la reducción se aplica en la renta de 2026.</p>
-<p>Como todo decreto-ley, el RDL 43/2026 tiene que ser convalidado por el Congreso en los treinta días siguientes a su publicación.</p>
+<p>La ${H.src('convalida43', 'Diputación Permanente del Congreso lo convalidó')} el 22 de diciembre de 2026.</p>
 <h2>Módulos de 2027: la Orden HAC/1161/2026</h2>
 <p>La ${H.src('orden131', 'Orden HAC/1161/2026')} fija los módulos de IRPF e IVA para 2027 y mantiene una reducción general del ${H.pct(j7.irpf131.reduccion_general, 0)}. Los porcentajes del 131 no cambian: ${H.pct(j7.irpf131.tipo_general, 0)}, ${H.pct(j7.irpf131.tipo_un_asalariado, 0)} y ${H.pct(j7.irpf131.tipo_sin_asalariado, 0)}. Si quieres renunciar a módulos para 2027, el plazo es diciembre de 2026.</p>
 <h2>Plazos del modelo 131 en 2026</h2>
-<p>Presentas el 131 hasta el ${H.date(fins[0])}, el ${H.date(fins[1])} y el ${H.date(fins[2])} para los tres primeros trimestres, y hasta el ${H.date(fins[3])} para el cuarto, porque el último día legal cae en sábado. Si domicilias el pago, el plazo termina antes; lo marca el ${H.src('aeatCal', 'calendario del contribuyente')}. El calendario de 2027 aún no está publicado: las fechas de 2027 siguen la misma regla.</p>`;
+<p>Presentas el 131 hasta el ${H.date(fins[0])}, el ${H.date(fins[1])} y el ${H.date(fins[2])} para los tres primeros trimestres, y hasta el ${H.date(fins[3])} para el cuarto, porque el último día legal cae en sábado. Si domicilias el pago, el plazo termina antes: el ${H.date(H.M.plazo('131', 4, 2026).domiciliacion!)} para el cuarto trimestre de 2026, según el ${H.src('aeatCal', 'calendario del contribuyente de 2027')}.</p>`;
     },
     faqs: (H) => {
       const j = H.M.J(2026);
@@ -125,11 +125,11 @@ ${H.table(['Limit', 'Amount'], [
 <p>To leave módulos voluntarily, you opt out (renuncia) in December on ${H.a('modelo-036', 'modelo 036')}, or implicitly by filing modelo 130 for the first quarter on time. The opt-out binds you for three years.</p>
 <h2>The 2026 general reduction and the fourth quarter</h2>
 <p>Each módulos order applies a general reduction to net income. For 2026 it was ${H.pct(rd.ordinaria, 0)}, and Royal Decree-law 43/2026 raises it to ${H.pct(rd.reforzada, 0)}. On provisional income of ${H.eur(REND_PREVIO)}, that leaves yearly income at ${H.eur(rd.conRef)} instead of ${H.eur(rd.conOrd)}. The decree-law has the gain taken into account in the Q4 2026 payment; how it maps onto the boxes is set out in the tax agency's instructions. Either way, the reduction applies in the 2026 income tax return.</p>
-<p>Like every decree-law, it has to be ratified (convalidado) by Congress within thirty days of publication.</p>
+<p>The Standing Committee of Congress (Diputación Permanente) ${H.src('convalida43', 'ratified it')} on 22 December 2026.</p>
 <h2>Módulos for 2027: Order HAC/1161/2026</h2>
 <p>${H.src('orden131', 'Order HAC/1161/2026')} sets the income tax and VAT módulos for 2027 and keeps a general reduction of ${H.pct(j7.irpf131.reduccion_general, 0)}. The 131 rates are unchanged: ${H.pct(j7.irpf131.tipo_general, 0)}, ${H.pct(j7.irpf131.tipo_un_asalariado, 0)} and ${H.pct(j7.irpf131.tipo_sin_asalariado, 0)}. If you want to leave módulos for 2027, the window is December 2026.</p>
 <h2>Modelo 131 deadlines in 2026</h2>
-<p>You file the 131 by ${H.date(fins[0])}, ${H.date(fins[1])} and ${H.date(fins[2])} for the first three quarters, and by ${H.date(fins[3])} for the fourth, because the last legal day falls on a Saturday. Paying by direct debit means an earlier cut-off, shown in the ${H.src('aeatCal', 'taxpayer calendar')}. The 2027 calendar is not out yet: 2027 dates follow the same rule.</p>`;
+<p>You file the 131 by ${H.date(fins[0])}, ${H.date(fins[1])} and ${H.date(fins[2])} for the first three quarters, and by ${H.date(fins[3])} for the fourth, because the last legal day falls on a Saturday. Paying by direct debit means an earlier cut-off: ${H.date(H.M.plazo('131', 4, 2026).domiciliacion!)} for Q4 2026, according to the ${H.src('aeatCal', '2027 taxpayer calendar')}.</p>`;
     },
     faqs: (H) => {
       const j = H.M.J(2026);

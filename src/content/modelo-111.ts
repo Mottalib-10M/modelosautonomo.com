@@ -86,9 +86,9 @@ ${H.table(['Trimestre', 'Plazo', 'Domiciliación hasta'], [
   ['1T', H.date(p[0].fin), p[0].domiciliacion ? H.date(p[0].domiciliacion) : '-'],
   ['2T', H.date(p[1].fin), p[1].domiciliacion ? H.date(p[1].domiciliacion) : '-'],
   ['3T', H.date(p[2].fin), p[2].domiciliacion ? H.date(p[2].domiciliacion) : '-'],
-  ['4T', H.date(p[3].fin), 'Según calendario AEAT'],
+  ['4T', H.date(p[3].fin), H.date(p[3].domiciliacion!)],
 ], 'Plazos del art. 108 del Reglamento del IRPF', ['l', 'r', 'r'])}
-<p>El cuarto trimestre se presenta en los veinte primeros días de enero, diez días antes de que acabe el plazo del 303 y del 130 (en 2027, el ${H.date(p303.fin)} por caer en fin de semana el último día). Si el último día cae en sábado, domingo o festivo nacional, pasa al siguiente día hábil (${H.src('ley39', 'art. 30.5 de la Ley 39/2015')}). Consulta el ${H.src('aeatCal', 'calendario del contribuyente')} para la fecha de domiciliación del cuarto trimestre.</p>
+<p>El cuarto trimestre se presenta en los veinte primeros días de enero, diez días antes de que acabe el plazo del 303 y del 130 (en 2027, el ${H.date(p303.fin)} por caer en fin de semana el último día). Si el último día cae en sábado, domingo o festivo nacional, pasa al siguiente día hábil (${H.src('ley39', 'art. 30.5 de la Ley 39/2015')}). La fecha de domiciliación del cuarto trimestre es la del ${H.src('aeatCal', 'calendario del contribuyente de 2027')}.</p>
 <h2>Trimestres sin retenciones y resumen anual</h2>
 <p>Sin rentas sometidas a retención en el trimestre, no presentas el 111: el art. 108.1 del Reglamento no exige declaraciones negativas. Si pagaste nóminas con retención al ${H.pct(0, 0)}, esas rentas sí están sometidas a retención: declaras al perceptor y el importe con retención cero. Cada perceptor del año aparece luego con su NIF (número de identificación fiscal) en el ${H.a('modelo-190', 'modelo 190')}, cuyo total debe coincidir con la suma de tus 111. Para el alquiler de un local, la retención va en otro modelo: el ${H.a('modelo-115', 'modelo 115')}. Detalle oficial: ${H.src('aeat111', 'instrucciones del modelo 111')}.</p>`;
     },
@@ -156,9 +156,9 @@ ${H.table(['Quarter', 'Deadline', 'Direct debit until'], [
   ['Q1', H.date(p[0].fin), p[0].domiciliacion ? H.date(p[0].domiciliacion) : '-'],
   ['Q2', H.date(p[1].fin), p[1].domiciliacion ? H.date(p[1].domiciliacion) : '-'],
   ['Q3', H.date(p[2].fin), p[2].domiciliacion ? H.date(p[2].domiciliacion) : '-'],
-  ['Q4', H.date(p[3].fin), 'Per AEAT calendar'],
+  ['Q4', H.date(p[3].fin), H.date(p[3].domiciliacion!)],
 ], 'Deadlines under article 108 of the Income Tax Regulation', ['l', 'r', 'r'])}
-<p>Q4 is filed within the first twenty days of January, ten days before the window closes for the VAT return (modelo 303) and the income tax prepayment (modelo 130), which in 2027 run to ${H.date(p303.fin)} because the last day falls on a weekend. If the last day is a Saturday, Sunday or national holiday, it moves to the next working day (${H.src('ley39', 'article 30.5 of Act 39/2015')}). Check the ${H.src('aeatCal', 'taxpayer calendar')} for the Q4 direct debit date.</p>
+<p>Q4 is filed within the first twenty days of January, ten days before the window closes for the VAT return (modelo 303) and the income tax prepayment (modelo 130), which in 2027 run to ${H.date(p303.fin)} because the last day falls on a weekend. If the last day is a Saturday, Sunday or national holiday, it moves to the next working day (${H.src('ley39', 'article 30.5 of Act 39/2015')}). The Q4 direct debit date is the one in the ${H.src('aeatCal', '2027 taxpayer calendar')}.</p>
 <h2>Quarters without withholding and the annual summary</h2>
 <p>With no income subject to withholding in the quarter, you file no 111: article 108.1 of the Regulation does not require nil returns. If you paid wages with withholding at ${H.pct(0, 0)}, that income is still subject to withholding: you report the payee and the amount with zero withheld. Each payee of the year then appears with their NIF (Spanish tax ID) in ${H.a('modelo-190', 'modelo 190')}, whose total must match the sum of your 111s. Withholding on the rent of business premises goes on a different form, ${H.a('modelo-115', 'modelo 115')}. Official detail: ${H.src('aeat111', 'modelo 111 instructions')}.</p>`;
     },

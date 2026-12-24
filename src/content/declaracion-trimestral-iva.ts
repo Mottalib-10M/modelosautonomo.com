@@ -19,7 +19,7 @@ export default defineGuide({
   order: 20,
   mini: 'calendario',
   related: ['modelo-303', 'modelo-130', 'modelo-111', 'modelo-349', 'home'],
-  sources: ['riva', 'rirpf', 'aeatCal', 'ley39', 'rdl43', 'liva'],
+  sources: ['riva', 'rirpf', 'aeatCal', 'ley39', 'rdl43', 'convalida43', 'liva'],
   es: {
     slug: 'declaracion-trimestral-iva',
     nav: 'Declaración trimestral',
@@ -49,8 +49,8 @@ ${tabla(H, 2026, ['Modelo', '1T', '2T', '3T', '4T'], 'Último día de presentaci
 <ul>${enero(H, 2026, true)}</ul>
 <p>Los resúmenes anuales tienen su página: ${H.a('modelo-390', 'modelo 390')} para el IVA, y el 190, el 180 y el 347 para retenciones, alquileres y operaciones con terceros.</p>
 <h2>Calendario 2027</h2>
-<p>La AEAT (Agencia Tributaria) no ha publicado todavía su calendario del contribuyente de 2027. Las fechas siguientes aplican la misma regla, con los festivos nacionales conocidos; revísalas cuando salga el ${H.src('aeatCal', 'calendario oficial')}.</p>
-${tabla(H, 2027, ['Modelo', '1T', '2T', '3T', '4T'], 'Último día de presentación, ejercicio 2027 (cálculo con la regla)')}
+<p>Las fechas de los tres primeros trimestres coinciden con el ${H.src('aeatCal', 'calendario del contribuyente de 2027')} de la AEAT (Agencia Tributaria). Las del cuarto trimestre, en enero de 2028, aplican la misma regla.</p>
+${tabla(H, 2027, ['Modelo', '1T', '2T', '3T', '4T'], 'Último día de presentación, ejercicio 2027')}
 <!--mini:trimestre-->
 <h2>Lista de control antes de presentar</h2>
 <p>La mayoría de los errores del trimestre se evitan con media hora de revisión. Repasa esto antes de pulsar «firmar y enviar»:</p>
@@ -62,7 +62,7 @@ ${tabla(H, 2027, ['Modelo', '1T', '2T', '3T', '4T'], 'Último día de presentaci
 <li><strong>Retenciones que te han hecho.</strong> Súmalas para el 130; tus clientes las declararán en su 111 y te llegará el dato en el certificado anual.</li>
 <li><strong>Saldo a compensar.</strong> Copia el pendiente del 303 anterior en la casilla 110. Es el error que más dinero hace perder.</li>
 <li><strong>Clientes de la UE.</strong> Comprueba el NIF-IVA de cada uno en el censo VIES (sistema europeo de intercambio de información sobre el IVA) y que tus importes del 303 coinciden con los del 349.</li>
-<li><strong>Forma de pago.</strong> Si quieres domiciliar, presenta antes del día 15 en los tres primeros trimestres; en enero, mira el día que fija la AEAT.</li>
+<li><strong>Forma de pago.</strong> Si quieres domiciliar, presenta hasta el día 15 en los tres primeros trimestres; para el 303 del cuarto trimestre de 2026, hasta el ${H.date(H.M.plazo('303', 4, 2026).domiciliacion!)}.</li>
 </ol>
 <p>Necesitas certificado digital, DNI electrónico o Cl@ve para presentar en la sede electrónica. Guarda el justificante en PDF con el código seguro de verificación: es tu prueba de que presentaste en plazo.</p>
 <h2>Si presentas tarde o no puedes pagar</h2>
@@ -70,7 +70,7 @@ ${tabla(H, 2027, ['Modelo', '1T', '2T', '3T', '4T'], 'Último día de presentaci
 <p>Si llegas al plazo sin dinero, presenta igualmente. Una autoliquidación presentada a tiempo sin ingreso no es infracción: la deuda pasa al periodo ejecutivo con sus recargos, pero evitas la sanción. También puedes pedir un aplazamiento o fraccionamiento al presentar. Ten en cuenta que la ley limita aplazar las retenciones y el IVA repercutido (art. 65 LGT), así que no cuentes con ello para el 111 o el 115.</p>
 <p>Y si te equivocas en un modelo ya presentado, se corrige con una autoliquidación rectificativa. Si el error te favorecía, el ingreso adicional también lleva recargo, pero sin sanción.</p>
 <h2>Lo que cambia en 2027</h2>
-<p>El ${H.src('rdl43', 'Real Decreto-ley 43/2026')}, en vigor desde el 26 de noviembre de 2026 y pendiente de convalidación en el Congreso, toca la declaración trimestral en tres puntos:</p>
+<p>El ${H.src('rdl43', 'Real Decreto-ley 43/2026')}, en vigor desde el 26 de noviembre de 2026 y ${H.src('convalida43', 'convalidado')} el 22 de diciembre, toca la declaración trimestral en tres puntos:</p>
 <ul>
 <li><strong>IVA anual opcional.</strong> Con un volumen de operaciones del año anterior de hasta ${H.eur(H.M.J(2027).iva.regimen_anual_limite!)}, puedes dejar el 303 trimestral y presentar una sola declaración anual. Pagas tres pagos a cuenta fijos, cargados por la AEAT en abril, julio y octubre. Se opta en marzo de 2027. Los detalles, en el ${H.a('modelo-303', 'modelo 303')}.</li>
 <li><strong>130 más bajo.</strong> El pago fraccionado baja al ${H.pct(H.M.J(2027).irpf130.tipo_reducido!, 0)} si tu cifra de negocios del año anterior fue inferior a ${H.eur(H.M.J(2027).irpf130.tipo_reducido_cifra!)}.</li>
@@ -114,7 +114,7 @@ ${tabla(H, 2026, ['Modelo', 'Q1', 'Q2', 'Q3', 'Q4'], 'Last filing day, tax year 
 <ul>${enero(H, 2026, false)}</ul>
 <p>The annual summaries have their own pages: ${H.a('modelo-390', 'modelo 390')} for VAT, and modelos 190, 180 and 347 for withholding, rents and dealings with third parties.</p>
 <h2>2027 calendar</h2>
-<p>The tax agency (AEAT, Agencia Tributaria) has not yet published its 2027 taxpayer calendar. The dates below apply the same rule with the known national holidays; check them once the ${H.src('aeatCal', 'official calendar')} is out.</p>
+<p>The dates for the first three quarters match the ${H.src('aeatCal', '2027 taxpayer calendar')} of the tax agency (AEAT, Agencia Tributaria). The Q4 dates, in January 2028, apply the same rule.</p>
 ${tabla(H, 2027, ['Modelo', 'Q1', 'Q2', 'Q3', 'Q4'], 'Last filing day, tax year 2027 (worked out with the rule)')}
 <!--mini:trimestre-->
 <h2>Checklist before you file</h2>
@@ -127,7 +127,7 @@ ${tabla(H, 2027, ['Modelo', 'Q1', 'Q2', 'Q3', 'Q4'], 'Last filing day, tax year 
 <li><strong>Tax withheld from you.</strong> Add it up for the 130; your clients report it on their 111 and send you an annual certificate.</li>
 <li><strong>Balance carried forward.</strong> Copy the pending amount from the previous 303 into box 110. It is the mistake that costs the most money.</li>
 <li><strong>EU clients.</strong> Check each client’s VAT number in VIES (the EU VAT information exchange system) and that the amounts on your 303 match those on your 349.</li>
-<li><strong>Payment method.</strong> To pay by direct debit, file by the 15th in the first three quarters; in January, check the day the AEAT sets.</li>
+<li><strong>Payment method.</strong> To pay by direct debit, file by the 15th in the first three quarters; for the Q4 2026 modelo 303, by ${H.date(H.M.plazo('303', 4, 2026).domiciliacion!)}.</li>
 </ol>
 <p>You need a digital certificate, electronic ID card or Cl@ve to file on the AEAT website. Keep the PDF receipt with its secure verification code: it proves you filed on time.</p>
 <h2>If you file late or cannot pay</h2>
@@ -135,7 +135,7 @@ ${tabla(H, 2027, ['Modelo', 'Q1', 'Q2', 'Q3', 'Q4'], 'Last filing day, tax year 
 <p>If the deadline arrives and you have no money, file anyway. A return filed on time without payment is not an offence: the debt moves into enforcement with its surcharges, but you avoid the penalty. You can also ask to defer or split the payment when you file. Bear in mind that the law restricts deferring withholding and VAT charged to clients (article 65 LGT), so do not count on it for modelos 111 or 115.</p>
 <p>If you make a mistake on a form already filed, you fix it with a corrective return (autoliquidación rectificativa). If the error was in your favour, the extra payment also carries a surcharge, but no penalty.</p>
 <h2>What changes in 2027</h2>
-<p>${H.src('rdl43', 'Royal Decree-law 43/2026')}, in force since 26 November 2026 and awaiting ratification by Congress, affects the quarterly cycle in three ways:</p>
+<p>${H.src('rdl43', 'Royal Decree-law 43/2026')}, in force since 26 November 2026 and ${H.src('convalida43', 'ratified')} on 22 December, affects the quarterly cycle in three ways:</p>
 <ul>
 <li><strong>Optional annual VAT.</strong> With turnover the year before of up to ${H.eur(H.M.J(2027).iva.regimen_anual_limite!)}, you can drop the quarterly 303 and file a single annual return. You make three fixed advance payments, debited by the AEAT in April, July and October. The option is made in March 2027. Details on the ${H.a('modelo-303', 'modelo 303')} page.</li>
 <li><strong>Lower modelo 130.</strong> The instalment rate falls to ${H.pct(H.M.J(2027).irpf130.tipo_reducido!, 0)} if your turnover the year before was under ${H.eur(H.M.J(2027).irpf130.tipo_reducido_cifra!)}.</li>

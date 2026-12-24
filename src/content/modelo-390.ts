@@ -42,7 +42,7 @@ export default defineGuide({
 ${H.table(['Ejercicio', 'Último día para el 390', 'Último día para el 303 del 4T'], [
   ['2026', f(H, 2026), H.date(H.M.plazo('303', 4, 2026).fin)],
   ['2027', f(H, 2027), H.date(H.M.plazo('303', 4, 2027).fin)],
-], 'Plazos del resumen anual; las fechas de 2027 aplican la regla, sin calendario oficial publicado aún', ['l', 'r', 'r'])}
+], 'Plazos del resumen anual; las del ejercicio 2027, en enero de 2028, aplican la regla', ['l', 'r', 'r'])}
 <h2>Quién no presenta el modelo 390</h2>
 <p>Según el ${H.src('aeat390', 'Manual práctico de IVA 2026 de la AEAT')}, están exonerados:</p>
 <ul>
@@ -98,7 +98,7 @@ ${H.table(['Trimestre', 'Base facturada', 'IVA devengado (27)', 'IVA deducible (
 ${H.table(['Tax year', 'Last day for the 390', 'Last day for the Q4 303'], [
   ['2026', f(H, 2026), H.date(H.M.plazo('303', 4, 2026).fin)],
   ['2027', f(H, 2027), H.date(H.M.plazo('303', 4, 2027).fin)],
-], 'Annual summary deadlines; 2027 dates apply the rule, as no official calendar is out yet', ['l', 'r', 'r'])}
+], 'Annual summary deadlines; tax year 2027 dates, in January 2028, apply the rule', ['l', 'r', 'r'])}
 <h2>Who does not file modelo 390</h2>
 <p>According to the ${H.src('aeat390', 'AEAT 2026 VAT manual')}, these are exempt:</p>
 <ul>

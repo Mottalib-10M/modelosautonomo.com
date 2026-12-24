@@ -103,7 +103,13 @@ describe('plazos', () => {
     expect(plazo('390', 0, 2026).fin).toBe('2027-02-01');
     expect(plazo('190', 0, 2026).fin).toBe('2027-02-01');
     expect(plazo('347', 0, 2026).fin).toBe('2027-03-01');
-    expect(plazo('303', 4, 2026).domiciliacion).toBeUndefined();
+    expect(plazo('303', 4, 2026).domiciliacion).toBe('2027-01-27');
+    expect(plazo('111', 4, 2026).domiciliacion).toBe('2027-01-15');
+    expect(plazo('303', 4, 2027).domiciliacion).toBeUndefined();
+  });
+  it('2027 : calendrier AEAT', () => {
+    expect([1, 2, 3].map((t) => plazo('303', t as 1 | 2 | 3, 2027).fin)).toEqual(['2027-04-20', '2027-07-20', '2027-10-20']);
+    expect(plazo('130', 1, 2027).domiciliacion).toBe('2027-04-15');
   });
   it('jours ouvrables', () => { expect(siguienteHabil('2026-12-25')).toBe('2026-12-28'); });
   it('trimestre en cours', () => {
