@@ -67,7 +67,7 @@ ${H.table(['Límite', 'Importe'], [
 <p>Para salir de módulos voluntariamente, renuncias en diciembre con el ${H.a('modelo-036', 'modelo 036')} o, de forma tácita, presentando en plazo el modelo 130 del primer trimestre. La renuncia te obliga durante tres años.</p>
 <h2>La reducción general de 2026 y el cuarto trimestre</h2>
 <p>Cada orden de módulos aplica una reducción general sobre el rendimiento neto. Para 2026 era del ${H.pct(rd.ordinaria, 0)} y el RDL 43/2026 la sube al ${H.pct(rd.reforzada, 0)}. Con un rendimiento previo de ${H.eur(REND_PREVIO)}, pasar de una a otra deja el rendimiento anual en ${H.eur(rd.conRef)} en lugar de ${H.eur(rd.conOrd)}. El decreto-ley prevé que la mejora se tenga en cuenta en el pago del cuarto trimestre de 2026; la forma de llevarla a las casillas la concretan las instrucciones de la AEAT. En cualquier caso, la reducción se aplica en la renta de 2026.</p>
-<p>La ${H.src('convalida43', 'Diputación Permanente del Congreso lo convalidó')} el 22 de diciembre de 2026.</p>
+<p>La ${H.src('convalida43', 'Diputación Permanente del Congreso convalidó el decreto-ley')} el 22 de diciembre de 2026.</p>
 <h2>Módulos de 2027: la Orden HAC/1161/2026</h2>
 <p>La ${H.src('orden131', 'Orden HAC/1161/2026')} fija los módulos de IRPF e IVA para 2027 y mantiene una reducción general del ${H.pct(j7.irpf131.reduccion_general, 0)}. Los porcentajes del 131 no cambian: ${H.pct(j7.irpf131.tipo_general, 0)}, ${H.pct(j7.irpf131.tipo_un_asalariado, 0)} y ${H.pct(j7.irpf131.tipo_sin_asalariado, 0)}. Si quieres renunciar a módulos para 2027, el plazo es diciembre de 2026.</p>
 <h2>Plazos del modelo 131 en 2026</h2>
@@ -125,7 +125,7 @@ ${H.table(['Limit', 'Amount'], [
 <p>To leave módulos voluntarily, you opt out (renuncia) in December on ${H.a('modelo-036', 'modelo 036')}, or implicitly by filing modelo 130 for the first quarter on time. The opt-out binds you for three years.</p>
 <h2>The 2026 general reduction and the fourth quarter</h2>
 <p>Each módulos order applies a general reduction to net income. For 2026 it was ${H.pct(rd.ordinaria, 0)}, and Royal Decree-law 43/2026 raises it to ${H.pct(rd.reforzada, 0)}. On provisional income of ${H.eur(REND_PREVIO)}, that leaves yearly income at ${H.eur(rd.conRef)} instead of ${H.eur(rd.conOrd)}. The decree-law has the gain taken into account in the Q4 2026 payment; how it maps onto the boxes is set out in the tax agency's instructions. Either way, the reduction applies in the 2026 income tax return.</p>
-<p>The Standing Committee of Congress (Diputación Permanente) ${H.src('convalida43', 'ratified it')} on 22 December 2026.</p>
+<p>The Standing Committee of Congress (Diputación Permanente) ${H.src('convalida43', 'ratified the decree-law')} on 22 December 2026.</p>
 <h2>Módulos for 2027: Order HAC/1161/2026</h2>
 <p>${H.src('orden131', 'Order HAC/1161/2026')} sets the income tax and VAT módulos for 2027 and keeps a general reduction of ${H.pct(j7.irpf131.reduccion_general, 0)}. The 131 rates are unchanged: ${H.pct(j7.irpf131.tipo_general, 0)}, ${H.pct(j7.irpf131.tipo_un_asalariado, 0)} and ${H.pct(j7.irpf131.tipo_sin_asalariado, 0)}. If you want to leave módulos for 2027, the window is December 2026.</p>
 <h2>Modelo 131 deadlines in 2026</h2>
